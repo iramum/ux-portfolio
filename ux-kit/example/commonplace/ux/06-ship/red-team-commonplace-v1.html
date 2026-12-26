@@ -1,0 +1,372 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/06-ship/red-team-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/06-ship/red-team-commonplace-v1.md</code></p><h1>Red team: the Commonplace case page (<code>case.html</code>), 2026-12-23</h1>
+<p><strong>Decision this serves:</strong> whether the case page can stay public as it is while v1 is frozen (DEC-03), and what the next case must change; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> before the case is sent with a job application [GAP: date]
+<strong>Status:</strong> draft up to ⛔ [step 5: user reasons for the pre-mortem pending; step 7: the question the owner hopes nobody asks; step 11: the owner decides what to change]
+File: ux/06-ship/red-team-commonplace-v1.md
+Read as: a hiring reader, accountable for whom the team hires, reading a portfolio cold; Other readers: a writer who might try the tool; a design peer; Linked artefacts read: the demo (<code>index.html</code>, <code>index.html?tab=notes</code>, both linked from <code>case.html:93</code> and <code>case.html:220</code>) with its data file. <code>day.html</code> and the PDF are not linked from this page; their claims are in <code>ux/02-research/trace-commonplace-v1.md</code>.</p>
+<p>No brief or request exists: the case is self-initiated. Step 6 uses the hiring reader's likely questions as "their words".</p>
+<h2>First read (three lines)</h2>
+<ul>
+<li>What they now believe: a designer built a working writing tool for themself with AI-assisted coding, then turned it into a general product shown on invented data.</li>
+<li>What they will ask first: did any writer other than the author use or test it, and how do you know the morning got better?</li>
+<li>Whether they would decide: they would decide to talk, on the craft and the build; they could not decide on outcomes, because the page offers none beyond the author's own morning.</li>
+</ul>
+<h2>Assumptions the plan rests on</h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Supports it</th>
+<th>Argues against it</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The demo does what the page says</td>
+<td>most screens match (trace C-13 to C-15, C-22)</td>
+<td>the calendar promise fails on the demo (<code>case.html:175</code> against <code>index.html:361-365</code>, C-10); the Today labels name other metrics (C-12)</td>
+<td>[Observed]</td>
+</tr>
+<tr>
+<td>The reader can tell the invented data from real data</td>
+<td><code>case.html:104</code> "demo on invented data"; <code>case.html:114</code> says the writer and every number are invented</td>
+<td>the app screens carry no label except one line in Settings (<code>index.html:608</code>); a visitor who opens the demo first sees numbers with no date and no label</td>
+<td>[Assumption] (A-08)</td>
+</tr>
+<tr>
+<td>The product helps writers other than the author</td>
+<td>the author's own account (<code>case.html:112-113</code>)</td>
+<td>0 of 0 interviews and tests (<code>ux/02-research/synthesis-commonplace-v1.md</code>); the long case never says so (trace: hedge lost)</td>
+<td>[Assumption]</td>
+</tr>
+<tr>
+<td>A reader values a solo build made with AI-assisted coding</td>
+<td>none on file</td>
+<td>none on file</td>
+<td>[Assumption]</td>
+</tr>
+</tbody>
+</table>
+<h2>Strongest case against</h2>
+<p>A fair sceptic would say: this is a well-made personal tool and a page that describes it in the language of a product study, without the study. The jobs, the readers and the decisions are written as if writers had been asked, but nobody other than the author was. The one outcome, "The morning is one screen now" (<code>case.html:217</code>), is the author's, and the one promise a visitor can check in a minute, that a missed plan turns red, does not hold on the demo the page links to. The work shows craft and range; it does not yet show that the author tests ideas before building them.</p>
+<h2>Claims traced</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Where (document or linked artefact, line)</th>
+<th>traced / untraced: source not in reach / source or remove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Built with AI-assisted coding (Claude Code)"</td>
+<td><code>case.html:102</code></td>
+<td>untraced: source not in reach (owner's account); <code>day.html:191</code> names Figma too (C-01, C-02)</td>
+</tr>
+<tr>
+<td>"The writer ... and every number, note and quote in the demo are invented"</td>
+<td><code>case.html:114</code></td>
+<td>traced (<code>README.md:5</code>)</td>
+</tr>
+<tr>
+<td>"The loop has eight steps. Five of them are hers, one belongs to AI, and two run on their own"</td>
+<td><code>case.html:137</code></td>
+<td>source or remove: the app marks indexing as her step (<code>index.html:580</code>), so the split reads six, one, one (C-04)</td>
+</tr>
+<tr>
+<td>"Seven screens, one morning"</td>
+<td><code>case.html:163</code></td>
+<td>source or remove: the menu lists 13 entries (<code>index.html:315</code>) (C-03)</td>
+</tr>
+<tr>
+<td>"Ideas come from five sources: her notes, ..."</td>
+<td><code>case.html:172</code></td>
+<td>source or remove: notes are not an idea source in the demo data (C-16)</td>
+</tr>
+<tr>
+<td>"A plan that missed its date turns red with one action: move it."</td>
+<td><code>case.html:175</code>; demo <code>index.html:361-365</code></td>
+<td>source or remove: fails on the demo for every plan from the data file (C-10)</td>
+</tr>
+<tr>
+<td>"with twelve weeks of views"</td>
+<td><code>case.html:178</code></td>
+<td>traced (<code>data/latest.json</code>)</td>
+</tr>
+<tr>
+<td>"one of them showed volume for 7 searches out of 931"</td>
+<td><code>case.html:182</code></td>
+<td>untraced: source not in reach (C-08)</td>
+</tr>
+<tr>
+<td>"Five reader types ... and a pain map with sources"</td>
+<td><code>case.html:182</code></td>
+<td>traced for the five types; the pain map's sources read "demo source" yet the screen marks them checked (<code>ux/02-research/synthetic-check-commonplace-v1.md</code>, S-04)</td>
+</tr>
+<tr>
+<td>"One line, short third person, short first person, CV line, speaker intro."</td>
+<td><code>case.html:184</code></td>
+<td>traced (<code>data/latest.json</code>)</td>
+</tr>
+<tr>
+<td>"Every morning a scheduled job collects stats ..."</td>
+<td><code>case.html:208</code></td>
+<td>untraced: source not in reach (the private version); the demo has none (<code>case.html:211</code>)</td>
+</tr>
+<tr>
+<td>"The real version already collects my data every morning on its own"</td>
+<td><code>case.html:218</code></td>
+<td>untraced: source not in reach (C-20)</td>
+</tr>
+<tr>
+<td>"with a calendar that marks slipped pieces instead of pretending they are on track"</td>
+<td><code>case.html:218</code></td>
+<td>untraced: source not in reach for the real version; on the linked demo it fails (C-10)</td>
+</tr>
+<tr>
+<td>Demo: Darlings links open pieces under <code>medium.com/the-open-studio/</code></td>
+<td>demo, <code>index.html:541</code>, <code>data/latest.json:103</code> and nine more</td>
+<td>untraced: source not in reach; whether that publication exists for real was not checked (Medium answered 403) 🔴</td>
+</tr>
+</tbody>
+</table>
+<h2>Pre-mortem (fails by [set by user])</h2>
+<p>User reasons pending.</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>By (user / added by Claude / user reasons pending)</th>
+<th>Early signal</th>
+<th>Watched by</th>
+<th>Cost to prevent</th>
+<th>Likelihood (range or unknown)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>user reasons pending</td>
+<td>user reasons pending</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>The reader opens the demo, sees past plans still "Planned" next to the page's promise, and trusts the rest less</td>
+<td>added by Claude</td>
+<td>a reviewer asks "why does it still say planned?"</td>
+<td>owner</td>
+<td>one line under the calendar, or a date-based rule in the next version</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td>The reader takes the persona's work for a real writer's, through the outbound Medium links</td>
+<td>added by Claude</td>
+<td>a question about "the writer" as if real</td>
+<td>owner</td>
+<td>check the Medium address; point links to a placeholder if the publication exists</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td>The reader reads "Outcome" and finds no number and no other user</td>
+<td>added by Claude</td>
+<td>the interview opens on "how do you know it worked?"</td>
+<td>owner</td>
+<td>add the research status line to <code>case.html</code>; name the test week as the next step</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td>Model-made illustrations on the day page are found and were not disclosed</td>
+<td>added by Claude</td>
+<td>a question on how the images were made</td>
+<td>owner</td>
+<td>one disclosure line (T-04 in <code>ux/00-engagement/ai-with-clients-commonplace-v1.md</code>)</td>
+<td>unknown</td>
+</tr>
+</tbody>
+</table>
+<h2>Their words against ours</h2>
+<table>
+<thead>
+<tr>
+<th>Their words (brief, or reader's likely question)</th>
+<th>Our words</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Did real people use or test it, or is this a demo on invented data?"</td>
+<td>"Personal tool, demo on invented data" (<code>case.html:104</code>)</td>
+<td>the page answers the second half only; "no interviews and no user tests yet" (<code>day.html:331</code>) is missing here</td>
+</tr>
+<tr>
+<td>"How do you know it worked? What is the number, its base and its period?"</td>
+<td>"The morning is one screen now" (<code>case.html:217</code>)</td>
+<td>no number; the base is one person, the author</td>
+</tr>
+<tr>
+<td>"If I open the linked prototype now, does it do what the page says?"</td>
+<td>"A plan that missed its date turns red" (<code>case.html:175</code>)</td>
+<td>it does not, for the data file's plans</td>
+</tr>
+<tr>
+<td>"What did the AI tools do, and what did you decide or check yourself?"</td>
+<td>"Built with AI-assisted coding (Claude Code)" (<code>case.html:102</code>); "The human decides" (<code>case.html:198</code>)</td>
+<td>the split of work between author and tool is not described; images not mentioned</td>
+</tr>
+<tr>
+<td>"Which part of this was yours alone?"</td>
+<td>"Role: Product and UX design, prototype" (<code>case.html:101</code>)</td>
+<td>answered: a solo project</td>
+</tr>
+</tbody>
+</table>
+<p>The page talks about the product before the reader's question twice: sections 03 and 04 describe the flow and screens before any line says who was asked. Lines any firm could have written: "Quiet by default" (<code>case.html:199</code>) and "Speak the writer's language" (<code>case.html:195</code>) read as principles without the choice they cost.</p>
+<h2>Sceptic questions</h2>
+<p>The owner was not asked which question they hope nobody asks; the first row is the question with the weakest answer.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>30-second answer</th>
+<th>Number ready or unknown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Did real people use or test it?</td>
+<td>"No. I built it for my own mornings and use it myself. No interviews and no tests with other writers yet; the plan is a week with five writers."</td>
+<td>0 of 0 sessions; five planned (<code>pdf/case-pdf.html:331</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How do you know it worked?</td>
+<td>"For me only: my morning starts on one screen. I have no measure for anyone else yet."</td>
+<td>unknown: no before and after for the author either</td>
+</tr>
+<tr>
+<td>3</td>
+<td>If I open the prototype now, does it do what the page says?</td>
+<td>"Mostly. The calendar's red state needs today's date and the demo data is frozen on 25 Nov 2026, so past plans stay planned. That is a fix for the next version."</td>
+<td>three past plans shown as Planned on 2026-12-23</td>
+</tr>
+<tr>
+<td>4</td>
+<td>What did the AI tools do, and what did you check?</td>
+<td>"I don't know yet how to say it precisely. I will have a line for every format by [date] from my own records."</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td>5</td>
+<td>What would you do differently?</td>
+<td>"Write the success line and talk to three writers before building the calendar."</td>
+<td>unknown: [GAP] the owner's own answer</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Where does "7 searches out of 931" come from?</td>
+<td>"From a keyword tool export for my own niche; the file is not public."</td>
+<td>untraced</td>
+</tr>
+</tbody>
+</table>
+<h2>Change now or accepted risk</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Change now / accept</th>
+<th>Accepted by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calendar promise fails on the demo</td>
+<td>change now would break DEC-03 (v1 frozen); else accept until the next version</td>
+<td>owner: pending</td>
+</tr>
+<tr>
+<td>Research status missing on <code>case.html</code></td>
+<td>same: change now or accept</td>
+<td>owner: pending</td>
+</tr>
+<tr>
+<td>Counts and splits that differ (seven screens, the eight-step split, five idea sources)</td>
+<td>accept for v1; fix in the next case</td>
+<td>owner: pending</td>
+</tr>
+<tr>
+<td>Outbound Medium links</td>
+<td>check first; change now only if the address belongs to a real publication</td>
+<td>owner: pending</td>
+</tr>
+</tbody>
+</table>
+<h2>Edits by severity</h2>
+<table>
+<thead>
+<tr>
+<th>Severity (blocks / credibility / polish)</th>
+<th>Line</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks</td>
+<td><code>case.html:175</code></td>
+<td>add "In the demo the data is frozen on 25 Nov 2026, so only plans you add turn red", or move the sentence to "next"</td>
+</tr>
+<tr>
+<td>credibility</td>
+<td>after <code>case.html:104</code> or in section 07</td>
+<td>add the research status from <code>day.html:331</code>: no interviews and no user tests yet</td>
+</tr>
+<tr>
+<td>credibility</td>
+<td><code>case.html:217-218</code></td>
+<td>say whose morning: "My morning is one screen now"; keep the real version's claims as the author's</td>
+</tr>
+<tr>
+<td>credibility</td>
+<td><code>case.html:163</code></td>
+<td>"Seven of the twelve screens, one morning"</td>
+</tr>
+<tr>
+<td>credibility</td>
+<td><code>case.html:137</code></td>
+<td>count indexing with her steps, or say it runs on its own</td>
+</tr>
+<tr>
+<td>credibility</td>
+<td><code>case.html:172</code></td>
+<td>drop "her notes" from the idea sources, or name Empty head</td>
+</tr>
+<tr>
+<td>credibility</td>
+<td><code>case.html:102</code></td>
+<td>one "Built with" line, the same on every format, naming any image model used</td>
+</tr>
+<tr>
+<td>credibility</td>
+<td><code>case.html:182</code></td>
+<td>link or describe the keyword export, or remove "7 searches out of 931"</td>
+</tr>
+<tr>
+<td>polish</td>
+<td><code>case.html:195-200</code></td>
+<td>for each decision, add the option it gave up</td>
+</tr>
+<tr>
+<td>polish</td>
+<td>demo, Today</td>
+<td>a one-line demo label on the first screen, not only in Settings</td>
+</tr>
+</tbody>
+</table>
+<p>Verdict: ready after edits, because the one <code>blocks</code> item can be fixed by a line of text; making that edit means the owner lifts DEC-03 for this page, or accepts the risk until the next version.</p></div></body></html>

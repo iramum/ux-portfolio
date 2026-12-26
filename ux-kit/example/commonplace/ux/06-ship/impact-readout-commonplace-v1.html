@@ -1,0 +1,254 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/06-ship/impact-readout-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/06-ship/impact-readout-commonplace-v1.md</code></p><h1>Impact readout: Commonplace v1 public demo, built, not live</h1>
+<p><strong>Decision this serves:</strong> which list goes first into the next version, the fixes to what v1 already claims or the items listed as next (DEC-02); <strong>Decider:</strong> author (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 14: no slide budget; step 15: figures not checked, ghost deck not approved]
+File: ux/06-ship/impact-readout-commonplace-v1.md; Shipped: built, not live
+Figures checked by: not yet; Ghost deck approved by: not yet; Slide budget: [set by presenter]</p>
+<h2>What was intended</h2>
+<p>"What I would test: Five writers, one week each, the morning only. Time from opening the app to the first written line. How many notes become pieces in a month. Which bio lengths get copied most." (<code>pdf/case-pdf.html:331</code>, list items joined with full stops), with the measures copied into <code>ux/03-define/success-metrics-commonplace-v1.md</code> (M-01 to M-03). Source dated: the PDF at commit 6897c99 (2026-11-26). This is a plan for a test that has not run, not a goal for a launch: nothing was set to measure the public demo.</p>
+<h2>What changed and what happened</h2>
+<p>Built, not live: nothing shipped to measure. The demo is public, but nobody uses it for real: every writer, piece and number in it is invented (<code>README.md:5</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Ship date</th>
+<th>Audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1 demo: Today, Notes, Ideas, Calendar, Darlings, Readers, About me and the other menu screens</td>
+<td>served from <code>main</code>, commit 6897c99 (2026-11-26); the tag <code>v1-portfolio</code> points three commits earlier</td>
+<td>public visitors of a portfolio; no writer uses it</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Before (value, base, period)</th>
+<th>After (value, base, period)</th>
+<th>Source</th>
+<th>Confidence and reason</th>
+<th>Chosen before / afterwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M-01 mornings with a first written line, per writer</td>
+<td>[not measured]</td>
+<td>[not measured]</td>
+<td>none: no test week</td>
+<td>none: nothing measured</td>
+<td>chosen before (<code>pdf/case-pdf.html:331</code>)</td>
+</tr>
+<tr>
+<td>M-02 and M-03 (see the metrics plan)</td>
+<td>[not measured]</td>
+<td>[not measured]</td>
+<td>none</td>
+<td>none</td>
+<td>chosen before</td>
+</tr>
+<tr>
+<td>Visits to the demo</td>
+<td>[not measured]</td>
+<td>[not measured]</td>
+<td>no analytics script on the pages (<code>ux/04-design/prototype-commonplace-v1.md</code>, share check)</td>
+<td>none</td>
+<td>not chosen</td>
+</tr>
+</tbody>
+</table>
+<h2>What else moved in the window</h2>
+<p>Window: 2026-11-26 (commit 6897c99) to 2026-12-23.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Date</th>
+<th>Could affect which metric</th>
+<th>Checked how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Other releases</td>
+<td>none after 6897c99</td>
+<td>none</td>
+<td><code>git log</code> of v1: no later commit on <code>main</code></td>
+</tr>
+<tr>
+<td>Data file frozen</td>
+<td>2026-11-25</td>
+<td>every screen that reads dates: plans stop turning "missed" (trace C-10, C-11)</td>
+<td><code>data/latest.json</code> field <code>generated_at</code> (2026-11-25); <code>index.html:361-365</code></td>
+</tr>
+<tr>
+<td>Pricing, campaigns, outages, consent banner</td>
+<td>not applicable: free demo, no campaign, no banner</td>
+<td>none</td>
+<td>read every page for scripts and banners</td>
+</tr>
+<tr>
+<td>Tracking changes</td>
+<td>none: no tracking</td>
+<td>none</td>
+<td>grep for analytics scripts</td>
+</tr>
+<tr>
+<td>Season</td>
+<td>December holidays inside the window</td>
+<td>any future visit count</td>
+<td>calendar only</td>
+</tr>
+</tbody>
+</table>
+<h2>Why the difference, and the call</h2>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Possible reason [Hypothesis]</th>
+<th>Data that would test it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The test week planned in the PDF did not run</td>
+<td>recruitment and consent were not set up (<code>ux/02-research/research-plan-commonplace-v1.md</code>: consent kit not approved, 0 booked)</td>
+<td>the research plan's booking log</td>
+</tr>
+<tr>
+<td>The public pages promise behaviour the demo does not show</td>
+<td>the data file is frozen and "missed" is read from the file, not from today's date</td>
+<td>open the demo on any date after 2026-11-28 and count past plans shown as Planned</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Keep / fix / remove / no call, set metrics first</th>
+<th>Because (row)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1 demo</td>
+<td>no call; set metrics first</td>
+<td>every metric row reads [not measured]</td>
+</tr>
+<tr>
+<td>The "missed" rule</td>
+<td>fix (a real effect found in what else moved)</td>
+<td>the data file frozen on 2026-11-25; trace C-10</td>
+</tr>
+</tbody>
+</table>
+<p>Back to discovery: what do writers who publish in several outlets do first on a writing day (RQ-01) for the owner; which records of their own work turned out wrong (RQ-03) for the owner.</p>
+<h2>Slide 1</h2>
+<p>Decision asked: which list goes first into the next version. Recommendation (author's): fixes to what v1 already claims, before the three next items.
+Situation: Commonplace v1 is a public demo on invented data, built for one writer's own morning. Complication: no other writer has used or tested it, and three claims on its public pages fail on the demo itself. Answer: fix the claims that fail, then run the planned test week before building more.</p>
+<h2>Ghost deck</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title (full sentence)</th>
+<th>Evidence (file, line, tag, n of N) or [evidence missing]</th>
+<th>Main flow / appendix, and why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Commonplace has not been used or tested by any writer other than its author.</td>
+<td><code>day.html:331</code> "No interviews and no user tests yet"; <code>ux/02-research/synthesis-commonplace-v1.md</code>, 0 of 0 [Observed]</td>
+<td>main: it bounds every later title</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The calendar shows slipped plans as still planned, against what the case promises.</td>
+<td>trace C-10: <code>case.html:175</code> against <code>index.html:361-365</code>; three past plans shown as Planned on 2026-12-23 [Observed]</td>
+<td>main: a promise on the public page</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Three of the four numbers on Today count something other than their label.</td>
+<td>trace C-12; <code>index.html:379-381</code>; <code>ux/03-define/success-metrics-commonplace-v1.md</code> check 1 [Observed]</td>
+<td>main: it decides what the next version measures</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A note can be lost while the screen says it was saved.</td>
+<td>heuristic H-02, <code>index.html:331</code>, <code>index.html:657</code> [Observed]; one evaluator, a model; no human pass</td>
+<td>main: it touches the first step of the loop</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ten WCAG 2.2 criteria fail at AA on the reviewed screens, the level not yet committed.</td>
+<td><code>ux/05-test/accessibility-review-commonplace-v1.md</code> [Observed, Estimate for ratios]</td>
+<td>main: fixes are cheap and the page is public</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The three next items rest on the author's belief only.</td>
+<td>A-04 in <code>ux/01-frame/assumption-map-commonplace-v1.md</code>, [Assumption], one voice</td>
+<td>main: the reason for the recommendation</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The test week of five writers is the cheapest way to learn whether the morning loop works for anyone else.</td>
+<td><code>pdf/case-pdf.html:331</code>; [evidence missing] for "cheapest": no cost estimate on file</td>
+<td>main, once the claim is sourced; else appendix</td>
+</tr>
+</tbody>
+</table>
+<p>Pyramid check: titles 2 to 5 support "fix the claims first"; title 6 supports "before the next items"; title 7 supports "then test". Read alone, in order, the titles carry the argument. Count: 7 titles against a budget of [set by presenter]; cut stopped here.</p>
+<h2>Sample</h2>
+<p>Sources, not participants: the v1 code and pages at commit 6897c99 and two outside sources opened on 2026-12-23 (<code>ux/02-research/desk-research-commonplace-v1.md</code>); not covered: every user. The author's own use is P0 (designer) and is not a sample.</p>
+<h2>Slide checks and cover note</h2>
+<p>Slide checks: not run; no slides are built before step 15.
+Cover note (draft): "Decision: which list goes first in the next version of Commonplace. Recommendation: fix the three claims that fail on the public demo, then run the planned test week. Needed from me: the slide budget and a check of the figures. Decided by the author; no second reader yet."</p>
+<h2>Source appendix</h2>
+<table>
+<thead>
+<tr>
+<th>Slide</th>
+<th>Source file and line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>day.html:331</code>; <code>ux/02-research/synthesis-commonplace-v1.md</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>case.html:175</code>; <code>index.html:361-365</code>; <code>ux/02-research/trace-commonplace-v1.md</code> C-10</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>index.html:379-381</code>; <code>ux/03-define/success-metrics-commonplace-v1.md</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>index.html:331</code>, <code>index.html:657</code>; <code>ux/05-test/heuristic-review-commonplace-v1.md</code> H-02</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>ux/05-test/accessibility-review-commonplace-v1.md</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>ux/01-frame/assumption-map-commonplace-v1.md</code> A-04</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>pdf/case-pdf.html:331</code></td>
+</tr>
+</tbody>
+</table></div></body></html>

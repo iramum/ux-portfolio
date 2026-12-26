@@ -1,0 +1,408 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/08-portfolio/case-study-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/08-portfolio/case-study-commonplace-v1.md</code></p><h1>A writer's morning now starts on one screen, for the one writer who has used it so far</h1>
+<p><strong>Decision this serves:</strong> use this case, in place of or beside the published case page, in hiring conversations; <strong>Decider:</strong> designer; <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> pending permission; draft up to ⛔ [step 5: the designer's mistake; step 9: permission rows unknown; step 14: publishing is the designer's act]
+File: ux/08-portfolio/case-study-commonplace-v1.md
+Reader: hiring reader for a product or UX design role, slot [set by designer]; Period of the work: own use before 2026-11 [GAP: start date]; the public version built 2026-11-24 to 2026-11-26 (v1 history, commits db50175 to 6897c99); Existing case compared: <code>case.html</code> and <code>pdf/case-pdf.html</code> at commit 6897c99</p>
+<p>Anonymisation: the demo writer is invented and stays unnamed here ("the demo writer"); the outlets in the demo are invented and not named; no person, client or employer appears. Records read: <code>ux/decisions.md</code>, <code>ux/02-research/synthesis-commonplace-v1.md</code> (0 of 0), <code>ux/02-research/trace-commonplace-v1.md</code>, <code>ux/05-test/usability-test-commonplace-v1.md</code> (not run), <code>ux/06-ship/impact-readout-commonplace-v1.md</code> (built, not live), <code>ux/06-ship/red-team-commonplace-v1.md</code>, and the v1 commit history.</p>
+<h2>I designed and built it alone, so every call in it was mine</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Proposed by (role)</th>
+<th>Final call (role)</th>
+<th>My part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the morning screen shows and in which order</td>
+<td>designer</td>
+<td>designer</td>
+<td>all of it</td>
+</tr>
+<tr>
+<td>Where facts come from (outlet versus manual status)</td>
+<td>designer</td>
+<td>designer</td>
+<td>all of it</td>
+</tr>
+<tr>
+<td>How the case page opens</td>
+<td>designer</td>
+<td>designer</td>
+<td>eight layouts compared, one kept</td>
+</tr>
+<tr>
+<td>The code</td>
+<td>designer, with an AI coding tool (<code>case.html:102</code>)</td>
+<td>designer</td>
+<td>prompts, review, every merge</td>
+</tr>
+<tr>
+<td>The day illustrations</td>
+<td>designer, drawn with an image model (commit 5aba7e6, 2026-11-25)</td>
+<td>designer</td>
+<td>choice among five series, edits</td>
+</tr>
+</tbody>
+</table>
+<h2>Four choices shaped it, and two of them traded a louder screen for a quieter one</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Context</th>
+<th>Options</th>
+<th>Chosen</th>
+<th>What it gave up</th>
+<th>Path not pursued, why</th>
+<th>Source, date</th>
+<th>Proof (screen ref or none)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>In the designer's own content calendar, statuses went stale because a person had to update them (<code>case.html:175</code>)</td>
+<td>statuses set by hand; facts read from where the piece lives</td>
+<td>published pieces and posts read from the outlets; only plans are typed</td>
+<td>a working demo without a data job: the public demo reads one frozen file, so plans stop turning "missed" (trace C-10)</td>
+<td>hand-set statuses, because they went stale</td>
+<td><code>case.html:175</code>, <code>case.html:197</code>; case page first committed 2026-11-24 (97658d1)</td>
+<td>the calendar, <code>index.html:459</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Today had to answer "what needs me first"</td>
+<td>latest note before the calendar; calendar in the middle with the note beside it</td>
+<td>calendar in the middle, latest note on the right</td>
+<td>the note as the first thing seen</td>
+<td>note before the calendar, tried on 2026-11-26 (ce2e26c) and moved back the same day (39ed7e5); reason [GAP: not in the record]</td>
+<td>commits ce2e26c, 39ed7e5, 2026-11-26</td>
+<td>Today, <code>index.html:397-402</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>The missed-date count had to stand out without alarming</td>
+<td>a red tile; a red number and marker on a plain tile</td>
+<td>red number and marker, no red fill</td>
+<td>some reach for the eye</td>
+<td>the red fill, removed on 2026-11-26 (ce2e26c); reason [GAP]</td>
+<td>commit ce2e26c, 2026-11-26</td>
+<td>Today counts, <code>index.html:388</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>The day page needed an opening</td>
+<td>eight layouts behind switches (?top=2 to ?top=8)</td>
+<td>variant 1</td>
+<td>seven layouts and their styles, removed</td>
+<td>variants 2 to 8, removed on 2026-11-26 (aa52b50); one, a revert, on the same day (93735fd); reasons [GAP]</td>
+<td>commits 7e44932 to aa52b50, 2026-11-25 to 2026-11-26</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h2>The mistake is the designer's to name</h2>
+<p>What happened: [GAP: the designer's mistake]; So what: [GAP]; Now what: [GAP]. Not written for the designer.</p>
+<h2>Not tested with users</h2>
+<table>
+<thead>
+<tr>
+<th>Question or task</th>
+<th>[n] of [N], real, [SYNTHETIC] or [Invented]</th>
+<th>Source, date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does a writer other than the author reach a first written line from the morning screen?</td>
+<td>not tested with users: 0 of 0</td>
+<td><code>ux/05-test/usability-test-commonplace-v1.md</code>, 2026-12-23</td>
+</tr>
+<tr>
+<td>What writers do first on a writing day</td>
+<td>0 of 0 interviews</td>
+<td><code>ux/02-research/synthesis-commonplace-v1.md</code>, 2026-12-23</td>
+</tr>
+<tr>
+<td>The demo writer, her readers, pieces and numbers</td>
+<td>[Invented]</td>
+<td><code>README.md:5</code>; <code>case.html:114</code></td>
+</tr>
+<tr>
+<td>Desk research behind the day page</td>
+<td>34 sources counted by the author, notes not in reach; two outside sources opened</td>
+<td><code>day.html:331</code>; <code>ux/02-research/desk-research-commonplace-v1.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Nothing has been measured yet beyond the author's own account</h2>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Figure, or fictional / illustrative, or [not measured]</th>
+<th>Source</th>
+<th>Base</th>
+<th>Period</th>
+<th>Other changes in that period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The author's morning starts on one screen</td>
+<td>[not measured]; [Said] by the author</td>
+<td><code>case.html:217-218</code></td>
+<td>one person, the author</td>
+<td>[GAP]</td>
+<td>not checked</td>
+</tr>
+<tr>
+<td>Numbers on the demo screens (reads, views, followers, earnings)</td>
+<td>fictional / illustrative</td>
+<td><code>data/latest.json</code>, generated 2026-11-25</td>
+<td>invented</td>
+<td>invented</td>
+<td>not applicable</td>
+</tr>
+<tr>
+<td>Mornings with a first line, for other writers</td>
+<td>[not measured]</td>
+<td><code>ux/03-define/success-metrics-commonplace-v1.md</code> M-01</td>
+<td>none</td>
+<td>none</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h2>An AI coding tool wrote code and an image model drew the day; the product calls were mine</h2>
+<p>Model produced: code, through AI-assisted coding (<code>case.html:102</code>); the timeline illustrations of the day page, drawn with an image model according to the record (commit 5aba7e6, 2026-11-25; image folders with <code>gpt</code> in their names). Designer decided, checked or rewrote: the screens and their order, the flow, every layout comparison and what was kept, the brief rules for Write with AI (<code>index.html:510</code>), the choice among five illustration series. The hero illustration is credited to the designer in the record (f8186e8, 2026-11-25). How much of the code the designer rewrote: [GAP].</p>
+<h2>May I show this</h2>
+<table>
+<thead>
+<tr>
+<th>Item (label only)</th>
+<th>Kind</th>
+<th>Owner (role)</th>
+<th>Status</th>
+<th>Ask whom (role), what</th>
+<th>Cleared on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App screens on invented data</td>
+<td>screen</td>
+<td>designer</td>
+<td>unknown</td>
+<td>designer: clear for portfolio use (<code>self-approved</code> in solo)</td>
+<td></td>
+</tr>
+<tr>
+<td>Case page and PDF text</td>
+<td>text</td>
+<td>designer</td>
+<td>unknown</td>
+<td>designer, as above</td>
+<td></td>
+</tr>
+<tr>
+<td>Day timeline illustrations</td>
+<td>image, model-made</td>
+<td>designer, under the image tool's terms</td>
+<td>unknown</td>
+<td>designer: do the tool's terms allow portfolio use, and is a disclosure line added?</td>
+<td></td>
+</tr>
+<tr>
+<td>Hero illustration</td>
+<td>image</td>
+<td>designer</td>
+<td>unknown</td>
+<td>designer</td>
+<td></td>
+</tr>
+<tr>
+<td>Quote from a writer's public post (<code>day.html:360</code>)</td>
+<td>quote, third party</td>
+<td>the post's author</td>
+<td>unknown</td>
+<td>designer: may a short quote with attribution be shown? check with a qualified adviser</td>
+<td></td>
+</tr>
+<tr>
+<td>Survey figure "Only 6%" (<code>day.html:359</code>)</td>
+<td>figure, third party</td>
+<td>survey publisher</td>
+<td>not shareable as written</td>
+<td>the figure is not in the opened release (trace C-06): remove or correct before showing</td>
+<td></td>
+</tr>
+<tr>
+<td>Fonts Newsreader, Inter, Source Serif 4 (<code>case.html:223</code>)</td>
+<td>type</td>
+<td>font authors</td>
+<td>unknown</td>
+<td>designer: confirm the licence covers web use</td>
+<td></td>
+</tr>
+<tr>
+<td>Outbound links to an outlet address for invented pieces (<code>index.html:541</code>)</td>
+<td>link</td>
+<td>the outlet</td>
+<td>unknown</td>
+<td>designer: does the address belong to a real publication?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Fitted for a hiring reader</h2>
+<table>
+<thead>
+<tr>
+<th>What moved</th>
+<th>Why</th>
+<th>Facts changed: none</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Not tested with users" moved from the day page into the main case</td>
+<td>the reader's first question (red team, sceptic question 1)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>The role table leads, before the screens</td>
+<td>the reader asks which part was the designer's alone</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Screens shrink to one proof per decision</td>
+<td>the reader decides on choices, not on polish</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h2>Against the published case (existing-case mode)</h2>
+<table>
+<thead>
+<tr>
+<th>Published claim</th>
+<th>Kept / changed / cut</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Personal tool, demo on invented data" (<code>case.html:104</code>)</td>
+<td>kept</td>
+<td>traced</td>
+</tr>
+<tr>
+<td>"The morning is one screen now" (<code>case.html:217</code>)</td>
+<td>changed: "for the author"</td>
+<td>base is one person (red team)</td>
+</tr>
+<tr>
+<td>"A plan that missed its date turns red with one action: move it." (<code>case.html:175</code>)</td>
+<td>changed: true for plans added in the browser; the demo data is frozen</td>
+<td>trace C-10</td>
+</tr>
+<tr>
+<td>"Seven screens, one morning" (<code>case.html:163</code>)</td>
+<td>changed: seven of the twelve screens</td>
+<td>trace C-03</td>
+</tr>
+<tr>
+<td>"Five of them are hers, one belongs to AI, and two run on their own" (<code>case.html:137</code>)</td>
+<td>cut from this case</td>
+<td>the split is unclear (trace C-04)</td>
+</tr>
+<tr>
+<td>"Ideas come from five sources: her notes, ..." (<code>case.html:172</code>)</td>
+<td>cut from this case</td>
+<td>notes are not an idea source in the demo (trace C-16)</td>
+</tr>
+<tr>
+<td>"one of them showed volume for 7 searches out of 931" (<code>case.html:182</code>)</td>
+<td>cut until sourced</td>
+<td>untraced (C-08)</td>
+</tr>
+<tr>
+<td>The six decision principles (<code>case.html:195-200</code>)</td>
+<td>changed: four decisions with the option each gave up</td>
+<td>no losing option on file for the six</td>
+</tr>
+<tr>
+<td>"Built with AI-assisted coding (Claude Code)" (<code>case.html:102</code>)</td>
+<td>changed: adds the image model</td>
+<td>commit 5aba7e6</td>
+</tr>
+</tbody>
+</table>
+<h2>40-word version (pending permission until every row is cleared)</h2>
+<p>I designed and built Commonplace alone: one morning screen for a writer who publishes in several outlets. My own mornings start there now. No other writer has tried it yet; the next step is a week with five writers.</p>
+<h2>One-page version (pending permission until every row is cleared)</h2>
+<p>Commonplace began as my own tool. My writing mornings started in several places, analytics, search data, a calendar, research files and notes, and I built one screen to replace them. The public version shows the same product for any writer, on an invented writer and invented numbers.</p>
+<p>I made every call, with an AI coding tool for the code and an image model for the day illustrations. Four choices shaped it. Facts come from where a piece lives, because hand-set statuses went stale; the cost is that the frozen demo no longer marks slipped plans. Today keeps the calendar in the middle and the latest note beside it, after I tried the note first. The missed count is a red number, not a red tile. The day page opens with the first of eight layouts I compared.</p>
+<p>It has not been tested with users: 0 of 0 interviews and sessions. The only result is my own morning, which I have not measured. What I would test: five writers, one week each, the time from opening the app to the first written line.</p>
+<p>[GAP: the designer's mistake and what changed after it.]</p>
+<h2>Walkthrough outline (shares of a slot [set by designer], a quarter kept for questions)</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Minutes or share</th>
+<th>One idea</th>
+<th>Proof shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening</td>
+<td>one tenth</td>
+<td>one screen for my writing mornings, built alone</td>
+<td>Today</td>
+</tr>
+<tr>
+<td>Stakes</td>
+<td>one twentieth</td>
+<td>for the author, time before the first line; for anyone else, unknown</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Decisions 1 to 4</td>
+<td>three tenths</td>
+<td>each with what it gave up</td>
+<td>the calendar; Today</td>
+</tr>
+<tr>
+<td>The mistake</td>
+<td>one tenth</td>
+<td>[GAP]</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>one twentieth</td>
+<td>not measured, not tested with users</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Lesson</td>
+<td>three twentieths</td>
+<td>[GAP: depends on the mistake]</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Questions</td>
+<td>one quarter</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Likely questions: "Did real people use it?": no, 0 of 0, the test week is planned. "Where do the numbers come from?": invented, generated on 2026-11-25. "What did the AI do?": code and the day illustrations; the product calls and the brief rules are mine. "Why the calendar in the middle?": [GAP: the reason is not in the record]. "What would you do differently?": [GAP: the designer's answer].</p>
+<p>Checks run (<code>references/case-checks.md</code>): anonymisation, pass (no person, client, employer, contact or handle; the demo writer unnamed); titles-only read, pass (each section title is a claim); generic text, one fix made ("The morning is one screen now" gets its base); do-not-claim, pass, with the hero illustration credited by the record only.</p></div></body></html>

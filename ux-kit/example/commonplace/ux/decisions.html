@@ -1,0 +1,117 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/decisions.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/decisions.md</code></p><h1>Decisions: Commonplace v1</h1>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Options considered</th>
+<th>Downside accepted</th>
+<th>Decider (role)</th>
+<th>Date</th>
+<th>Revisit when</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEC-01</td>
+<td>Run stage 0 in solo mode, to show the whole route on one product</td>
+<td>skip stage 0 (the router default for solo); run it</td>
+<td>four stage 0 files hold little that a solo owner needs; two of them end in an honest stop</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>a stage 0 file is quoted as if a client existed</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-02</td>
+<td>The project question: which change goes into the next version of Commonplace, the items listed as next (<code>case.html:219</code>) or fixes to what the shipped screens already claim</td>
+<td>next items first; fixes first; both at half size</td>
+<td>[GAP] until the owner chooses</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>the owner sets an appetite</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-03</td>
+<td>v1 stays frozen: findings become a list for the next version; no file in v1 is edited</td>
+<td>edit v1 in place; freeze v1</td>
+<td>the public demo keeps its known defects until a new version ships</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>a defect misleads a visitor about the work (see <code>ux/06-ship/red-team-commonplace-v1.md</code>)</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-04</td>
+<td>How a plan becomes "missed" in the next version (<code>ux/04-design/ideas-and-options-commonplace-v1.md</code>)</td>
+<td>O-00 keep current; O-01 by today's date; O-02 say how old the data is; O-03 ask once</td>
+<td>depends on the option: see its "Gives up" line</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>a published piece shows as missed, or red is ignored</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-05</td>
+<td>Which heuristic fixes go into the next version (<code>ux/05-test/heuristic-review-commonplace-v1.md</code>, ranked list)</td>
+<td>the three severity 3 fixes only; severity 3 and 2; all ten</td>
+<td>fixes left out stay visible in the public demo</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>a human evaluator rates a severity differently</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-06</td>
+<td>The WCAG 2.2 level the next version commits to (<code>ux/05-test/accessibility-review-commonplace-v1.md</code>)</td>
+<td>A; AA; no commitment for a demo</td>
+<td>🔴 at AA, ten criteria that fail must be fixed before the claim "checked at AA" can be made</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>the product is offered to other writers</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-07</td>
+<td>When testing with assistive technology happens</td>
+<td>before the next version ships; after; not planned</td>
+<td>[GAP] until a date is set</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>the next version has a build</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-08</td>
+<td>First list for the next version (<code>ux/06-ship/impact-readout-commonplace-v1.md</code>, slide 1)</td>
+<td>fixes to claims that fail first; the three next items first</td>
+<td>the next items wait a version</td>
+<td>author (solo)</td>
+<td>2026-12-23</td>
+<td>the test week shows the fixes do not matter to writers</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-09</td>
+<td>Risks on the public case page while v1 is frozen (<code>ux/06-ship/red-team-commonplace-v1.md</code>)</td>
+<td>lift DEC-03 for <code>case.html</code> and edit the blocks line; accept until the next version</td>
+<td>a hiring reader may find the calendar promise failing on the demo</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>the case is sent with an application</td>
+<td>proposed</td>
+</tr>
+<tr>
+<td>DEC-10</td>
+<td>Hold S-3, opening a real AI session from the product, until stranger text and personal data have a control at input assembly (<code>ux/07-ai/ai-contract-and-evals-commonplace-v1.md</code>)</td>
+<td>ship S-3 with the prompt only; hold S-3; drop S-3</td>
+<td>the next version keeps copy and paste</td>
+<td>owner (solo)</td>
+<td>2026-12-23</td>
+<td>C-2 to C-4 pass</td>
+<td>proposed</td>
+</tr>
+</tbody>
+</table></div></body></html>

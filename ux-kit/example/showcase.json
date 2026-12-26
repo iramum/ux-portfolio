@@ -1,0 +1,910 @@
+{
+  "ux-kit-router": {
+    "input": "The demo project folder: Commonplace, a writing tool shown on invented data.",
+    "did": [
+      "Read the folder and set up a project context file in solo mode.",
+      "Checked all nine stages for their main file. At first, all were missing.",
+      "Ran again after the whole route and noted where each stage stopped."
+    ],
+    "result_title": "Next skill: the research plan, because no real sessions exist and every later stage leans on them.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Stage",
+        "State after the run",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Frame",
+          "draft",
+          "the owner has not picked a problem question"
+        ],
+        [
+          "Research",
+          "stopped",
+          "0 of 0 interview sessions"
+        ],
+        [
+          "Test",
+          "draft",
+          "success lines not signed, no sessions"
+        ],
+        [
+          "Portfolio",
+          "draft",
+          "waits for permissions and the designer's own mistake"
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Whether to run the research plan next, instead of polishing a version no writer has seen."
+  },
+  "ux-brief-and-call": {
+    "input": "No client brief, so the product's own case pages were read as one.",
+    "did": [
+      "Split the pages into 16 units, each labelled decision, generic, assumption or claim to check.",
+      "Checked budget, decider, deadline, past tries, success measures and scope.",
+      "Wrote five questions for the owner, each tied to scope."
+    ],
+    "result_title": "9 of 16 brief units are real decisions. Budget, deadline and success measures are missing.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Brief line",
+        "Label",
+        "Why"
+      ],
+      "rows": [
+        [
+          "A plan that missed its date turns red, with one action: move it",
+          "decision",
+          "a promise about built behaviour"
+        ],
+        [
+          "Design for moments, not features",
+          "generic",
+          "fits any product brief unchanged"
+        ],
+        [
+          "The writer lacks one place that says what the data means this morning",
+          "assumption",
+          "stated as fact, with no source"
+        ],
+        [
+          "Desk research: 34 sources and a trends check",
+          "claim to check",
+          "the notes are not in the project"
+        ]
+      ]
+    },
+    "stopped": "The call parts were skipped: in solo mode there is no client to call.",
+    "you_decide": "New features next, or first making the built screens match the case page."
+  },
+  "ux-stakeholder-map": {
+    "input": "One decision: which change goes into the next version of Commonplace.",
+    "did": [
+      "Listed five roles, from the owner to the outlets whose data the product reads, and tagged every cell as fact or guess.",
+      "Placed the roles on a power and interest grid.",
+      "Wrote one question per key role that could prove the designer wrong."
+    ],
+    "result_title": "\"Nobody else decides. The open questions are about users and platforms, not sign-off.\"",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Role",
+        "Decision right",
+        "Question that could prove the belief wrong"
+      ],
+      "rows": [
+        [
+          "Owner",
+          "decides (fact)",
+          "With what writers said, which change goes first?"
+        ],
+        [
+          "Writers who publish in several outlets",
+          "informed, no channel to them yet (fact)",
+          "Walk me through the first hour of your last writing day."
+        ],
+        [
+          "Outlets whose data the product reads",
+          "can block (guess)",
+          "Which data do your terms allow a personal tool to read?"
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Confirm the map, and who to ask first. The map suggests a writer, before any platform."
+  },
+  "ux-scope-and-fee": {
+    "input": "A personal tool with no client, no offer and no price.",
+    "did": [
+      "Looked for client words, an offer or a price.",
+      "Found none, so its own stop rule fired.",
+      "Wrote down what would reopen the file."
+    ],
+    "result_title": "Stopped: nothing is offered or bought, so there is nothing to price.",
+    "excerpt": {
+      "type": "quote",
+      "text": "What would reopen this file: the owner writes an offer statement (for example, Commonplace offered to other writers, or the route itself sold as a service)."
+    },
+    "stopped": "Stopped at the start: pricing would mean inventing numbers, so it wrote no options and no floor rate.",
+    "you_decide": "Whether Commonplace will ever be offered to other writers. That would restart this file."
+  },
+  "ux-ai-with-clients": {
+    "input": "The pages that say how Commonplace was made.",
+    "did": [
+      "Listed six tasks, from code to illustrations, and asked what AI did in each.",
+      "Sorted data into what may go into an AI tool and what never may.",
+      "Drafted a disclosure line for the owner to approve."
+    ],
+    "result_title": "0 of 6 tasks have a confirmed AI mode, so nothing can go on a page yet.",
+    "excerpt": {
+      "type": "quote",
+      "text": "Built in code with an AI coding assistant, which drafted parts of the code that I read, changed and tested. The illustrations on the day page were made with an image model from my prompts."
+    },
+    "stopped": "No page changed: the second sentence holds only if the owner confirms a model made the illustrations.",
+    "you_decide": "Mark what AI really did, then approve or rewrite the line."
+  },
+  "ux-problem-frame": {
+    "input": "The request as it arrived: three next features listed on the case page.",
+    "did": [
+      "Took the solution words out and wrote the problem as a person and an obstacle.",
+      "Split what is known, unknown and assumed.",
+      "Tested three how-might-we questions for width."
+    ],
+    "result_title": "Problem, shortened: a writer who publishes in several outlets wants to get from 'what needs me' to the first written line, but their material, numbers and plans sit in different places.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "How might we...",
+        "Verdict"
+      ],
+      "rows": [
+        [
+          "help writers write more?",
+          "too wide: any writing tool fits"
+        ],
+        [
+          "help a writer who publishes in several outlets get from the start of a writing day to the first written line, without rebuilding the state of their work by hand?",
+          "proposed"
+        ],
+        [
+          "show a writer which plans slipped?",
+          "too narrow: it already names a fix"
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Pick one how-might-we line. The problem sentence rests on the owner's own account until writers are asked."
+  },
+  "ux-jobs-to-be-done": {
+    "input": "The owner's own job lines on the case pages, with no interviews behind them.",
+    "did": [
+      "Wrote seven jobs without the product in them, each marked as a hypothesis.",
+      "Filled the four forces only where a real line exists. The rest read 'to confirm'.",
+      "Found one place where the page and the code disagree."
+    ],
+    "result_title": "Seven jobs, all hypotheses. None can be chosen yet.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Job",
+        "Push, in the owner's own words"
+      ],
+      "rows": [
+        [
+          "see what needs attention first at the start of a writing day",
+          "\"My morning used to start in several places\""
+        ],
+        [
+          "learn honestly that a planned piece slipped",
+          "\"many statuses were stale, because a person had to update them\""
+        ],
+        [
+          "send a bio of the right length when an editor asks",
+          "\"it always lives in an old email\""
+        ]
+      ]
+    },
+    "stopped": "Stopped before choosing a job: most forces read 'to confirm', and one voice is not enough to pick.",
+    "you_decide": "Which job the next version is for, once interviews fill in the forces."
+  },
+  "ux-assumption-map": {
+    "input": "The beliefs behind the problem frame, the jobs map and the brief.",
+    "did": [
+      "Wrote nine claims that can be proved false and graded the evidence behind each.",
+      "Placed them by importance against evidence. Four important claims have only weak evidence.",
+      "Ranked those four for research, each with a rival explanation and a kill result written before any test."
+    ],
+    "result_title": "Research first: do writers want new features more than they want the built screens fixed?",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Rank",
+        "Claim",
+        "Rival explanation"
+      ],
+      "rows": [
+        [
+          "1",
+          "Writers want the three next items more than fixes to what is built",
+          "their biggest loss is trust in what the screens show"
+        ],
+        [
+          "2",
+          "Writers would make one screen their first stop",
+          "they already have a first stop and keep it"
+        ],
+        [
+          "3",
+          "Writers open several sources before they write",
+          "the owner's morning is shaped by a day job, not by writing"
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Confirm the order, and draw the cut line: which bets go untested, and the risk you accept below it."
+  },
+  "ux-desk-research": {
+    "input": "The open claims from the assumption map, plus three figures on the case pages.",
+    "did": [
+      "Opened the sources behind the figures and quoted the passages.",
+      "Graded each finding as established or only suggestive, with a reason.",
+      "Listed what no source answered, as questions for interviews."
+    ],
+    "result_title": "Nothing found on the four claims that matter most, so they go to interviews.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Claim on the page",
+        "What the source showed"
+      ],
+      "rows": [
+        [
+          "\"Only 6% of independent writers live on it\"",
+          "not in the survey release, and the survey asked a different group"
+        ],
+        [
+          "\"Substack says 15 people clicked... Medium says 2\"",
+          "confirmed word for word, in one writer's post"
+        ],
+        [
+          "\"Write Up, 2024\" as a source",
+          "cannot be checked: no title, author or link"
+        ]
+      ]
+    },
+    "stopped": "The owner never approved the brief. The demo read sources anyway, and says so.",
+    "you_decide": "Approve the brief and the sources, and decide whether the 6% figure stays on the page."
+  },
+  "ux-research-plan": {
+    "input": "The open questions from desk research and the assumption map.",
+    "did": [
+      "Wrote three research questions, each with a method and its limit.",
+      "Wrote recruitment criteria as recent actions, and a screener with a fake product name to catch made-up answers.",
+      "Drafted a consent kit."
+    ],
+    "result_title": "Interviews about the last writing day. 0 booked: no way to reach writers exists yet.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Research question",
+        "Method",
+        "Cannot answer"
+      ],
+      "rows": [
+        [
+          "What do writers do first on a writing day?",
+          "interview about the last writing day, in order",
+          "how many writers do it, or whether they would switch"
+        ],
+        [
+          "Where do things noticed away from the desk end up?",
+          "interview, with the writer showing a real note",
+          "how often notes are lost across a year"
+        ],
+        [
+          "What happened when their own records turned out wrong?",
+          "interview: the story of the last time",
+          "which fix they would pay for"
+        ]
+      ]
+    },
+    "stopped": "Nobody was booked: the owner has not signed, and a qualified adviser has not approved the consent kit.",
+    "you_decide": "Agree the questions, sign the plan, and find a way to reach writers."
+  },
+  "ux-interview-guide": {
+    "input": "The three research questions from the plan. The owner gave no draft questions.",
+    "did": [
+      "Wrote a script where every line asks about one past day, never about the future.",
+      "Ran obvious first-draft questions through a strike list.",
+      "Added a note sheet that keeps exact quotes apart from interpretation."
+    ],
+    "result_title": "\"Can you take me through the last day you sat down to write? Start from the moment you began.\"",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "First draft",
+        "Problem",
+        "Rewrite"
+      ],
+      "rows": [
+        [
+          "Would you use one screen that shows what needs you each morning?",
+          "future intent, a pitch",
+          "cut: asked through the last writing day instead"
+        ],
+        [
+          "How often do you check your stats?",
+          "asks how often",
+          "On that day, what did you open or look at before the first line?"
+        ],
+        [
+          "Do you keep notes and use them for pieces?",
+          "yes or no, two questions in one",
+          "Think of the last thing you noticed away from your desk. What did you do with it?"
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Set length and numbers, do a dry run with a real person, and approve the guide."
+  },
+  "ux-synthesis": {
+    "input": "No interviews to synthesise, and three published case pages to audit.",
+    "did": [
+      "Found 0 of 0 sessions and listed demo content that must never count.",
+      "Checked 22 claims on the case pages against their sources.",
+      "Wrote a fix list for every claim that failed."
+    ],
+    "result_title": "7 claims traced and 7 mismatched. The calendar promise fails on the public demo.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Claim on the page",
+        "Status",
+        "Why"
+      ],
+      "rows": [
+        [
+          "A plan that missed its date turns red",
+          "mismatch",
+          "plans from the data file never turn red on the frozen demo"
+        ],
+        [
+          "Seven screens, one morning",
+          "mismatch",
+          "the menu lists 13 entries"
+        ],
+        [
+          "No interviews and no user tests yet",
+          "traced",
+          "the honest status holds"
+        ],
+        [
+          "7 searches out of 931",
+          "untraced",
+          "the keyword export is not in the project"
+        ]
+      ]
+    },
+    "stopped": "Stopped before themes: below two real sessions it writes none rather than invent them.",
+    "you_decide": "Decide each fix: change the page, change the product, or accept the risk."
+  },
+  "ux-synthetic-check": {
+    "input": "All the invented demo material: the demo writer, her notes, reader types, a pain map, and illustrations of unknown origin.",
+    "did": [
+      "Checked seven claims against real evidence. None had any.",
+      "Turned two of them into hypotheses with a real interview test.",
+      "Followed each claim to every page that repeats it."
+    ],
+    "result_title": "A pain map shows \"checked\" on screen, though no check ever happened.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Invented claim",
+        "Verdict"
+      ],
+      "rows": [
+        [
+          "\"How do I price my work?\" asked 38 times in comments",
+          "rejected: invented detail, demo texture only"
+        ],
+        [
+          "Nine reader pains shown as checked",
+          "rejected as evidence until each has a real source"
+        ],
+        [
+          "Five reader types",
+          "rejected: they echo the product, never a persona"
+        ],
+        [
+          "A writer does not start the day by reading analytics",
+          "kept as a hypothesis to test in interviews"
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Which label changes to make in the next version and on the case page."
+  },
+  "ux-personas": {
+    "input": "No interviews, only the owner's own account and the jobs map.",
+    "did": [
+      "Left out the demo writer, the reader types and the pain map, because they are invented.",
+      "Wrote two proto-personas, each line with the question that would test it.",
+      "Marked every design implication as untested."
+    ],
+    "result_title": "Two proto-personas, marked untested: the writer with a day job, and the contributor to several outlets.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Line",
+        "Question that would test it"
+      ],
+      "rows": [
+        [
+          "Writes in the evening, after other work",
+          "Where were you the last time you wrote a first line?"
+        ],
+        [
+          "Has started own pieces and not finished them",
+          "Tell me about the last piece you started and did not publish."
+        ],
+        [
+          "Numbers for one piece disagree across platforms",
+          "Tell me about the last time two numbers about your work did not match."
+        ]
+      ]
+    },
+    "stopped": "Stopped before real personas: there are no interviews yet, so it wrote proto-personas marked untested instead of inventing users.",
+    "you_decide": "Which persona the next decision serves, once interviews test the lines."
+  },
+  "ux-journey-map": {
+    "input": "One scenario, from sitting down to the first written line, with no sessions.",
+    "did": [
+      "Drew four stages, every cell \"not researched\" unless a source exists.",
+      "Left out the designed demo day, because a designed flow is not the real journey.",
+      "Turned each gap into an interview question."
+    ],
+    "result_title": "\"There is no journey to walk yet.\" The gaps list is the useful part: it is the question list for the first round.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Stage",
+        "What is not known",
+        "Question"
+      ],
+      "rows": [
+        [
+          "Sitting down",
+          "when and where a writing day starts",
+          "Can you take me through the last day you sat down to write?"
+        ],
+        [
+          "Finding out what needs me",
+          "what writers open first, and why it stays first",
+          "On that day, what did you open or look at before the first line?"
+        ],
+        [
+          "The first line",
+          "what happens between choosing and writing",
+          "After you knew what to write, what happened before the first sentence?"
+        ]
+      ]
+    },
+    "stopped": "Stopped at the gaps: a filled map would be the designer's guess.",
+    "you_decide": "Which gap to act on first."
+  },
+  "ux-opportunity-and-scope": {
+    "input": "The outcome from the frame, the built app and every promised item.",
+    "did": [
+      "Listed 24 items, built, promised or fixes, and placed every one.",
+      "Drew three opportunities, each marked as needing an interview.",
+      "Wrote three ideas for the one with an observed record, each with its riskiest belief and a test."
+    ],
+    "result_title": "The thinnest working version breaks at \"see slipped plans\" on the demo data.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Opportunity",
+        "Evidence now"
+      ],
+      "rows": [
+        [
+          "know what needs them before opening several places",
+          "the owner's account only"
+        ],
+        [
+          "find what they noticed earlier when it is time to write",
+          "the owner's account only"
+        ],
+        [
+          "trust that what the product shows about their work is current",
+          "the code shows the product's own records go stale"
+        ]
+      ]
+    },
+    "stopped": "Stopped before cutting scope: no time budget is set, and it proposed none.",
+    "you_decide": "Pick the target opportunity, set the time budget, and make the final cut."
+  },
+  "ux-spec": {
+    "input": "How plans behave in the built calendar: make, show, miss and move.",
+    "did": [
+      "Wrote nine requirements, one behaviour each, with a check a tester can run.",
+      "Wrote two stories with an error path each.",
+      "Listed open questions, such as what 'missed' means."
+    ],
+    "result_title": "The spec records its own defect: plans from the data file never show as missed.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Requirement",
+        "Check a tester runs"
+      ],
+      "rows": [
+        [
+          "A plan added in the browser shows as missed when its date is before today",
+          "add a plan dated yesterday and reload: it shows red"
+        ],
+        [
+          "A plan from the data file shows as missed only if its stored flag says so",
+          "on the demo, three past plans still show as Planned"
+        ],
+        [
+          "Saving a plan with an empty title does nothing and shows nothing",
+          "clear the title and press Save: no message"
+        ]
+      ]
+    },
+    "stopped": "Handoff and the ready check were not run: no new screens exist yet.",
+    "you_decide": "Whether 'missed' comes from a stored flag or from today's date, and what is marked final."
+  },
+  "ux-success-metrics": {
+    "input": "The owner's own test plan: five writers, one week each, the morning only.",
+    "did": [
+      "Kept two of five quality dimensions, dropped three with reasons.",
+      "Wrote three metrics and two guardrails.",
+      "Checked the four numbers on the Today screen against the data fields behind them."
+    ],
+    "result_title": "Three of the four numbers on Today count something other than their label.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Label on screen",
+        "What it really shows"
+      ],
+      "rows": [
+        [
+          "Reads, 28 days",
+          "search clicks"
+        ],
+        [
+          "Views",
+          "search impressions"
+        ],
+        [
+          "New followers",
+          "a field named for apply clicks"
+        ],
+        [
+          "Pieces live",
+          "pieces live (the one that passes)"
+        ]
+      ]
+    },
+    "stopped": "Not locked: no baseline exists and every target reads 'set by owner', so it invented none.",
+    "you_decide": "Every target and threshold, and locking the plan before the test week."
+  },
+  "ux-ideas-and-options": {
+    "input": "One problem: a writer should learn that a plan slipped, even when the data behind the screen is old.",
+    "did": [
+      "Widened the ideas to nine directions, from close-in to far.",
+      "Wrote three equal concept cards.",
+      "Compared four options, keeping today's design as one, against three criteria, and ran a pre-mortem."
+    ],
+    "result_title": "Two options fail the case page's own promise. Two remain, each with a cost.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Option",
+        "Gives up"
+      ],
+      "rows": [
+        [
+          "Keep current",
+          "slipped plans from the data file show as Planned"
+        ],
+        [
+          "Missed by today's date",
+          "a false 'missed' when a piece went out but was not linked"
+        ],
+        [
+          "Say how old the data is",
+          "the screen still shows the wrong state"
+        ],
+        [
+          "Ask the writer once",
+          "one more question each morning"
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Which directions become cards, and which option wins."
+  },
+  "ux-prototype": {
+    "input": "The public demo, and one question: does a writer get from opening it to a first written line?",
+    "did": [
+      "Wrote a test card, marked 'demo, not a test': no pass line was set before building.",
+      "Listed what is real or faked, and what it cannot prove.",
+      "Checked labels, data, secrets, access and indexing."
+    ],
+    "result_title": "No secrets or real personal data, but the app screens carry no demo label.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Share check",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Secrets",
+          "none found in the files or the full history"
+        ],
+        [
+          "Demo label",
+          "one line in Settings only, missing on the app screens"
+        ],
+        [
+          "Hosted version",
+          "three commits ahead of the portfolio tag"
+        ],
+        [
+          "Indexing",
+          "some pages and the PDFs can still be found by search engines"
+        ]
+      ]
+    },
+    "stopped": "Results not run: no sessions yet, and no pass line has a date.",
+    "you_decide": "Set the pass line, and say yes before the link is shared."
+  },
+  "ux-copy-deck": {
+    "input": "Every string in the flow from a note to a plan, read from the code.",
+    "did": [
+      "Wrote one row per string with its label, limit and longest realistic version.",
+      "Found silent failures in the code and wrote a message for each.",
+      "Listed empty states, and flagged a title that gets cut mid-word."
+    ],
+    "result_title": "\"Saved to your notes\" shows even when the note was not saved.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "What happens in the code",
+        "Proposed message"
+      ],
+      "rows": [
+        [
+          "the browser refused to store the note, but a success message shows",
+          "This note was not saved: your browser's storage is full or blocked. Copy the text before you leave."
+        ],
+        [
+          "Save with an empty title or date does nothing",
+          "Add a title and a date to save this plan."
+        ],
+        [
+          "an empty note is dropped without a word",
+          "Write a line or add a photo first."
+        ]
+      ]
+    },
+    "stopped": null,
+    "you_decide": "Approve each string, and pick one word for a plan that did not go out: missed or slipped."
+  },
+  "ux-heuristic-review": {
+    "input": "One task on the built app: keep a note, plan it for a date, then see that the plan slipped.",
+    "did": [
+      "Walked seven screens and read the code behind them.",
+      "Found ten problems, each tied to a screen and a heuristic.",
+      "Ranked eight fixes by severity and cost."
+    ],
+    "result_title": "Three severe problems: old plans never turn red, a failed save says 'saved', a filter wipes your text.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Problem",
+        "Severity, 0 to 4"
+      ],
+      "rows": [
+        [
+          "Past plans from the data file still read Planned",
+          "3, proposed"
+        ],
+        [
+          "\"Saved to your notes\" shows when the save failed",
+          "3, proposed"
+        ],
+        [
+          "Clicking a filter while typing clears the note",
+          "3, proposed"
+        ],
+        [
+          "\"Reads\" and \"Views\" show search clicks and impressions",
+          "2, proposed"
+        ]
+      ]
+    },
+    "stopped": "One evaluator, a model, and no human pass, so every severity stays proposed.",
+    "you_decide": "Agree the severities, and choose which fixes go into the next version."
+  },
+  "ux-accessibility-review": {
+    "input": "The built code of the note-to-plan flow, read against WCAG 2.2 level AA.",
+    "did": [
+      "Answered 16 criteria rows: pass, fail or 'cannot tell'.",
+      "Estimated contrast from the colours in the code.",
+      "Listed what still needs testing with a screen reader and a keyboard."
+    ],
+    "result_title": "Ten criteria fail at level AA on the reviewed screens.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Element",
+        "Result",
+        "Change"
+      ],
+      "rows": [
+        [
+          "Missed-plan text on pale red",
+          "fail: about 4 to 1, needs 4.5 to 1",
+          "darken the text"
+        ],
+        [
+          "Note and tags fields",
+          "fail: a placeholder is the only label",
+          "add visible labels"
+        ],
+        [
+          "Pop-up messages",
+          "fail: not announced to screen readers",
+          "one live region"
+        ],
+        [
+          "Missed plans in red",
+          "pass: red comes with a symbol and words",
+          "none"
+        ]
+      ]
+    },
+    "stopped": "Some rows read 'cannot tell': keyboard traps and link sizes need a real browser.",
+    "you_decide": "The level the next version commits to, and when testing with assistive technology happens."
+  },
+  "ux-usability-test": {
+    "input": "The demo's Today, Notes and Calendar screens, for a round with five writers.",
+    "did": [
+      "Tied three goals to the riskiest beliefs.",
+      "Wrote four tasks with no path hints, each with a success line.",
+      "Wrote a word-for-word moderator script."
+    ],
+    "result_title": "\"Last week you meant to publish a piece and it did not happen. Find out what is still waiting, and pick a new day for it.\"",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Task",
+        "Done alone means"
+      ],
+      "rows": [
+        [
+          "Keep a detail you noticed at an exhibition",
+          "the note is stored and they say where they would look for it, with no prompt"
+        ],
+        [
+          "Find it again a week later",
+          "they reach the note with no prompt"
+        ],
+        [
+          "Find what is still waiting and pick a new day",
+          "they name a waiting piece and set a new date"
+        ]
+      ]
+    },
+    "stopped": "Not run, 0 of 0: the success lines are not signed, so no session may start.",
+    "you_decide": "Sign the success lines, then judge each goal after real sessions."
+  },
+  "ux-impact-readout": {
+    "input": "A public demo that nobody uses for real, with nothing set up to measure it.",
+    "did": [
+      "Took the intent from the test plan written before launch.",
+      "Filled the before and after table: every row reads 'not measured'.",
+      "Wrote seven full-sentence slide titles."
+    ],
+    "result_title": "Recommendation: fix the three claims that fail on the public demo, then run the planned test week.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "Slide",
+        "Title"
+      ],
+      "rows": [
+        [
+          "1",
+          "Commonplace has not been used or tested by any writer other than its author."
+        ],
+        [
+          "2",
+          "The calendar shows slipped plans as still planned, against what the case promises."
+        ],
+        [
+          "3",
+          "Three of the four numbers on Today count something other than their label."
+        ],
+        [
+          "6",
+          "The three next items rest on the author's belief only."
+        ]
+      ]
+    },
+    "stopped": "No slides were built: titles and figures wait for approval.",
+    "you_decide": "Approve the titles, check the figures, set the slide count."
+  },
+  "ux-red-team": {
+    "input": "The public case page and its demo, read cold as a hiring reader.",
+    "did": [
+      "Wrote what the reader believes and asks first.",
+      "Traced every claim on the page, including the linked demo.",
+      "Wrote sceptic questions with 30-second answers, and an edit list by severity."
+    ],
+    "result_title": "Ready after edits. The one blocking item is a single line about the frozen calendar.",
+    "excerpt": {
+      "type": "quote",
+      "text": "This is a well-made personal tool and a page that describes it in the language of a product study, without the study."
+    },
+    "stopped": "The pre-mortem waits for the owner's own reasons for failure.",
+    "you_decide": "Which edits to make, and whether to change the frozen page now or accept the risk."
+  },
+  "ux-ai-contract-and-evals": {
+    "input": "Write with AI: the product builds a brief the writer copies into their own AI tool.",
+    "did": [
+      "Wrote ten behaviour lines (must do, must never, when unsure), each as a scenario.",
+      "Asked for a control outside the prompt for each must-never line.",
+      "Kept made-up test cases apart from real ones."
+    ],
+    "result_title": "Hold opening a real AI session until stranger text and personal data are checked first.",
+    "excerpt": {
+      "type": "table",
+      "head": [
+        "The brief must never",
+        "Control today"
+      ],
+      "rows": [
+        [
+          "carry text from strangers as an instruction",
+          "none yet: blocks the next step"
+        ],
+        [
+          "carry other people's personal data",
+          "none yet: blocks the next step"
+        ],
+        [
+          "publish anything the model wrote",
+          "no publish step exists in this version"
+        ]
+      ]
+    },
+    "stopped": "The eval pass stopped: 0 real model outputs to read, so it named no failure types.",
+    "you_decide": "Keep or strike each line, and decide whether a change ships."
+  },
+  "ux-case-study": {
+    "input": "The whole project record, from decisions to the code history.",
+    "did": [
+      "Rebuilt the case around four decisions, each with what it gave up.",
+      "Marked every result as not measured or invented, never as an outcome.",
+      "Wrote a 40-word version, a one-page version and a timed walkthrough."
+    ],
+    "result_title": "\"A writer's morning now starts on one screen, for the one writer who has used it so far.\"",
+    "excerpt": {
+      "type": "quote",
+      "text": "I designed and built Commonplace alone: one morning screen for a writer who publishes in several outlets. My own mornings start there now. No other writer has tried it yet; the next step is a week with five writers."
+    },
+    "stopped": "It left the mistake empty: that is the designer's to name.",
+    "you_decide": "What you may show, your own mistake, and when to publish."
+  }
+}

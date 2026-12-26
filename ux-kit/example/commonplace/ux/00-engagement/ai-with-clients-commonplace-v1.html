@@ -1,0 +1,113 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/00-engagement/ai-with-clients-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/00-engagement/ai-with-clients-commonplace-v1.md</code></p><h1>AI with clients: Commonplace (own product)</h1>
+<p><strong>Decision this serves:</strong> what the case pages tell a reader about how AI was used to make Commonplace; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> before the next case page is published
+<strong>Status:</strong> draft up to ⛔ [step 7: the owner approves the statement before any page changes]
+File: ux/00-engagement/ai-with-clients-commonplace-v1.md; Mode: solo; Answerable person: owner (solo)</p>
+<p>Tasks come from the pages that say how the work was made: <code>case.html:101-102</code>, <code>day.html:190-191</code>, <code>pdf/case-pdf.html:122</code>. The scope-and-fee file stopped (own product, not sold); in solo mode that does not stop this file.</p>
+<h2>1. Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Mode: none / assists / drafts / [to confirm]</th>
+<th>What AI does</th>
+<th>Checked by (role)</th>
+<th>AI alone? done well / with a person / person only: reason / untested</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>Code of the app and the scheduled data job</td>
+<td>[to confirm]</td>
+<td>pages say "AI-assisted coding (Claude Code)" (<code>case.html:102</code>); whether the model drafts whole files or helps with parts is not stated</td>
+<td>owner</td>
+<td>not applicable (solo)</td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>Flow, architecture, screen decisions</td>
+<td>[to confirm]</td>
+<td>pages name the owner's role only (<code>day.html:190</code>); no AI step is stated</td>
+<td>owner</td>
+<td>not applicable (solo)</td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>Visual design, in Figma</td>
+<td>[to confirm]</td>
+<td><code>day.html:191</code> names Figma; no AI step is stated</td>
+<td>owner</td>
+<td>not applicable (solo)</td>
+</tr>
+<tr>
+<td>T-04</td>
+<td>Illustrations of the day on <code>day.html</code></td>
+<td>[to confirm]</td>
+<td>the image folders in use have <code>gpt</code> in their names (<code>day.html:234</code>, <code>day.html:244</code>), a sign a model made them; no page says so [Assumption]</td>
+<td>owner</td>
+<td>not applicable (solo)</td>
+</tr>
+<tr>
+<td>T-05</td>
+<td>Demo data: the writer, pieces, notes, numbers</td>
+<td>none, by the pages' account</td>
+<td>a script makes it (<code>make_demo_data.py</code>; <code>case.html:211</code>); who wrote the note and quote texts in the script is not stated</td>
+<td>owner</td>
+<td>not applicable (solo)</td>
+</tr>
+<tr>
+<td>T-06</td>
+<td>Case copy on the three case pages</td>
+<td>[to confirm]</td>
+<td>not stated</td>
+<td>owner</td>
+<td>not applicable (solo)</td>
+</tr>
+</tbody>
+</table>
+<p>Counts: 0 of 6 tasks have a confirmed mode; 5 of 6 read <code>[to confirm]</code>. The statement cannot go on a page until the owner marks them.</p>
+<h2>2. Client data</h2>
+<p>There is no client. The data that matters here is the owner's own.
+| Data category | AI coding tool (T-01) | Image model (T-04) | Retention (as stated, date read) |
+|---|---|---|---|
+| The owner's real writing data (the private version's stats, notes) | [to confirm] | never | [GAP] tool settings not read for this file |
+| Demo data (invented) | allowed | allowed | [GAP] |
+| Published material (the public pages) | allowed | allowed | not applicable |
+| Never into any tool | access tokens and keys of the outlets the job reads (<code>pdf/case-pdf.html:173</code>) | | |</p>
+<h2>3. When you are told</h2>
+<p>In solo mode the "when told" rows are the pages a reader sees.
+| Place | Line |
+|---|---|
+| Website: <code>case.html:102</code> | "Built with AI-assisted coding (Claude Code)" |
+| Website: <code>day.html:191</code> | "Built with Figma, AI-assisted coding (Claude Code)" |
+| PDF: <code>pdf/case-pdf.html:122</code> | role line names "the prototype in code"; no AI line [Observed] |
+| Deliverables | the day illustrations carry no note that a model made them (T-04), if one did |</p>
+<p>Draft line for the owner to approve or rewrite (step 7): "Built in code with an AI coding assistant, which drafted parts of the code that I read, changed and tested. The illustrations on the day page were made with an image model from my prompts." The second sentence holds only if T-04 is confirmed.</p>
+<h2>4. Opt-out</h2>
+<p>not applicable (solo)</p>
+<h2>5. Lines I will not use, and questions for an adviser (each: check with a qualified adviser)</h2>
+<ul>
+<li>"Designed and built by" the owner alone, next to model-made illustrations, without a line that says so.</li>
+<li>Any speed claim ("built in a week with AI"): no time records were given.</li>
+<li>Question: do the case pages, used to apply for work, need to disclose model-made images where the owner applies? Check with a qualified adviser.</li>
+</ul>
+<h2>6. Service blueprint</h2>
+<p>Columns are a reader's actions on the public pages; the reader is the "client" in solo mode.
+| Lane | opens the case | reads how it was made | opens the demo | looks at the day illustrations |
+|---|---|---|---|---|
+| Frontstage | <code>case.html</code> | <code>case.html:101-104</code> | <code>index.html</code> | <code>day.html:234</code> onward |
+| Line of visibility | | | | |
+| Backstage (AI step, decided by owner) | case copy (T-06, mode to confirm) | none stated | code (T-01), decided by owner | images (T-04), decided by owner |
+| Support (tools) | static hosting | | AI coding assistant | image model [Assumption] |
+| Failure / waiting (past job) | none recorded | none recorded | none recorded | none recorded |</p>
+<h2>7. Pushback: their words (or "prepared ahead")</h2>
+<p>not applicable (solo)</p>
+<h2>8. Activity map</h2>
+<p>not applicable (solo)</p>
+<h2>9. Lost its full-price status, and proof</h2>
+<p>not applicable (solo)</p>
+<h2>10. Options</h2>
+<p>not applicable (solo)</p>
+<h2>11. Replies</h2>
+<p>not applicable (solo)</p></div></body></html>

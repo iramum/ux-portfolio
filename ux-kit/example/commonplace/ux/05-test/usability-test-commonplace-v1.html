@@ -1,0 +1,201 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/05-test/usability-test-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/05-test/usability-test-commonplace-v1.md</code></p><h1>Usability test: Commonplace v1 demo (Today, Notes, Calendar), round 1</h1>
+<p><strong>Decision this serves:</strong> keep, change or drop the morning loop for the next version (DEC-02, DEC-04, DEC-05); <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 5: success lines not signed; nothing after step 5 may run]
+File: ux/05-test/usability-test-commonplace-v1.md; Prototype version: commit 6897c99, served from <code>main</code> (see <code>ux/04-design/prototype-commonplace-v1.md</code>); Goals from: assumption map (<code>ux/01-frame/assumption-map-commonplace-v1.md</code>)
+Format: remote, moderated, designer-moderator (solo); Length: [set by research lead]; Pilot: [GAP] (needs someone outside the build)
+Sample: G1, writers who publish in several outlets: 🔴 [to confirm] five, the owner's number for the test week (<code>pdf/case-pdf.html:331</code>); Why: one segment, first round, looking for the problems that stop a task; Limit: finds problems, does not measure rates</p>
+<p>Wired paths [Observed: index.html]: Today, Notes (composer, filters, photo), Calendar (month, mini calendar, plan dialog, "Move it"), Write with AI (copies a brief, no model runs). Faked: every number and piece is invented, frozen on 2026-11-25.</p>
+<h2>Goals</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>A-ID or fallback line</th>
+<th>Decision it feeds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-01</td>
+<td>A-03: writers lose notes they take away from the desk; here, can a writer keep a note and find it again</td>
+<td>DEC-05 (the false save success and the filter that wipes the composer, heuristic H-02 and H-03)</td>
+</tr>
+<tr>
+<td>G-02</td>
+<td>A-07: the calendar marks every slipped plan; here, does a writer see what slipped and give it a new date</td>
+<td>DEC-04 (how a plan becomes "missed")</td>
+</tr>
+<tr>
+<td>G-03</td>
+<td>A-01 and A-02: one screen as the first stop of a writing morning; here, can a writer tell from Today what to write first</td>
+<td>DEC-02 (next items or fixes first)</td>
+</tr>
+</tbody>
+</table>
+<p>A-02 itself (would writers switch their first stop) cannot be answered by a usability session: it needs the interviews in <code>ux/02-research/research-plan-commonplace-v1.md</code>. G-03 tests only whether the screen can be read for that purpose.</p>
+<h2>Tasks and success lines (signed: not yet)</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Scenario as read aloud</th>
+<th>Tests</th>
+<th>Starts at</th>
+<th>Done alone</th>
+<th>Done after help</th>
+<th>Not done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>"You are on your way home from an exhibition and you noticed a detail you want to use in a piece later. Keep it here, so you can find it next week."</td>
+<td>G-01</td>
+<td>Today, first load after the state reset</td>
+<td>the note is stored and the participant says where they would look for it, with no moderator prompt about the interface</td>
+<td>the same, after one or more prompts about the interface</td>
+<td>the note is not stored, or the participant gives up</td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>"A week from now you want that detail again, and you remember only that it came from an exhibition. Find it."</td>
+<td>G-01</td>
+<td>Today, with the T-01 note in place</td>
+<td>the participant reaches the note with no prompt</td>
+<td>the same, after a prompt</td>
+<td>the note is not reached, or the participant gives up</td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>"Last week you meant to publish a piece and it did not happen. Find out what is still waiting, and pick a new day for it."</td>
+<td>G-02</td>
+<td>Today</td>
+<td>the participant names a waiting piece and sets a new date, with no prompt</td>
+<td>the same, after a prompt</td>
+<td>no date is set, or the participant gives up</td>
+</tr>
+<tr>
+<td>T-04</td>
+<td>"It is a writing morning and you have an hour. Decide what you will write first, and tell me why."</td>
+<td>G-03</td>
+<td>Today</td>
+<td>the participant names one piece and the reason comes from what the screen shows</td>
+<td>the same, after a prompt</td>
+<td>no piece is named</td>
+</tr>
+</tbody>
+</table>
+<p>Validity notes: every piece, note and plan here belongs to an invented writer, so T-01 to T-04 test whether the screens can be used, not whether a writer would use them on their own work. T-04 asks for a choice among invented pieces; treat its reasons as <code>[Said]</code> about the screen, never as a preference. T-03 has a known defect: the demo data is frozen, so plans after 2026-11-25 never turn "missed" (<code>index.html:361-365</code>, trace C-10); the session shows whether people see what the screen does show. Tries or time limits in any line: [set by research lead].</p>
+<h2>Script, grid and setup</h2>
+<p>Opening variant: B, designer-moderator. Read word for word in every session.</p>
+<p><strong>Opening.</strong> "Hi, thanks for making time. I'm [moderator's first name], and nobody else is listening in.
+We're trying out an early version of Commonplace, a workspace for writers. We are testing the design, not you. If something is hard, that tells us what to fix, so there is no way to get this wrong.
+I worked on this design, and I want to see where it fails. Anything that is hard or confusing is exactly what I need to hear, so please don't spare it.
+As you go, please say out loud what you're looking at, what you expect and what you're deciding. It feels odd at first; that's normal.
+Some parts may not work yet. If you hit one, I'll tell you.
+You agreed to [recording as written in the consent form: none planned, <code>ux/02-research/research-plan-commonplace-v1.md</code>]. Is it still fine for me to take notes now?"
+Wait for a clear yes.</p>
+<p><strong>Warm-up.</strong> "Before we start: how do you usually start a writing day today?" "When did you last do that? What happened?" Listen; do not argue or correct.</p>
+<p><strong>Each task.</strong> Read the scenario from the table exactly. "Please start whenever you're ready, and tell me when you think you're done." Do not point at the screen.</p>
+<p><strong>When they struggle, wait.</strong> Count to ten. Then, only if they go quiet: 1. "What are you thinking right now?" 2. "What are you looking for?" 3. "What would you expect to happen?" Help only under this rule: [set by moderator]. Any help about the interface marks the task "with help".</p>
+<p><strong>Prompts never used.</strong> "Can you find the Save note button?"; "Was that easy?"; "Most people do it this way."; "Are you sure?"; "Would you use this?"; explaining or defending the design; "good" after a correct step.</p>
+<p><strong>After each task.</strong> "How did that go for you?" "Was anything different from what you expected?"</p>
+<p><strong>Close.</strong> "That's everything I wanted to try. Is there anything you expected to see that wasn't there?" "Anything you'd like to ask me?" "Thank you. [thank-you as written in the research plan: set by budget owner, does not depend on answers]."</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>T-02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>T-03</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>T-04</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Observer rules: no observer planned; the moderator writes time-stamped notes (time, task, what happened, quote).</p>
+<p>Remote setup checklist:
+- [ ] Call tool, link sent, tested with the demo link the day before
+- [ ] Participant can share screen; instructions sent in plain words
+- [ ] Demo opens on the device class in the plan: 🔴 [to confirm] desktop or phone
+- [ ] No recording planned; notes stored where the consent form says
+- [ ] Backup channel agreed in advance
+- [ ] State reset before each participant: the demo keeps notes, plans, photos and bio edits in the browser's local storage (<code>index.html:331</code>), so the participant clears site data for the demo address, or opens it in a fresh private window, before T-01; the moderator checks that Notes shows only the invented notes
+- [ ] No observers</p>
+<p>Pilot checklist: run with someone outside the build, on the real setup; every task can be finished on the wired paths; a second run after the state reset starts like the first; wording understood without explanation; fits the length; changes written into v2 of this file and dated; pilot notes kept apart. Pilot: not run.</p>
+<h2>Findings, round 1: not run (0 of 0)</h2>
+<p>Not counted: <code>P0 (designer)</code>, the owner's own use, the origin of the product (<code>case.html:111-113</code>); the inspection results in <code>ux/05-test/heuristic-review-commonplace-v1.md</code> and <code>ux/05-test/accessibility-review-commonplace-v1.md</code>, which stay in those files.</p>
+<p>No issues, no verdicts, no rainbow sheet: nothing was observed. Route back to plan mode: sign the lines (step 5), set length, sample and help rule, approve the consent kit with an adviser, recruit G1, pilot.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Bar</th>
+<th>Result</th>
+<th>Verdict</th>
+<th>Recommendation</th>
+<th>Decider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-01</td>
+<td>not signed</td>
+<td>0 of 0</td>
+<td>Not run</td>
+<td>[GAP]</td>
+<td>owner (solo)</td>
+</tr>
+<tr>
+<td>G-02</td>
+<td>not signed</td>
+<td>0 of 0</td>
+<td>Not run</td>
+<td>[GAP]</td>
+<td>owner (solo)</td>
+</tr>
+<tr>
+<td>G-03</td>
+<td>not signed</td>
+<td>0 of 0</td>
+<td>Not run</td>
+<td>[GAP]</td>
+<td>owner (solo)</td>
+</tr>
+</tbody>
+</table>
+<p>Second rater: none named; any rating from a later round stays "proposed, one rater" until a person outside the build rates alone. Clips: none (no recording planned).</p></div></body></html>

@@ -1,0 +1,196 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/04-design/prototype-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/04-design/prototype-commonplace-v1.md</code></p><h1>Prototype: does a writer get from opening Commonplace to a first written line on a real morning?</h1>
+<p><strong>Decision this serves:</strong> stop, revise or specify the morning loop for the next version; share the public demo as it is; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> before the test week (date [GAP])
+<strong>Status:</strong> draft up to ⛔ [step 4: pass line; step 16: the owner's yes on the share check]
+File: ux/04-design/prototype-commonplace-v1.md; Built: yes, <code>index.html</code> with <code>data/latest.json</code>, served at the public demo address; Test or demo: demo, not a test</p>
+<h2>Brief</h2>
+<p><strong>Question:</strong> on a real writing morning, does a writer get from opening Commonplace to the first written line? <strong>We believe that</strong> writers who publish in several outlets <strong>will</strong> write a first line on mornings they open Commonplace <strong>because</strong> one screen replaces the places they open first. [Hypothesis]
+<strong>Measure:</strong> mornings with a first written line out of mornings the product was opened, per writer, as counts (M-01 in <code>ux/03-define/success-metrics-commonplace-v1.md</code>); <strong>Pass line:</strong> [set by owner] (set on: not set); <strong>Drop if:</strong> [set by owner] (set on: not set)
+<strong>Participants:</strong> group G1 from <code>ux/02-research/research-plan-commonplace-v1.md</code>, reached through [GAP]; n: five, the owner's number (<code>pdf/case-pdf.html:331</code>). The owner's own use is P0 (designer) and does not count.</p>
+<p>Why "demo, not a test": the product was built before any pass line was written, and none has a date yet.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Fidelity</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interactivity</td>
+<td>high: notes, plans, bios and filters work in the browser [Observed: index.html]</td>
+<td>the morning loop must be usable for a week</td>
+</tr>
+<tr>
+<td>Visual finish</td>
+<td>high</td>
+<td>not under test; the question is about mornings, not looks</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>invented: one demo writer's pieces and numbers [Invented]</td>
+<td>a test week needs each writer's own pieces, which the demo cannot show; see "does not prove"</td>
+</tr>
+<tr>
+<td>Navigation depth</td>
+<td>all twelve menu screens built</td>
+<td>only Today, Notes, Ideas and Calendar matter to the question</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Structure difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L-1 as built: Today opens on counts, numbers, then the latest note</td>
+<td>numbers before the note</td>
+</tr>
+<tr>
+<td>L-2 note first: Today opens on the composer and the latest note, counts below</td>
+<td>the writer's own material before any count</td>
+</tr>
+<tr>
+<td>L-3 plan first: Today opens on today's plan and its brief, everything else one tap away</td>
+<td>the decision (what to write) sits at the top</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Requirement IDs</th>
+<th>Empty</th>
+<th>Loading</th>
+<th>Error</th>
+<th>Partial</th>
+<th>Full</th>
+<th>No access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today</td>
+<td>R-05, R-06</td>
+<td>built (<code>index.html:402</code>)</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>built</td>
+<td>not needed: single user</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>none in the spec: shows a missing requirement</td>
+<td>built: composer always shown</td>
+<td>missing</td>
+<td>missing: save failure shows success (<code>index.html:657</code>)</td>
+<td>not needed</td>
+<td>built</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>R-01 to R-04</td>
+<td>built (<code>index.html:459</code>)</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>built</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>Plan dialog</td>
+<td>R-07 to R-09</td>
+<td>not needed</td>
+<td>not needed</td>
+<td>missing (<code>index.html:621</code>)</td>
+<td>not needed</td>
+<td>built</td>
+<td>not needed</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Real / scripted / precomputed / picture</th>
+<th>Visible to audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notes, plans, bio edits</td>
+<td>real, stored in the browser only (<code>index.html:331</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Numbers, pieces, groups, alerts</td>
+<td>precomputed: one data file made on 2026-11-25, <code>[Invented]</code></td>
+<td>yes, with no date on screen</td>
+</tr>
+<tr>
+<td>Ideas and Empty head</td>
+<td>precomputed [Invented]</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Write with AI</td>
+<td>scripted: builds a brief to copy; no model runs (<code>index.html:513</code>)</td>
+<td>yes: the dialog says "In the real version this opens your AI writing session"</td>
+</tr>
+<tr>
+<td>Pick a cover, Queue actions, Refresh</td>
+<td>scripted: "Demo:" toasts (<code>index.html:577</code>, <code>index.html:658-659</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>AI rows</td>
+<td>[GAP: no contract yet]; <code>ux/07-ai/</code> is later on the route</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>What this does not prove: that writers other than the owner want this morning; anything about real numbers from real outlets; that the scheduled job works for anyone else; that a brief pasted into a model gives a usable draft. Gap to production: the data job for other writers' accounts: owner (builder); outlet terms (A-06): owner; storage that survives a cleared browser: owner (builder).</p>
+<h2>Results (after sessions)</h2>
+<table>
+<thead>
+<tr>
+<th>Input set (picked / random)</th>
+<th>n of N passed</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none: no sessions</td>
+<td>0 of 0</td>
+<td></td>
+</tr>
+<tr>
+<td>Outcome: not run</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Share check, 2026-12-23, audience: public (portfolio); after the fact</h2>
+<p>The demo is already public. Checked after the fact on 2026-12-23. No secret and no real personal data were found, so the order of work starts at labels and indexing.
+| Check | Result | How checked |
+|---|---|---|
+| Label (variant: portfolio) | missing on the app screens: the only line is in Settings, "In the demo everything runs on invented data" (<code>index.html:608</code>); the case pages carry it (<code>case.html:104</code>) | read every view function in <code>index.html</code> |
+| Data shown, stored, sent | shown: invented writer, publication, pieces and numbers [Invented] (<code>README.md:5</code>); the demo profile email uses the reserved <code>example.com</code> domain; stored: notes, plans, photos and bio edits in the visitor's browser storage; sent: requests for Google Fonts (<code>index.html:11-12</code>) and the data file from the same host (<code>index.html:671</code>); no analytics script found | grep for script sources, fetch and storage calls |
+| Client material | none: own product | |
+| Secrets (kind only; revoked, replaced, removed; routed to) | not found by this search: no key, token or password pattern in the files or in the full git history | pattern search over files and <code>git log -p --all</code> |
+| Access setting as shown, new setting, ends, removed by | static hosting from a public repository (<code>private: false</code>, served branch <code>main</code>, path <code>/</code>, read from the host's API); no end date: "kept public on purpose" needs the owner's yes | host API |
+| Hosted version equals intended version | finding: the served branch <code>main</code> (commit 6897c99) is three commits ahead of the tag <code>v1-portfolio</code> (aa52b50); the hosted <code>index.html</code> and <code>day.html</code> match commit 6897c99 byte for byte | checksums of the live files against the local files; <code>git log v1-portfolio..main</code> |
+| Indexing (robots, noindex) | <code>index.html</code>, <code>case.html</code>, <code>day.html</code> carry <code>noindex, nofollow</code>; <code>system.html</code>, <code>phone.html</code> and both PDF sources carry none, and the PDFs themselves cannot; no <code>robots.txt</code> at the host root (404) | grep for the robots tag; request for <code>/robots.txt</code> |
+| Outbound links to real accounts | Darlings opens addresses under <code>medium.com/the-open-studio/</code> for invented pieces (<code>index.html:541</code>); the profile lists handles on Medium and Instagram; not checked: Medium answered 403 to an automated request; Instagram not tried | request to the Medium address |
+| Quick look: contrast, keyboard | contrast and keyboard: handed to <code>ux/05-test/accessibility-review-commonplace-v1.md</code>; not done here | |
+Opening words: "This is a portfolio prototype of Commonplace, a workspace for writers. Look at the morning screen, Notes and the calendar. Every writer, piece and number is invented, and the data is frozen on 25 Nov 2026; Write with AI only prepares a brief. It stays public as part of my portfolio." Approval: pending (owner)</p></div></body></html>

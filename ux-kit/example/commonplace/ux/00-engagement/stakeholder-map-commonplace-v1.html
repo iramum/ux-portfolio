@@ -1,0 +1,194 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/00-engagement/stakeholder-map-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/00-engagement/stakeholder-map-commonplace-v1.md</code></p><h1>Stakeholder map: which change goes into the next version of Commonplace</h1>
+<p><strong>Decision this serves:</strong> which change goes into the next version of Commonplace; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP] (no date set, Q3 in the brief)
+<strong>Status:</strong> draft up to ⛔ [step 11: the owner confirms the map]
+File: ux/00-engagement/stakeholder-map-commonplace-v1.md
+Mode: solo; Re-map on: a second person joins (a tester, a co-builder) or the product is offered to anyone</p>
+<h2>Roles</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Role</th>
+<th>Decision right</th>
+<th>Stated where</th>
+<th>Goal</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SR-01</td>
+<td>Owner (designer, builder, first user)</td>
+<td>decides [fact: <code>case.html:104</code>, 2026-11-26]</td>
+<td><code>case.html:104</code>, <code>pdf/case-pdf.html:124</code></td>
+<td>write more of their own pieces [fact: <code>pdf/case-pdf.html:117</code>, 2026-11-26]</td>
+<td>time: hours per week [GAP]</td>
+</tr>
+<tr>
+<td>SR-02</td>
+<td>Writers who publish in several digital outlets (the intended users)</td>
+<td>informed; no channel exists yet [fact: <code>day.html:331</code> "No interviews and no user tests yet", 2026-11-26]</td>
+<td><code>case.html:99</code></td>
+<td>one place that says what needs them this morning [guess]</td>
+<td>writing after a day job [guess], from desk research the project cannot open yet (<code>day.html:359</code>)</td>
+</tr>
+<tr>
+<td>SR-03</td>
+<td>Outlets whose data the product reads (Medium, magazines, Search Console)</td>
+<td>can block: their data and terms decide what the scheduled job may read [guess]</td>
+<td><code>pdf/case-pdf.html:173</code> lists the sources</td>
+<td>[GAP]</td>
+<td>[GAP] their terms were not read for this map</td>
+</tr>
+<tr>
+<td>SR-04</td>
+<td>Visitors to the public demo (hiring readers, peers)</td>
+<td>advises: they judge the work, they do not decide the product [guess]</td>
+<td><code>case.html</code> is public; <code>index.html:6</code> is noindex</td>
+<td>judge the designer's work [guess]</td>
+<td>[GAP]</td>
+</tr>
+<tr>
+<td>SR-05</td>
+<td>The external AI model the brief is pasted into</td>
+<td>informed: it receives the brief and decides nothing [fact: <code>index.html:511-515</code>, copy only]</td>
+<td><code>index.html:510</code></td>
+<td>none</td>
+<td>[GAP] whose model, and its data terms</td>
+</tr>
+</tbody>
+</table>
+<p>Counts: 4 of 15 cells in the Decision right, Goal and Constraint columns are facts.</p>
+<h2>Power and interest</h2>
+<table>
+<thead>
+<tr>
+<th>Quadrant (power / interest)</th>
+<th>Roles</th>
+<th>What the designer does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low / low: monitor</td>
+<td>SR-05</td>
+<td>check its terms when the brief starts to carry the writer's own notes</td>
+</tr>
+<tr>
+<td>Low / high: keep informed</td>
+<td>SR-02, SR-04</td>
+<td>none yet for writers: there is no channel; for visitors, the case pages</td>
+</tr>
+<tr>
+<td>High / low: keep satisfied</td>
+<td>SR-03 [guess]</td>
+<td>read each outlet's terms before the job reads more of it</td>
+</tr>
+<tr>
+<td>High / high: manage closely</td>
+<td>SR-01</td>
+<td>weekly: the owner's own use</td>
+</tr>
+</tbody>
+</table>
+<h2>Owns it after handover</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>What they need from the work</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner (solo)</td>
+<td>a product they keep using, and a case that stays true</td>
+<td>[guess]</td>
+</tr>
+</tbody>
+</table>
+<h2>Beliefs to test</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Designer's belief</th>
+<th>Question that could prove it wrong</th>
+<th>Asked on, answer (source)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SR-02</td>
+<td>Other writers start the morning the way the owner does.</td>
+<td>"Walk me through the first hour of your last writing day." (to a writer, in ux-interview-guide)</td>
+<td>not asked</td>
+</tr>
+<tr>
+<td>SR-03</td>
+<td>Medium lets a personal tool read the stats the job uses.</td>
+<td>"Which data does this outlet allow a personal tool to read, by its terms?"</td>
+<td>not asked [GAP]</td>
+</tr>
+<tr>
+<td>SR-04</td>
+<td>A hiring reader can tell the demo data from real data.</td>
+<td>"What in this demo do you think is real?" (cold read in ux-red-team)</td>
+<td>not asked</td>
+</tr>
+</tbody>
+</table>
+<h2>First conversation and order before review</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Role</th>
+<th>Why this order</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SR-02</td>
+<td>the only manage-closely role is the owner; solo work starts with a user, not a signer, and the users hold the most guesses</td>
+<td>"Walk me through the first hour of your last writing day."</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SR-03</td>
+<td>a platform rule can stop the data pull</td>
+<td>the terms question above</td>
+</tr>
+<tr>
+<td>last</td>
+<td>SR-01</td>
+<td>sees the version with the others' input</td>
+<td>"With what writers said, which change goes first?"</td>
+</tr>
+</tbody>
+</table>
+<p>Finding: nobody else decides. The open questions are about users and platforms, not sign-off.</p>
+<h2>Change log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Cell</th>
+<th>Was</th>
+<th>Now</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-23</td>
+<td>all</td>
+<td></td>
+<td>first version</td>
+<td>this map</td>
+</tr>
+</tbody>
+</table></div></body></html>

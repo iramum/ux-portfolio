@@ -1,0 +1,227 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/02-research/synthetic-check-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/02-research/synthetic-check-commonplace-v1.md</code></p><p><strong>Decision this serves:</strong> which demo and model-made material may appear as evidence in the next version and its case (DEC-02, DEC-03); <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> before the next case page is published
+<strong>Status:</strong> draft up to ⛔ [step 9: the owner agrees the tag edits; edits to the published pages are made by a person]
+File: ux/02-research/synthetic-check-commonplace-v1.md; written 2026-12-23</p>
+<h1>Synthetic check: commonplace</h1>
+<p>Provenance: <code>[Invented]</code>: the demo writer, her pieces, notes, numbers, reader personas, pain map and the designed day, made by the owner for the public demo (<code>README.md:5</code>, generator <code>make_demo_data.py</code>). <code>[SYNTHETIC]</code>, provenance unknown: the day illustrations, from image folders with <code>gpt</code> in their names (<code>day.html:234</code> onward). No simulated interview or model-played user was found in v1.
+Real evidence read: <code>ux/02-research/synthesis-commonplace-v1.md</code>: 0 of 0 sessions. The trace audit <code>ux/02-research/trace-commonplace-v1.md</code> was used only to find places, never as evidence.
+Stamps: already in place in <code>README.md:5</code> and in the data file itself (<code>"demo": true</code> in <code>data/latest.json</code>); v1 is frozen, so new stamps are proposed for the generator of the next version, not written into v1.</p>
+<h2>Claims</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Claim</th>
+<th>Tag</th>
+<th>Place:line</th>
+<th>Real evidence: supported / contradicted / none</th>
+<th>Real source (code, quote)</th>
+<th>Failure modes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-01</td>
+<td>"a writer does not start the day by reading analytics"</td>
+<td>[Invented]</td>
+<td><code>day.html:238</code></td>
+<td>none</td>
+<td>none</td>
+<td>echoes the product (it explains the screen order); speaks for a group</td>
+</tr>
+<tr>
+<td>S-02</td>
+<td>"How do I price my work?" was "Asked 38 times in comments"</td>
+<td>[Invented]</td>
+<td><code>data/latest.json</code> ideas; <code>day.html:277</code></td>
+<td>none</td>
+<td>none</td>
+<td>invented detail</td>
+</tr>
+<tr>
+<td>S-03</td>
+<td>Nine reader pains, each shown with "checked" as its source status</td>
+<td>[Invented]</td>
+<td><code>data/latest.json</code> pain_map (source "demo source", no link); shown as "checked" by <code>index.html:557</code></td>
+<td>none</td>
+<td>none</td>
+<td>invented detail; the label claims a check that did not happen</td>
+</tr>
+<tr>
+<td>S-04</td>
+<td>Five reader types with what they want, what hurts and what loses them</td>
+<td>[Invented]</td>
+<td><code>data/latest.json</code> audiences; <code>case.html:182</code></td>
+<td>none</td>
+<td>none</td>
+<td>averaged voice not tested; echoes the product</td>
+</tr>
+<tr>
+<td>S-05</td>
+<td>Six "When I..." job lines, voiced by the demo writer</td>
+<td>[Invented] voice over P0 content</td>
+<td><code>case.html:124-129</code>, <code>day.html:213-217</code></td>
+<td>none</td>
+<td>none</td>
+<td>echoes the product (one line per screen, in screen order)</td>
+</tr>
+<tr>
+<td>S-06</td>
+<td>Her "numbers live in four different places. Her plans live in her head."</td>
+<td>[Invented]</td>
+<td><code>day.html:207</code></td>
+<td>none</td>
+<td>none</td>
+<td>echoes the product</td>
+</tr>
+<tr>
+<td>S-07</td>
+<td>A day drawn as nine moments, from kitchen to bed</td>
+<td>[SYNTHETIC] images, provenance unknown; [Invented] story</td>
+<td><code>day.html:225</code> onward</td>
+<td>none</td>
+<td>none</td>
+<td>invented detail</td>
+</tr>
+</tbody>
+</table>
+<p>Summary note: no claim is marked "no surprise" alone, but none contradicts a belief the owner already held either: the designed material adds nothing the owner did not hold.</p>
+<h2>Hypotheses to test</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>We believe; we will know when</th>
+<th>From</th>
+<th>Method</th>
+<th>Who</th>
+<th>n</th>
+<th>Rejecting result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-01</td>
+<td>We believe writers look at their own notes or plans before any numbers; we will know when, walking through their last writing day, writers name a note or a plan as the first thing they looked at</td>
+<td>S-01, S-06</td>
+<td>interview, RQ-01 in <code>ux/02-research/interview-guide-commonplace-v1.md</code></td>
+<td>writers in group G1</td>
+<td>[set by research lead]</td>
+<td>writers name a stats page or email first, on both days asked about</td>
+</tr>
+<tr>
+<td>H-02</td>
+<td>We believe writers would not change their first stop for one screen; we will know when they describe the same first stop on two writing days and why it stays</td>
+<td>S-01, framed the other way</td>
+<td>same interview</td>
+<td>G1</td>
+<td>[set by research lead]</td>
+<td>writers describe changing their first stop more than once</td>
+</tr>
+</tbody>
+</table>
+<h2>Rejected</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Claim</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-02</td>
+<td>38 comments asking about prices</td>
+<td>invented detail with no real record; stays as demo texture only, tagged</td>
+</tr>
+<tr>
+<td>S-03</td>
+<td>pains "checked"</td>
+<td>the label claims a check; rejected as evidence until each row has a real source</td>
+</tr>
+<tr>
+<td>S-04</td>
+<td>five reader types</td>
+<td>echoes the product; demo content, never a persona</td>
+</tr>
+<tr>
+<td>S-05</td>
+<td>the demo writer's job lines as user voice</td>
+<td>echoes the product; the lines stay as P0 hypotheses in <code>ux/01-frame/jobs-to-be-done-commonplace-v1.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Contamination sweep</h2>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Line or page</th>
+<th>Cites</th>
+<th>Current tag</th>
+<th>Change needed</th>
+<th>Applied (date, by role)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code> Readers</td>
+<td><code>index.html:557</code></td>
+<td>S-03</td>
+<td>none; shows "checked"</td>
+<td>next version: show "demo" for demo rows, never "checked" without a link</td>
+<td>pending, owner</td>
+</tr>
+<tr>
+<td><code>case.html</code></td>
+<td><code>case.html:182</code></td>
+<td>S-04: "Five reader types... and a pain map with sources"</td>
+<td>inside a page that says the demo is invented (<code>case.html:114</code>)</td>
+<td>add "(demo)" after "a pain map with sources"</td>
+<td>pending, a person edits the page</td>
+</tr>
+<tr>
+<td><code>day.html</code></td>
+<td><code>day.html:277</code></td>
+<td>S-02 "asked 38 times in the comments"</td>
+<td>page-level disclosure <code>day.html:195</code></td>
+<td>none needed beyond the page disclosure: treated as texture</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td><code>day.html</code></td>
+<td><code>day.html:225</code> onward</td>
+<td>S-07 images</td>
+<td>no disclosure of a model</td>
+<td>the "Built with" line names the image model, if confirmed</td>
+<td>pending, owner (T-04)</td>
+</tr>
+<tr>
+<td><code>ux/01-frame/jobs-to-be-done-commonplace-v1.md</code></td>
+<td>Jobs</td>
+<td>S-05</td>
+<td>[Hypothesis], P0</td>
+<td>already tagged</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td><code>ux/01-frame/problem-frame-commonplace-v1.md</code></td>
+<td>K-06</td>
+<td>demo data</td>
+<td>[Invented]</td>
+<td>already tagged</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td><code>ux/03-define/</code></td>
+<td></td>
+<td></td>
+<td>empty on this first pass</td>
+<td>rerun once it fills</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Chains</h2>
+<p><code>make_demo_data.py</code> -&gt; <code>data/latest.json</code> (pain_map, S-03) -&gt; Readers screen "checked" (<code>index.html:557</code>) -&gt; <code>case.html:182</code> "a pain map with sources"; loops: none
+<code>make_demo_data.py</code> -&gt; audiences (S-04) -&gt; <code>case.html:182</code> "Five reader types"; loops: none</p></div></body></html>

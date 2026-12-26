@@ -1,0 +1,120 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/context.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/context.md</code></p><h1>Project context: Commonplace v1</h1>
+<p>Started: 2026-12-23; Last changed: 2026-12-23; Changed by: owner (solo)</p>
+<h2>Mode</h2>
+<p>solo
+- solo: one person holds every role (own product, side project, portfolio piece). Stage 0 is skipped; every <code>⛔</code> is answered by that person and marked <code>self-approved</code>.
+- This example runs stage 0 anyway, by the owner's choice to show the whole route on one product: see DEC-01 in <code>ux/decisions.md</code>.</p>
+<h2>Product</h2>
+<ul>
+<li>What it is, in one sentence: "A workspace for writers who publish on Medium: notes, ideas, calendar and the life of every published piece in one place." (source: <code>README.md:3</code>)</li>
+<li>Built already: yes. A static page that reads one data file: <code>index.html</code> (the app), <code>data/latest.json</code> (demo data made by <code>make_demo_data.py</code>), case pages <code>case.html</code> and <code>day.html</code>, a design system page <code>system.html</code>, PDFs in <code>pdf/</code>. Version read: commit 6897c99 (2026-11-26); the public site serves the same bytes for <code>index.html</code> and <code>day.html</code> (checksums compared 2026-12-23). The portfolio tag <code>v1-portfolio</code> points three commits earlier (aa52b50). Every <code>file:line</code> in this project refers to commit 6897c99.</li>
+<li>Has a feature run by an AI model: no model runs inside v1. "Write with AI" builds a brief to copy into a model the writer runs elsewhere (<code>index.html:510-515</code>). Stage 7 applies in external-model mode.</li>
+</ul>
+<h2>Users</h2>
+<ul>
+<li>Who uses it, by situation or role, never by name: writers who publish on Medium and contribute to digital magazines, three or four pieces a month next to other work (<code>case.html:99</code>, <code>case.html:121</code>). The writer shown in the demo is an invented persona (<code>README.md:5</code>, <code>day.html:208</code>).</li>
+<li>Research done so far: none with users. The case page says "Desk research in November 2026: 34 sources and a Google Trends check. No interviews and no user tests yet." (<code>day.html:331</code>). The research notes it refers to are not in v1: [GAP].</li>
+</ul>
+<h2>Who decides what</h2>
+<table>
+<thead>
+<tr>
+<th>Decision area</th>
+<th>Decider (role)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope and priorities</td>
+<td>owner (solo)</td>
+<td><code>case.html:104</code> "Personal tool"</td>
+</tr>
+<tr>
+<td>Money and fees</td>
+<td>owner (solo)</td>
+<td></td>
+</tr>
+<tr>
+<td>Research plans and participants</td>
+<td>owner (solo)</td>
+<td></td>
+</tr>
+<tr>
+<td>Copy and legal wording</td>
+<td>owner (solo)</td>
+<td></td>
+</tr>
+<tr>
+<td>Release and publishing</td>
+<td>owner (solo)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Constraints</h2>
+<ul>
+<li>Dates that are fixed, and why: none found in v1. [GAP]</li>
+<li>Platforms, systems, rules: static page, vanilla JS, no build (<code>README.md:8</code>); notes, plans and bios kept on the device in the demo (<code>pdf/case-pdf.html:177</code>); the app page is <code>noindex, nofollow</code> (<code>index.html:6</code>). v1 is frozen as a portfolio version and is not changed by this project.</li>
+<li>Budget or appetite: [set by owner]</li>
+</ul>
+<h2>Words</h2>
+<ul>
+<li>Use: Commonplace, Darlings, seeds, pieces, notes, plans (<code>case.html:195</code>: "The product borrows words writers already use instead of dashboard words.")</li>
+<li>Avoid: dashboard words (same line). [GAP] which ones, by example.</li>
+</ul>
+<h2>Existing material</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+<th>Date</th>
+<th>Counts as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>the app, 675 lines</td>
+<td>2026-11-26 (commit)</td>
+<td>source only, not an exit artifact</td>
+</tr>
+<tr>
+<td><code>data/latest.json</code></td>
+<td>demo data, <code>demo: true</code>, generated 2026-11-25T12:52:15Z</td>
+<td>2026-11-25</td>
+<td>source only</td>
+</tr>
+<tr>
+<td><code>case.html</code></td>
+<td>case study, long web version</td>
+<td>2026-11-26</td>
+<td>source only</td>
+</tr>
+<tr>
+<td><code>day.html</code></td>
+<td>case study, "one day" version with desk research summary</td>
+<td>2026-11-26</td>
+<td>source only</td>
+</tr>
+<tr>
+<td><code>pdf/case-pdf.html</code>, <code>pdf/Commonplace-case.pdf</code></td>
+<td>case study as a PDF, with "What I would test"</td>
+<td>2026-11-26</td>
+<td>source only</td>
+</tr>
+<tr>
+<td><code>system.html</code></td>
+<td>design system page</td>
+<td>2026-11-26</td>
+<td>source only</td>
+</tr>
+</tbody>
+</table>
+<h2>Open questions</h2>
+<ul>
+<li>[GAP] Where are the desk research notes behind <code>day.html:331</code>? -&gt; owner by 2026-12-30</li>
+<li>[GAP] What is this project for: the next version of the product, or a stronger case study? -&gt; owner by 2026-12-30</li>
+<li>[GAP] Is there any appetite (hours per week) for the next version? -&gt; owner by 2026-12-30</li>
+</ul></div></body></html>
