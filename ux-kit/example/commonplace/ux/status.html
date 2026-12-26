@@ -1,0 +1,145 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/status.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/status.md</code></p><h1>Where the project stands, 2026-12-23</h1>
+<p><strong>Decision this serves:</strong> which step to take next; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> this session
+<strong>Status:</strong> for review
+Mode: solo (from ux/context.md)</p>
+<p>Saved as <code>ux/status.md</code> because this example asks for the router's output on disk. This is the first run, before any other skill.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Exit artifact</th>
+<th>State</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Engagement</td>
+<td><code>ux/00-engagement/scope-and-fee-*.md</code></td>
+<td>missing</td>
+<td>skipped (mode) by default; run by choice, DEC-01 proposed</td>
+</tr>
+<tr>
+<td>1 Frame</td>
+<td><code>ux/01-frame/problem-frame-*.md</code></td>
+<td>missing</td>
+<td>case pages hold a frame-like question (<code>pdf/case-pdf.html:142</code>), source only</td>
+</tr>
+<tr>
+<td>2 Research</td>
+<td><code>ux/02-research/synthesis-*.md</code></td>
+<td>missing</td>
+<td><code>day.html:331</code> says desk research only, no interviews</td>
+</tr>
+<tr>
+<td>3 Define</td>
+<td><code>ux/03-define/spec-*.md</code>, <code>ux/03-define/success-metrics-*.md</code></td>
+<td>missing</td>
+<td></td>
+</tr>
+<tr>
+<td>4 Design</td>
+<td><code>ux/04-design/prototype-*.md</code></td>
+<td>missing</td>
+<td>a built app exists outside <code>ux/</code> (<code>index.html</code>), source only</td>
+</tr>
+<tr>
+<td>5 Test</td>
+<td><code>ux/05-test/usability-test-*.md</code></td>
+<td>missing</td>
+<td>"No interviews and no user tests yet" (<code>day.html:331</code>)</td>
+</tr>
+<tr>
+<td>6 Ship and learn</td>
+<td><code>ux/06-ship/impact-readout-*.md</code></td>
+<td>missing</td>
+<td>the demo is public; no usage data exists</td>
+</tr>
+<tr>
+<td>7 AI features</td>
+<td><code>ux/07-ai/ai-contract-and-evals-*.md</code></td>
+<td>missing</td>
+<td>applies: "Write with AI" hands a brief to an external model (<code>index.html:510</code>)</td>
+</tr>
+<tr>
+<td>8 Portfolio</td>
+<td><code>ux/08-portfolio/case-study-*.md</code></td>
+<td>missing</td>
+<td>three case versions exist outside <code>ux/</code> (<code>case.html</code>, <code>day.html</code>, <code>pdf/case-pdf.html</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>First break in the trail:</strong> pages cite research that is not in the project (<code>day.html:331</code>: 34 sources, notes not found). The skill that takes it is ux-synthesis in trace mode; it runs at stage 2, in route order, because nothing earlier exists yet.
+<strong>Next skill:</strong> ux-brief-and-call because stage 0 runs by the owner's choice (DEC-01) and the self-brief is the product's own pages (installed)
+<strong>Not now:</strong> ux-prototype or ux-heuristic-review on the built app, because no frame and no research exist yet, and a review would only grade screens against an unstated problem.</p>
+<h2>Second run, after the whole route, 2026-12-23</h2>
+<p>Every skill ran once, in route order. No gate was approved: the files are drafts or honest stops.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Exit artifact</th>
+<th>State</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Engagement</td>
+<td><code>ux/00-engagement/scope-and-fee-commonplace-v1.md</code></td>
+<td>missing</td>
+<td>the file reads <code>stopped</code>: own product, nothing sold (DEC-01)</td>
+</tr>
+<tr>
+<td>1 Frame</td>
+<td><code>ux/01-frame/problem-frame-commonplace-v1.md</code></td>
+<td>draft</td>
+<td>the owner has not picked a how-might-we line</td>
+</tr>
+<tr>
+<td>2 Research</td>
+<td><code>ux/02-research/synthesis-commonplace-v1.md</code></td>
+<td>missing</td>
+<td>the file reads <code>stopped</code>: 0 of 0 sessions; the trace audit is not research</td>
+</tr>
+<tr>
+<td>3 Define</td>
+<td><code>ux/03-define/spec-commonplace-v1.md</code>, <code>ux/03-define/success-metrics-commonplace-v1.md</code></td>
+<td>draft</td>
+<td>spec of built behaviour; metrics not locked</td>
+</tr>
+<tr>
+<td>4 Design</td>
+<td><code>ux/04-design/prototype-commonplace-v1.md</code></td>
+<td>draft</td>
+<td>demo, not a test; no pass line</td>
+</tr>
+<tr>
+<td>5 Test</td>
+<td><code>ux/05-test/usability-test-commonplace-v1.md</code></td>
+<td>draft</td>
+<td>success lines not signed; round not run, 0 of 0</td>
+</tr>
+<tr>
+<td>6 Ship and learn</td>
+<td><code>ux/06-ship/impact-readout-commonplace-v1.md</code></td>
+<td>draft</td>
+<td>built, not live: no call, set metrics first</td>
+</tr>
+<tr>
+<td>7 AI features</td>
+<td><code>ux/07-ai/ai-contract-and-evals-commonplace-v1.md</code></td>
+<td>draft</td>
+<td>contract pending the owner; no real outputs to read</td>
+</tr>
+<tr>
+<td>8 Portfolio</td>
+<td><code>ux/08-portfolio/case-study-commonplace-v1.md</code></td>
+<td>draft</td>
+<td>pending permission; the mistake is the designer's to name</td>
+</tr>
+</tbody>
+</table>
+<p><strong>First break in the trail:</strong> <code>ux/02-research/synthesis-commonplace-v1.md</code> reads <code>stopped</code>, and every later stage leans on research that has not happened (personas are proto-personas, the journey map is N = 0, the usability round has no participants). Only sessions close it.
+<strong>Next skill:</strong> ux-research-plan, because the plan is the earliest file that blocks sessions: the owner agrees the list, signs it, and a qualified adviser approves the consent kit.
+<strong>Not now:</strong> a second heuristic or accessibility pass, or a new case page, because they would polish v1 again while DEC-03 keeps it frozen and no writer has been asked.</p></div></body></html>

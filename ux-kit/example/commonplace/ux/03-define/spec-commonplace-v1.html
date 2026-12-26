@@ -1,0 +1,270 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/03-define/spec-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/03-define/spec-commonplace-v1.md</code></p><h1>Spec: plans in the calendar (make, show, miss, move), version 1</h1>
+<p><strong>Decision this serves:</strong> approve this spec as the record of how plans behave in v1, and as the base for the next version's fix (S-21 in the scope); <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft, untested
+File: ux/03-define/spec-commonplace-v1.md
+Mode: built behaviour; Readers: owner (designer, builder); Read-time limit: [set by decider]; Estimated: 9 minutes
+Sources: scope as built (<code>ux/03-define/opportunity-and-scope-commonplace-v1.md</code>, S-03, S-21, S-23); design: coded views (<code>index.html:vCalendar</code>, <code>index.html:calStrip</code>, <code>index.html:vToday</code>, <code>index.html:planDialog</code>); copy deck: missing on this first pass, every copy slot reads <code>placeholder, owner owner (solo)</code>; design system: <code>system.html</code> (no type or spacing tokens were checked for this spec); metrics: <code>[GAP: metrics not locked]</code></p>
+<h2>Problem</h2>
+<p>A writer who plans pieces for dates needs to learn when a planned piece did not go out, without keeping the status up to date by hand. Evidence: 0 of 0 sessions; the owner's account only, <code>case.html:175</code> ("many statuses were stale, because a person had to update them"), <code>[Assumption]</code> held by P0.</p>
+<h2>Context</h2>
+<ul>
+<li>Two sources of plans: plans in the data file (<code>data/latest.json</code> calendar, kind <code>plan</code>, with an <code>overdue</code> flag set when the file was made), and plans the writer adds in the browser (<code>localStorage</code> key <code>cp_plan</code>, <code>index.html:359</code>). [Observed: index.html:361-365]</li>
+<li>The demo data was made on 2026-11-25 and is not refreshed (<code>index.html:659</code>).</li>
+</ul>
+<h2>Goals and non-goals</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Non-goal (not in this release)</th>
+<th>Metric link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a plan whose date has passed without a piece shows as missed, with one action to move it</td>
+<td>publishing from the calendar</td>
+<td>[GAP: metrics not locked]</td>
+</tr>
+<tr>
+<td>a writer can add a plan with a title and a date</td>
+<td>plans shared with an editor</td>
+<td>[GAP: metrics not locked]</td>
+</tr>
+</tbody>
+</table>
+<h2>Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>One behaviour</th>
+<th>Check a tester runs</th>
+<th>Source</th>
+<th>Priority (from scope / as built)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>A plan added in the browser shows as missed when its date is before today</td>
+<td>add a plan dated yesterday; reload; it shows red with "↻"</td>
+<td>[Observed: index.html:362]</td>
+<td>as built</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>A plan from the data file shows as missed only if its stored flag says so</td>
+<td>on 2026-12-23 the data plans of 2026-11-28, 2026-12-03 and 2026-12-10 show as Planned, the one of 2026-11-23 as missed</td>
+<td>[Observed: index.html:364, data/latest.json]</td>
+<td>as built (this is the defect S-21)</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>A missed plan offers "Move it"</td>
+<td>on a missed plan, "Move it" opens the plan dialog with its title</td>
+<td>[Observed: index.html:443, index.html:440]</td>
+<td>as built</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>Moving a data plan hides the original and shows the new date</td>
+<td>move the 2026-11-23 plan to tomorrow; the old chip disappears</td>
+<td>[Observed: index.html:363-364]</td>
+<td>as built</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>"Due this week" counts plans dated from today to seven days ahead that are not missed</td>
+<td>on the demo data from 2026-12-11 on, it reads 0</td>
+<td>[Observed: index.html:374]</td>
+<td>as built</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>"Upcoming" lists the next three plans or social posts dated today or later</td>
+<td>on the demo data, it reads "Nothing planned yet." unless a plan was added</td>
+<td>[Observed: index.html:397, index.html:402]</td>
+<td>as built</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>Saving a plan with an empty title or date does nothing and shows nothing</td>
+<td>clear the title, press Save: the dialog stays, no message</td>
+<td>[Observed: index.html:621]</td>
+<td>as built</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>After Save, the message "Planned for [date]" shows</td>
+<td>save a plan; the toast shows</td>
+<td>[Observed: index.html:622]</td>
+<td>as built</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>The plan is written to the browser's storage; if the write fails, nothing tells the writer</td>
+<td>block storage (private mode with storage full); save; the toast still shows</td>
+<td>[Observed: index.html:331]</td>
+<td>as built (defect S-23)</td>
+</tr>
+</tbody>
+</table>
+<h2>Stories</h2>
+<h3>ST-01 (traces to R-01, R-02, R-03) As a writer who plans pieces for dates, I want a plan that missed its date to show as missed, so that I can move it before it is forgotten.</h3>
+<p>Scenario missed browser plan: Given a plan I added for yesterday When I open Today Then it shows red with "Move it"
+Scenario missed data plan, error: Given a plan from the data file dated before today with its stored flag false When I open Today Then it shows as Planned, not missed, and "Move it" is not offered (as built; this is the failure the next version fixes)</p>
+<h3>ST-02 (traces to R-07, R-08, R-09) As a writer, I want to add a plan with a title and a date, so that the calendar holds what I mean to publish.</h3>
+<p>Scenario add: Given the plan dialog When I press Save with a title and a date Then the dialog closes and "Planned for [date]" shows
+Scenario add, error: Given the plan dialog with an empty title When I press Save Then nothing happens and no message says why (as built; missing error state)
+| Story | INVEST flag | Fix |
+|---|---|---|
+| ST-01 | T: the data-plan case has no observable "missed" Then | next version: compute from today's date for every plan |
+| ST-02 | none | |</p>
+<h2>States per screen (list in references/spec-checks.md)</h2>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Empty</th>
+<th>First use</th>
+<th>Loading</th>
+<th>Timeout</th>
+<th>Partial</th>
+<th>Error</th>
+<th>Success</th>
+<th>Offline</th>
+<th>Long content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today: calendar card</td>
+<td>built (<code>index.html:402</code> "Nothing planned yet.")</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>not needed: no action</td>
+<td>not needed: reads a local file and local storage</td>
+<td>built: titles in a <code>title</code> attribute (<code>index.html:396</code>)</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>built (<code>index.html:459</code> "Nothing this month.")</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>missing</td>
+<td>not needed</td>
+<td>not needed</td>
+<td>built: "+n" after four chips (<code>index.html:441</code>)</td>
+</tr>
+<tr>
+<td>Plan dialog</td>
+<td>not needed</td>
+<td>not needed</td>
+<td>not needed</td>
+<td>not needed</td>
+<td>not needed</td>
+<td>missing: empty input gives no message; a failed write still shows success</td>
+<td>built (<code>index.html:622</code>), but shows even when the write failed, so it counts under Error</td>
+<td>not needed</td>
+<td>missing</td>
+</tr>
+<tr>
+<td>Not needed for every screen: no permission (single user, no accounts).</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Handoff: what is final</h2>
+<p>Not run: no build owner other than the owner, and no next-version screens exist. Status <code>draft, untested</code>.</p>
+<h2>Ready check</h2>
+<p>Not run (handoff mode not used).</p>
+<h2>Open questions and likely disagreements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question or disagreement (reading A / reading B)</th>
+<th>Owner (role)</th>
+<th>Needed by</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OQ-01</td>
+<td>Should a data plan's "missed" come from the stored flag (the job knows if a piece went out) or from today's date (the screen knows the day)? A: the flag, because only the job sees the outlet; B: the date, because a stale flag lies</td>
+<td>owner</td>
+<td>[GAP]</td>
+<td>R-02 fix</td>
+</tr>
+<tr>
+<td>OQ-02</td>
+<td>Is "missed" a plan dated before today, or before today with no piece published that day?</td>
+<td>owner</td>
+<td>[GAP]</td>
+<td>R-01</td>
+</tr>
+<tr>
+<td>OQ-03</td>
+<td>What should Save say when the title is empty?</td>
+<td>owner, through ux-copy-deck</td>
+<td>[GAP]</td>
+<td>R-07</td>
+</tr>
+<tr>
+<td>Likely disagreements: OQ-01 (design and the data job read "missed" differently); "this week" (calendar week or the next seven days, <code>index.html:373</code>); whether moving a plan should keep its history.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Completeness test</h2>
+<ol>
+<li>Problem has no solution words: yes.</li>
+<li>Each goal has a non-goal: 2 of 2.</li>
+<li>Each goal links to a metric: 0 of 2 (metrics not locked).</li>
+<li>Each requirement has one behaviour, a check and a source: 9 of 9.</li>
+<li>Each story has a real role and an error scenario: 2 of 2 (role from the proto-persona, untested).</li>
+<li>Each When holds one event: 6 of 6.</li>
+<li>Each screen has a full states row: 3 of 3.</li>
+<li>Open questions with an owner role and a due date: 3 of 3 owners, 0 of 3 dates.</li>
+<li>Read time within the limit: estimated 9 minutes against [set by decider].</li>
+<li>No item was published or shared: confirmed.</li>
+</ol>
+<h2>Developer questions and change log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Asked by (role)</th>
+<th>Question or change</th>
+<th>Answer</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-23</td>
+<td>owner</td>
+<td>first version, built behaviour of commit 6897c99</td>
+<td></td>
+<td>v1</td>
+</tr>
+</tbody>
+</table></div></body></html>

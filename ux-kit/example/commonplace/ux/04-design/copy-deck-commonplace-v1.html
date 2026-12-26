@@ -1,0 +1,400 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/04-design/copy-deck-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/04-design/copy-deck-commonplace-v1.md</code></p><h1>Copy deck: from a note to a plan (Notes, plan dialog, missed plans)</h1>
+<p><strong>Decision this serves:</strong> approve the strings of the note-to-plan flow for the next version; <strong>Decider:</strong> owner (solo), the copy approver in <code>ux/context.md</code>; <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft
+File: ux/04-design/copy-deck-commonplace-v1.md; Source of strings: code, <code>index.html:418-438</code> (Notes), <code>index.html:443</code> (missed plans), <code>index.html:617-623</code> (plan dialog), <code>index.html:652-665</code> (save handlers); Longest values from: demo data [Invented], from demo data, to confirm on real data</p>
+<p>Flow walked: write a note, save it, press "Plan it", save the plan; later the plan's date passes and it shows as missed; "Move it". The prototype file names this flow's screens (Notes, Plan dialog, Calendar); the spec covers the plan part (R-01 to R-09).</p>
+<h2>Terms</h2>
+<table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Avoid</th>
+<th>Why (source in context.md)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>note, seed, idea, piece, plan</td>
+<td>entry, item, post (for a piece)</td>
+<td>"Use" line in <code>ux/context.md</code> Words, from <code>case.html:195</code></td>
+</tr>
+<tr>
+<td>Darlings, Commonplace</td>
+<td>dashboard words</td>
+<td>same</td>
+</tr>
+<tr>
+<td>🔴 [to confirm: terms] for "missed" against "slipped"</td>
+<td></td>
+<td><code>ux/context.md</code> lists no word for a plan that did not go out; the pages use both (<code>case.html:129</code> "slips", <code>index.html:443</code> "missed")</td>
+</tr>
+</tbody>
+</table>
+<h2>Strings</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Screen</th>
+<th>Type</th>
+<th>Visible label (or placeholder only)</th>
+<th>Copy</th>
+<th>Limit (or no limit: grows)</th>
+<th>Longest realistic version</th>
+<th>Status</th>
+<th>Approver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notes.title</td>
+<td>Notes</td>
+<td>heading</td>
+<td></td>
+<td>Notes</td>
+<td>[set by design lead]</td>
+<td>Notes</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.lede</td>
+<td>Notes</td>
+<td>body</td>
+<td></td>
+<td>Your commonplace book. What you saw, heard and read, before it becomes a piece.</td>
+<td>[no limit: grows]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.composer.text</td>
+<td>Notes</td>
+<td>textarea</td>
+<td>placeholder only</td>
+<td>What did you notice today?</td>
+<td>[no limit: grows]</td>
+<td>a 134-character demo note wraps without clipping (from demo data, to confirm on real data)</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.composer.source</td>
+<td>Notes</td>
+<td>select</td>
+<td>no visible label</td>
+<td>Exhibition / Studio visit / Overheard / Reading / Comments / Idea</td>
+<td>[set by design lead]</td>
+<td>Studio visit</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.composer.tags</td>
+<td>Notes</td>
+<td>text input</td>
+<td>placeholder only</td>
+<td>tags, comma separated</td>
+<td>[set by design lead]</td>
+<td>22 characters of demo tags</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.composer.photo</td>
+<td>Notes</td>
+<td>button</td>
+<td></td>
+<td>Add photo</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.composer.save</td>
+<td>Notes</td>
+<td>button</td>
+<td></td>
+<td>Save note</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.toast.saved</td>
+<td>Notes</td>
+<td>toast</td>
+<td></td>
+<td>Saved to your notes</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft: shows even when the save failed, see notes.err.storage</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.card.write</td>
+<td>Notes</td>
+<td>button</td>
+<td></td>
+<td>Write a piece</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.card.plan</td>
+<td>Notes</td>
+<td>button</td>
+<td></td>
+<td>Plan it</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>notes.filter.all</td>
+<td>Notes</td>
+<td>chip</td>
+<td></td>
+<td>All ([n])</td>
+<td>[set by design lead]</td>
+<td>All (10)</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.dialog.title.new</td>
+<td>Plan dialog</td>
+<td>heading</td>
+<td></td>
+<td>Plan a piece</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.dialog.title.move</td>
+<td>Plan dialog</td>
+<td>heading</td>
+<td></td>
+<td>Move it</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.dialog.field.title</td>
+<td>Plan dialog</td>
+<td>label</td>
+<td>Title</td>
+<td>Title</td>
+<td>[set by design lead]</td>
+<td>prefilled from a note: the first 80 characters, cut mid-word with no mark (<code>index.html:652</code>)</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.dialog.field.date</td>
+<td>Plan dialog</td>
+<td>label</td>
+<td>Publish on</td>
+<td>Publish on</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.dialog.save</td>
+<td>Plan dialog</td>
+<td>button</td>
+<td></td>
+<td>Save</td>
+<td>[set by design lead]</td>
+<td>as is; proposed "Save plan"</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.dialog.cancel</td>
+<td>Plan dialog</td>
+<td>button</td>
+<td></td>
+<td>Cancel</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.toast.saved</td>
+<td>Plan dialog</td>
+<td>toast</td>
+<td></td>
+<td>Planned for [date]</td>
+<td>[set by design lead]</td>
+<td>Planned for 23 Dec</td>
+<td>draft: shows even when the save failed</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.missed.row</td>
+<td>Today, Calendar</td>
+<td>body</td>
+<td></td>
+<td>Was planned for [date], not published</td>
+<td>[no limit: grows]</td>
+<td>a 51-character demo title above it wraps (from demo data)</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>plan.missed.move</td>
+<td>Today, Calendar</td>
+<td>button</td>
+<td></td>
+<td>Move it</td>
+<td>[set by design lead]</td>
+<td>as is</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>cal.legend.missed</td>
+<td>Calendar</td>
+<td>legend</td>
+<td></td>
+<td>Missed the date</td>
+<td>[set by design lead]</td>
+<td>as is; Today's mini legend says "Missed" (<code>index.html:401</code>)</td>
+<td>draft</td>
+<td></td>
+</tr>
+<tr>
+<td>cal.data.age</td>
+<td>Today, Calendar</td>
+<td>status line</td>
+<td></td>
+<td>proposed: "Data from [date]."</td>
+<td>[set by design lead]</td>
+<td>Data from 25 Nov 2026.</td>
+<td>draft: new string, option O-02 in <code>ux/04-design/ideas-and-options-commonplace-v1.md</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Errors</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cause (confirmed / read in code file:line / not confirmed + question)</th>
+<th>Message</th>
+<th>Next step</th>
+<th>Where shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notes.err.empty</td>
+<td>read in code: an empty note with no photo returns silently (<code>index.html:655</code>)</td>
+<td>proposed: "Write a line or add a photo first."</td>
+<td>the field keeps focus</td>
+<td>under the composer</td>
+</tr>
+<tr>
+<td>notes.err.storage</td>
+<td>read in code: a failed write to browser storage is swallowed (<code>index.html:331</code>), then "Saved to your notes" shows (<code>index.html:657</code>)</td>
+<td>proposed: "This note was not saved: your browser's storage is full or blocked. Copy the text before you leave."</td>
+<td>the text stays in the field</td>
+<td>under the composer, in place of the toast</td>
+</tr>
+<tr>
+<td>plan.err.empty</td>
+<td>read in code: an empty title or date returns silently (<code>index.html:621</code>)</td>
+<td>proposed: "Add a title and a date to save this plan."</td>
+<td>focus moves to the empty field; typed values kept</td>
+<td>next to the empty field</td>
+</tr>
+<tr>
+<td>plan.err.storage</td>
+<td>read in code: the same swallowed write (<code>index.html:331</code>, <code>index.html:622</code>)</td>
+<td>proposed: "This plan was not saved: your browser's storage is full or blocked."</td>
+<td>the dialog stays open with its values</td>
+<td>in the dialog</td>
+</tr>
+<tr>
+<td>notes.err.filter</td>
+<td>read in code: clicking a filter re-renders Notes and clears what was typed (<code>index.html:639</code>); only the photo path keeps the fields (<code>index.html:663</code>)</td>
+<td>no message proposed: the fix is to keep the text, not to explain its loss</td>
+<td>keep the composer's text across a re-render</td>
+<td>not applicable</td>
+</tr>
+<tr>
+<td>notes.err.photo</td>
+<td>cause not confirmed: what happens when an image cannot be read (<code>index.html:358</code>); question for the builder (owner): does <code>readPhoto</code> fail silently?</td>
+<td>proposed: "This photo could not be added. Try another file."</td>
+<td>the note keeps its text</td>
+<td>under the composer</td>
+</tr>
+</tbody>
+</table>
+<h2>Empty states</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>View</th>
+<th>Why empty</th>
+<th>Message</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notes.empty</td>
+<td>Notes, a filter with no notes</td>
+<td>no results for this filter, or first use</td>
+<td>as built: "Nothing here yet." (<code>index.html:427</code>); proposed, first use: "Nothing here yet. Write what you noticed today in the field above."</td>
+<td>focus the composer</td>
+</tr>
+<tr>
+<td>cal.upcoming.empty</td>
+<td>Today, calendar card</td>
+<td>no plan dated today or later</td>
+<td>as built: "Nothing planned yet." (<code>index.html:402</code>), also shown when past plans exist on frozen data</td>
+<td>proposed: "+ Plan a piece" next to the message</td>
+</tr>
+<tr>
+<td>cal.month.empty</td>
+<td>Calendar</td>
+<td>nothing this month</td>
+<td>as built: "Nothing this month." (<code>index.html:459</code>)</td>
+<td>"+ Plan a piece" is already in the header</td>
+</tr>
+</tbody>
+</table>
+<h2>Over limit</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Length vs limit, or clipping</th>
+<th>Proposed fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plan.dialog.field.title</td>
+<td>a note of 134 characters becomes a title cut at 80, mid-word, with no mark</td>
+<td>cut at the last word before the limit and show the full note under the field; limit [set by design lead]</td>
+</tr>
+</tbody>
+</table></div></body></html>

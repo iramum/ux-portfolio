@@ -1,0 +1,263 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/03-define/success-metrics-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/03-define/success-metrics-commonplace-v1.md</code></p><h1>Success metrics: the Commonplace test week (five writers, one week, the morning only)</h1>
+<p><strong>Decision this serves:</strong> what counts as "worked" for the test week the case proposes (<code>pdf/case-pdf.html:331</code>); <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> before the test week opens, date [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 8: lock by the owner before the test window]
+File: ux/03-define/success-metrics-commonplace-v1.md; Users: writers in group G1 who take part in the test week, with consent; Spec: <code>ux/03-define/spec-commonplace-v1.md</code> (plans only) and the test plan line <code>pdf/case-pdf.html:331</code>
+Locked on: not locked</p>
+<p>Plan source, the owner's own words: "What I would test: Five writers, one week each, the morning only. Time from opening the app to the first written line. How many notes become pieces in a month. Which bio lengths get copied most" (<code>pdf/case-pdf.html:331</code>). "Five writers" is the owner's number, kept as written; with five people every result is read as counts, never as rates.</p>
+<h2>Dimensions</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Kept or dropped</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task success</td>
+<td>kept</td>
+<td>the frame's outcome is the first written line; the owner's first test measure</td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td>kept</td>
+<td>notes becoming pieces is the loop the product is built around (<code>pdf/case-pdf.html:162</code>)</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>dropped</td>
+<td>five recruited writers adopt by design; no signal could show it</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>dropped</td>
+<td>one week is shorter than any return cycle of a piece; "in a month" in the owner's line does not fit a one-week window, see M-02</td>
+</tr>
+<tr>
+<td>Happiness</td>
+<td>dropped</td>
+<td>outside the purpose; feelings would need a survey with a stated base</td>
+</tr>
+</tbody>
+</table>
+<h2>Goals, signals, metrics</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Dimension</th>
+<th>Goal</th>
+<th>Success signal</th>
+<th>Failure signal</th>
+<th>Metric (numerator / denominator / period / segment)</th>
+<th>Baseline (value, source, period, n)</th>
+<th>Target</th>
+<th>Minimum group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M-01</td>
+<td>Task success</td>
+<td>"get from opening the app to the first written line"</td>
+<td>a writer writes a first line on the morning they open the product [Hypothesis]</td>
+<td>they open the product, then open other places and write nothing that morning</td>
+<td>per writer and morning: minutes from first open to the first line written, as a count of mornings with a first line out of mornings opened; median minutes, per writer</td>
+<td>[baseline needed]: no data on the writers' mornings before the test</td>
+<td>[set by owner]</td>
+<td>counts only, five people</td>
+</tr>
+<tr>
+<td>M-02</td>
+<td>Engagement</td>
+<td>"notes become pieces"</td>
+<td>a note taken during the week is used in a brief or a plan in the same week</td>
+<td>notes are taken and never opened again</td>
+<td>notes linked to a brief or a plan / notes taken, per writer, over the test week</td>
+<td>[baseline needed]</td>
+<td>[set by owner]</td>
+<td>counts only</td>
+</tr>
+<tr>
+<td>M-03</td>
+<td>Task success</td>
+<td>the right bio in one click (J-07)</td>
+<td>a bio is copied when an editor asks</td>
+<td>the writer types a bio by hand</td>
+<td>bio copies, by bio length, per writer, over the week</td>
+<td>[baseline needed]</td>
+<td>[set by owner]</td>
+<td>counts only</td>
+</tr>
+</tbody>
+</table>
+<p>M-02 changes the owner's period ("in a month") to the test week, because the window is one week; the owner confirms or extends the window at the lock.</p>
+<h2>Guardrails and counter-metrics</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Metric that must not worsen</th>
+<th>Protects against</th>
+<th>Owner</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-01</td>
+<td>mornings where the writer reports something missed that the product said was fine (a slipped plan, a stale number), as a count</td>
+<td>M-01 rising because the screen hides what needs them</td>
+<td>owner</td>
+<td>[set by owner]</td>
+</tr>
+<tr>
+<td>G-02</td>
+<td>notes per writer per day, as a count</td>
+<td>M-02 rising because writers take fewer notes</td>
+<td>owner</td>
+<td>[set by owner]</td>
+</tr>
+</tbody>
+</table>
+<h2>Tracking events</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Fires when</th>
+<th>Properties</th>
+<th>Read by</th>
+<th>Tracked today</th>
+<th>Ask drafted for (role)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>morning_app_opened</code></td>
+<td>first open of the day</td>
+<td>platform</td>
+<td>M-01</td>
+<td>no</td>
+<td>owner (builder): add a local event log the participant can export</td>
+</tr>
+<tr>
+<td><code>morning_first_line_written</code></td>
+<td>the writer says they wrote a first line (a button, or a diary entry)</td>
+<td>minutes_since_open</td>
+<td>M-01</td>
+<td>no</td>
+<td>owner</td>
+</tr>
+<tr>
+<td><code>notes_note_saved</code></td>
+<td>a note is saved and the write succeeded</td>
+<td>source</td>
+<td>M-02, G-02</td>
+<td>no (and the save can fail silently, <code>index.html:331</code>)</td>
+<td>owner</td>
+</tr>
+<tr>
+<td><code>notes_note_linked</code></td>
+<td>a note becomes a brief or a plan</td>
+<td>to: brief / plan</td>
+<td>M-02</td>
+<td>no</td>
+<td>owner</td>
+</tr>
+<tr>
+<td><code>about_bio_copied</code></td>
+<td>a bio is copied and the clipboard write succeeded</td>
+<td>bio_id</td>
+<td>M-03</td>
+<td>no</td>
+<td>owner</td>
+</tr>
+<tr>
+<td><code>notes_save_failed</code></td>
+<td>the storage write fails</td>
+<td>none</td>
+<td>failure signal</td>
+<td>no</td>
+<td>owner</td>
+</tr>
+<tr>
+<td>Privacy and consent for a local log: check with a qualified adviser.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Found later (never part of the success claim)</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Added on</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Check 1: the four Today numbers, label against field, demo data as of 2026-11-25</h2>
+<p>Question confirmed by: owner (pending); Data: computation only (<code>data/latest.json</code>, <code>"demo": true</code>); Threshold: not applicable; Minimum group: not applicable
+| Check | pass / fail / not checked | How checked |
+|---|---|---|
+| Label matches field: "Reads, 28 days" | fail | <code>index.html:379</code> shows <code>totals.clicks</code> (3,114), the search-click field, not reads |
+| Label matches field: "Views" | fail | <code>index.html:380</code> shows <code>totals.impr</code> (12,980), search impressions |
+| Label matches field: "New followers" | fail | <code>index.html:381</code> shows <code>totals.apply_clicks</code> (117), a field named for apply clicks |
+| Label matches field: "Pieces live" | pass | <code>index.html:382</code> shows <code>totals.live</code> (22); 22 pieces in <code>articles</code> |
+| Label matches field: Darlings "Read ratio" | fail | <code>index.html:534</code> shows <code>gsc.ctr</code>, search clicks over impressions (420 / 1,876 = 22.4 for the first piece), not Medium's read ratio |
+| Formula on screen gives the number on screen: Darlings "Avg read" | pass | <code>index.html:536</code>: 25,536 s / 168 sessions / 60 = 2.5 min for the first piece |
+| Definition change | not checked | no earlier plan exists |
+| Window and time zone | fail | the label says "28 days"; the data's last search day is 2026-11-23 and the file was made on 2026-11-25; on 2026-12-23 the window is a month old and the screen does not say so |
+| Duplicate events | not checked | no events in v1 |</p>
+<table>
+<thead>
+<tr>
+<th>Filter (cleaning log)</th>
+<th>Rows before</th>
+<th>Rows after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value (n)</th>
+<th>Comparison (n)</th>
+<th>Change</th>
+<th>Above threshold?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Reads, 28 days"</td>
+<td>3,114</td>
+<td>2,489</td>
+<td>+625</td>
+<td>not applicable: computation only</td>
+</tr>
+</tbody>
+</table>
+<p>Verdict: not reliable yet (as a display): four of the six display checks fail, and the window is not shown. Nothing here is said about users.
+Leading [Hypothesis]: none offered; computation only. Changes in the window: inside: none; outside: none. Unknowns: what the private version's fields mean; whether the labels were chosen for the demo only. Metric set changes: none
+Confirmed by data owner: pending (owner)</p></div></body></html>

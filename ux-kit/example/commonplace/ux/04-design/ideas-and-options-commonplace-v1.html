@@ -1,0 +1,287 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/04-design/ideas-and-options-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/04-design/ideas-and-options-commonplace-v1.md</code></p><h1>Ideas and options: a writer learns that a plan slipped, even when the data behind the screen is old</h1>
+<p><strong>Decision this serves:</strong> which directions become concept cards, and which option answers "how does a plan become missed?"; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 6: the owner picks directions; step 12: the owner picks the option]
+File: ux/04-design/ideas-and-options-commonplace-v1.md; For: writers who plan pieces for dates (proto-persona, untested); Missing inputs: synthesis (stopped, 0 of 0); the target in the scope file is not chosen yet, so this file works on O-03, the only candidate with an observed record, and says so</p>
+<p>Problem line: a writer who plans pieces for dates needs to learn when a plan did not go out, without keeping the status by hand (<code>ux/03-define/spec-commonplace-v1.md</code>, Problem). Team list: the owner wrote none for this run; built features are listed as <code>built</code>.</p>
+<h2>Directions (raw material, not ranked)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Direction (1 to 3 sentences)</th>
+<th>Lens</th>
+<th>Distance</th>
+<th>Source</th>
+<th>Built already?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-00</td>
+<td>A plan turns red when its date passes, with "Move it"</td>
+<td>none</td>
+<td>close-in</td>
+<td>built</td>
+<td>yes: <code>index.html:362</code>, <code>index.html:443</code>, for browser plans only</td>
+</tr>
+<tr>
+<td>I-01</td>
+<td>Compute "missed" from today's date for every plan, whatever the data file says</td>
+<td>SCAMPER: modify</td>
+<td>close-in</td>
+<td>model</td>
+<td>no</td>
+</tr>
+<tr>
+<td>I-02</td>
+<td>Show the date of the data on Today ("Data from 25 Nov 2026") and keep the stored flags</td>
+<td>too simple: one sentence of copy</td>
+<td>close-in</td>
+<td>model</td>
+<td>no</td>
+</tr>
+<tr>
+<td>I-03</td>
+<td>Ask the writer once, the day after a planned date: "Did this go out?", yes or move</td>
+<td>SCAMPER: reverse (the writer confirms, the job no longer guesses)</td>
+<td>adjacent</td>
+<td>model</td>
+<td>no</td>
+</tr>
+<tr>
+<td>I-04</td>
+<td>Join "missed" and "published" into one check: a plan is missed only when the outlet shows no piece that day</td>
+<td>SCAMPER: combine</td>
+<td>adjacent</td>
+<td>model</td>
+<td>no: the job reads the outlet (<code>case.html:197</code>) but the screen does not cross the two</td>
+</tr>
+<tr>
+<td>I-05</td>
+<td>Remove the plan's status and show only its date and whether a piece exists for it</td>
+<td>SCAMPER: eliminate</td>
+<td>close-in</td>
+<td>model</td>
+<td>no</td>
+</tr>
+<tr>
+<td>I-06</td>
+<td>A library hold: a plan expires after its date and returns to Ideas as a seed, unless moved</td>
+<td>analogy: library holds</td>
+<td>adjacent</td>
+<td>model</td>
+<td>no</td>
+</tr>
+<tr>
+<td>I-07</td>
+<td>No screens: the morning job sends one line by email listing plans that passed</td>
+<td>constraint game: no screens</td>
+<td>far</td>
+<td>model</td>
+<td>no</td>
+</tr>
+<tr>
+<td>I-08</td>
+<td>Make it worse, then reverse: "hide slipped plans" reversed is "a slipped plan sits above everything on Today"</td>
+<td>inversion</td>
+<td>close-in</td>
+<td>model</td>
+<td>partly: <code>index.html:443</code> lists missed plans under the strip</td>
+</tr>
+<tr>
+<td>I-09</td>
+<td>An editor's view: whoever commissioned the piece sees the slip too</td>
+<td>SCAMPER: put to other use</td>
+<td>far</td>
+<td>model</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Too simple: I-02, I-05; Empty bands: none; Merged into built: I-00 (and the part of I-08 that exists)</p>
+<h2>Concept cards (picked by: waits for the owner)</h2>
+<p>Written for the three directions that answer the design question below, so the comparison has equal cards; the owner may pick others at step 6.</p>
+<h3>Card 1: Missed by today's date</h3>
+<ul>
+<li>Problem: plans from the data file never turn red (spec R-02); Who: writers who plan pieces for dates (untested)</li>
+<li>How it works: Every plan, from the data file or from the browser, is compared with today's date. A plan dated before today with no piece linked to it shows red with "Move it". The stored flag is ignored. Today's counters use the same rule. Nothing else changes.</li>
+<li>What's new: the data plans behave like the browser plans. What's hard: a plan whose piece went out but was not linked turns red wrongly (model-proposed risk); the link between plan and piece does not exist in the data today [Observed: <code>data/latest.json</code> calendar entries carry no piece link].</li>
+<li>Riskiest assumption: [Hypothesis] writers accept a false "missed" more readily than a missed slip.</li>
+<li>Evidence: [Observed: index.html:362] for browser plans; nothing on writers.</li>
+</ul>
+<h3>Card 2: Say how old the data is</h3>
+<ul>
+<li>Problem: the same; Who: the same (untested)</li>
+<li>How it works: Today, the calendar and Darlings show one line with the date of the data file. Stored flags stay as they are. When the file is more than [set by owner] days old the line turns red. Nothing else changes.</li>
+<li>What's new: the screen admits its age. What's hard: the slipped plans still show as Planned; the writer has to do the sum (model-proposed risk).</li>
+<li>Riskiest assumption: [Hypothesis] a writer who sees "Data from 25 Nov" checks their plans by hand.</li>
+<li>Evidence: [Observed: data/latest.json generated_at]; nothing on writers.</li>
+</ul>
+<h3>Card 3: Ask once</h3>
+<ul>
+<li>Problem: the same; Who: the same (untested)</li>
+<li>How it works: The day after a planned date, Today shows the plan with two buttons: "It went out" and "Move it". The answer is stored. A plan nobody answered for [set by owner] days turns red. The data job may answer for the writer when it finds the piece.</li>
+<li>What's new: the writer settles the status once instead of keeping it. What's hard: it adds a question to the morning the product promises to keep short (<code>pdf/case-pdf.html:213-218</code>); it contradicts "facts from the source" (<code>case.html:197</code>) when the job could know.</li>
+<li>Riskiest assumption: [Hypothesis] writers answer a one-tap question on the day after a plan.</li>
+<li>Evidence: none.</li>
+</ul>
+<h2>Question: how does a plan become "missed"?</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Option</th>
+<th>Structure in one line</th>
+<th>Gives up</th>
+<th>Merged from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O-00</td>
+<td>Keep current</td>
+<td>browser plans by today's date, data plans by the stored flag</td>
+<td>slipped data plans show as Planned</td>
+<td>I-00</td>
+</tr>
+<tr>
+<td>O-01</td>
+<td>Missed by today's date</td>
+<td>one rule for all plans, from the date</td>
+<td>false "missed" when a piece went out unlinked</td>
+<td>I-01, I-08</td>
+</tr>
+<tr>
+<td>O-02</td>
+<td>Say how old the data is</td>
+<td>flags kept, age shown</td>
+<td>the screen still shows the wrong state</td>
+<td>I-02</td>
+</tr>
+<tr>
+<td>O-03</td>
+<td>Ask once</td>
+<td>the writer settles each plan</td>
+<td>one more question each morning</td>
+<td>I-03, I-04 (the job answers when it can)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterion</th>
+<th>Requirement or preference</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>A slipped plan does not show as Planned</td>
+<td>requirement</td>
+<td><code>case.html:175</code> promise; spec ST-01</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>No status kept by hand</td>
+<td>preference</td>
+<td><code>case.html:175</code> ("a person had to update them"); <code>case.html:197</code></td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>The morning stays a count before anything else</td>
+<td>preference</td>
+<td><code>day.html:238</code> (owner's rationale)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>O-00</th>
+<th>O-01</th>
+<th>O-02</th>
+<th>O-03</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>- data plans of 28 Nov, 3 Dec, 10 Dec show Planned on 23 Dec [Observed: index.html:364]</td>
+<td>+ every past plan without a piece is red [Hypothesis]</td>
+<td>- flags unchanged, still Planned [Observed: index.html:364]</td>
+<td>+ unanswered plans turn red after [set by owner] days [Hypothesis]</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>+ nothing to keep [Observed]</td>
+<td>+ nothing to keep [Hypothesis]</td>
+<td>+ nothing to keep [Hypothesis]</td>
+<td>- one answer per plan [Hypothesis]</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>+ no change [Observed]</td>
+<td>+ no change [Hypothesis]</td>
+<td>+ one line added [Hypothesis]</td>
+<td>- a question on Today [Hypothesis]</td>
+</tr>
+<tr>
+<td>Out on a requirement: O-00 (C-01, the case page's own promise); O-02 (C-01). Both stay visible.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Pre-mortem</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>If chosen, it fails because</th>
+<th>Early sign</th>
+<th>Owner (role)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O-01</td>
+<td>pieces that went out unlinked turn red and the writer stops trusting red</td>
+<td>the writer moves a plan that was in fact published</td>
+<td>owner</td>
+</tr>
+<tr>
+<td>O-03</td>
+<td>the question is skipped and red piles up</td>
+<td>unanswered plans older than a week</td>
+<td>owner</td>
+</tr>
+</tbody>
+</table>
+<h2>Choice: pending</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Deciding criterion</th>
+<th>Why it lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>waits for the owner</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Reopen if: a writer in sessions describes red they ignored, or a published piece shown as missed. Decision line: DEC-04 in ux/decisions.md (proposed)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></body></html>

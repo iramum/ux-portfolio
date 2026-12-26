@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>UX kit: skills for UX work with an AI assistant</title>
+<style>
+/* palette and rules from the portfolio's Swiss draft (bauen_swiss.py): grey and black, no accent colour */
+:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--rule:#121212;--soft:#e7e7e1;--line:#cfcfc8;--paper:#fbfbf8;
+--accent:#FFE14D;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+.frame{max-width:1440px;margin:0 auto;padding:0 28px}
+.bar{height:12px;background:var(--ink);margin-top:18px}
+.nav{display:grid;grid-template-columns:5fr repeat(5,2fr);border:1px solid var(--rule);border-top:0}
+.nav a{padding:10px 12px;font-size:14px;text-decoration:none;border-left:1px solid var(--rule)}
+.nav a:first-child{border-left:0;font-weight:600}
+.nav a i{font-style:normal;color:var(--mute);margin-right:8px;font-variant-numeric:tabular-nums}
+.nav a:hover{background:var(--soft)}
+.lbl{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 2fr;margin-top:46px}
+.hero h1{grid-column:2;font-size:clamp(26px,2.6vw,38px);font-weight:500;line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;padding-left:14px}
+.hero .box{grid-column:2;border:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr 1fr}
+.hero .box>div{padding:14px}
+.hero .box>div+div{border-left:1px solid var(--rule)}
+.hero p{margin:0;font-size:19px;line-height:1.38}
+.hero .box .small{font-size:14.5px;line-height:1.45;color:var(--ink)}
+
+/* finder */
+.finder{display:grid;grid-template-columns:1fr 2fr;margin-top:56px}
+.finder .side{padding:14px 14px 0 0}
+.finder .side p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.fmain{border:1px solid var(--rule)}
+.fbox{display:flex}
+.fbox textarea{flex:1;border:0;resize:none;font:inherit;font-size:20px;line-height:1.35;padding:14px;min-height:58px;background:var(--paper);outline:0}
+.fbox textarea:focus{background:#fff}
+.fbox button{border:0;border-left:1px solid var(--rule);background:var(--ink);color:var(--bg);padding:0 24px;font-weight:600;cursor:pointer}
+.ex{display:flex;flex-wrap:wrap;border-top:1px solid var(--rule)}
+.ex button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;padding:8px 12px;font-size:13.5px;cursor:pointer;text-align:left}
+.ex button:hover{background:var(--soft)}
+.res{border-top:1px solid var(--rule);padding:10px 14px;font-size:14.5px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+.res:empty{display:none}
+.res .rh{color:var(--mute)}
+.res button{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.res button i{font-style:normal;font-weight:400;color:var(--mute);margin-right:5px}
+.res .clear{font-weight:400;color:var(--mute)}
+
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);border-right:0;border-bottom:0}
+.route button{border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;text-align:left;padding:10px 12px 12px;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:2px 6px;align-items:baseline}
+.route button:hover{background:var(--accent)}
+.route b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.route span{font-weight:600;font-size:15.5px}
+.route em{grid-column:2;font-style:normal;font-size:13px;line-height:1.35;color:var(--mute)}
+.route i{grid-column:2;font-style:normal;font-size:12.5px;line-height:1.35;color:var(--ink);margin-top:6px}
+/* the library: index on the left, one reading desk on the right. The desk never moves; only its text changes */
+.lib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-top:56px;border-top:12px solid var(--ink);align-items:start}
+.idx{border-right:1px solid var(--rule)}
+.stg{display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:2px 8px;padding:22px 14px 8px 0;border-bottom:1px solid var(--rule)}
+.stg b{font-size:28px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stg span{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.stg em{grid-column:2;font-style:normal;font-size:13px;color:var(--mute)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:1px 8px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;
+border-bottom:1px solid var(--line);padding:9px 14px 9px 0;cursor:pointer}
+.row .rn{font:12.5px var(--mono);color:var(--mute);padding-left:2px}
+.row .rm{font-size:16px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .rb{grid-column:2;font-size:12.5px;color:var(--mute)}
+.row .ra{grid-column:2;font-size:13.5px;line-height:1.35;color:var(--ink);margin-top:3px}
+.row .ra u{text-decoration:none;color:var(--mute);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.row .ra.o{font-weight:600}
+.row:hover{background:var(--soft)}
+.row[aria-selected=true]{background:var(--accent);color:var(--ink)}
+.row[aria-selected=true] .rn,.row[aria-selected=true] .ra,.row[aria-selected=true] .ra u{color:var(--ink)}.row[aria-selected=true] .rn{opacity:.7}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.row .dot{display:inline-block;width:7px;height:7px;border-radius:9px;background:var(--ink);margin-left:6px;vertical-align:middle;visibility:hidden}
+.row.hit .dot{visibility:visible}
+.row[aria-selected=true] .dot{background:var(--ink)}
+body.q .row:not(.hit) .rm,body.q .row:not(.hit) .ra{color:#a3a39c}
+body.q .row:not(.hit)[aria-selected=true] .rm{color:var(--ink)}
+
+.desk{position:sticky;top:0;padding:18px 0 18px 22px;max-height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.dt{font-size:clamp(26px,2.4vw,36px);font-weight:500;line-height:1.1;letter-spacing:-.025em;margin:16px 0 4px}
+.stline{margin:0;padding:8px 12px;border:1px solid var(--rule);border-top:0;font-size:13.5px;line-height:1.4;background:var(--soft)}
+.stline b{font-weight:600}.stline span{color:var(--mute)}
+.tabs{display:flex;border-bottom:1px solid var(--rule);margin-top:4px}
+.tabs button{border:0;background:transparent;padding:9px 14px;cursor:pointer;font-weight:600;font-size:14.5px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--ink);background:var(--accent)}
+.tp{padding-top:14px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.flow>div{position:relative;border-top:3px solid var(--ink);padding-top:8px}
+.flow>div+div::before{content:"\2192";position:absolute;left:-18px;top:6px;font-size:16px}
+.flow .lbl b{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;background:var(--ink);color:var(--bg);border-radius:9px;font-size:11px;margin-right:6px}
+.flow p,.flow ol{margin:6px 0 0;font-size:14px;line-height:1.4}.flow ol{padding-left:18px}.flow li{margin-bottom:3px}
+.flow .res p{font-weight:600;font-size:15px}
+.xt{border-collapse:collapse;width:100%;font-size:13px;margin-top:16px}.xt th,.xt td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.xt th{background:var(--soft);font-weight:600}
+.xq{margin:16px 0 0;border-left:3px solid var(--ink);padding-left:12px;font-size:14px}
+.stop{background:var(--accent);padding:10px 12px;margin:14px 0 0;font-size:14px;line-height:1.4}.stop .lbl,.yd .lbl{font-size:11px;margin-bottom:3px}
+.yd{margin:12px 0 0;font-size:14px}.raw{margin:12px 0 0;font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow>div+div::before{content:none}}
+.ex1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding:12px 14px;background:var(--accent);text-decoration:none;font-weight:600;box-shadow:3px 3px 0 var(--ink)}
+.ex1 small{font-weight:400;font-size:12.5px}
+.ex1:hover{box-shadow:1px 1px 0 var(--ink)}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:8px;font-size:13px}
+.dhead .pos{font-variant-numeric:tabular-nums;color:var(--mute)}
+.dnav{display:flex;border:1px solid var(--rule)}
+.dnav button{border:0;background:transparent;width:38px;height:30px;cursor:pointer;font-size:15px}
+.dnav button+button{border-left:1px solid var(--rule)}
+.dnav button:hover{background:var(--ink);color:var(--bg)}
+.stinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);border-top:0;background:var(--soft)}
+.stinfo>div{padding:9px 12px 10px}.stinfo>div+div{border-left:1px solid var(--rule)}
+.stinfo .lbl{font-size:11px;color:var(--mute);margin-bottom:3px}.stinfo p{margin:0;font-size:14px;line-height:1.38}
+.get{display:flex;border:1px solid var(--rule);margin-top:16px}
+.get a{flex:1;padding:11px 14px;text-decoration:none;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.get a+a{border-left:1px solid var(--rule)}
+.get a.dl{background:var(--ink);color:var(--bg)}.get a.dl:hover{background:#000}
+.get a:not(.dl):hover{background:var(--soft)}
+.get a small{font-weight:400;font-size:12.5px;opacity:.7}
+.kitdl{display:inline-block;margin-top:12px;padding:8px 12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+.kitdl:hover{background:#000}
+.dm{font-size:clamp(26px,2.6vw,38px);font-weight:500;line-height:1.1;letter-spacing:-.025em;margin:22px 0 8px}
+.dn{font:13px var(--mono);color:var(--mute);margin:0 0 14px}
+.refs{border:1px solid var(--rule)}
+.refs .lbl{padding:8px 12px;border-bottom:1px solid var(--rule);background:var(--soft)}
+.ref{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:6px 12px;border-bottom:1px solid var(--line)}
+.ref:last-child{border-bottom:0}
+.ref b{font-size:15.5px;font-weight:600;line-height:1.25}
+.ref span{grid-column:1;font-size:14px;color:var(--mute)}
+.ref i{grid-row:1/3;grid-column:2;font:normal 14px var(--mono);align-self:center}
+.kv{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-top:0}
+.kv>div{padding:10px 12px}
+.kv>div+div{border-left:1px solid var(--rule)}
+.kv .full{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}
+.kv .lbl{color:var(--mute);margin-bottom:4px;font-size:11.5px}
+.kv p{margin:0;font-size:15px;line-height:1.42}
+.then{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.then button{border:0;background:none;padding:0;margin:0 12px 0 0;cursor:pointer;font:600 13px var(--mono);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+.ch{display:grid;grid-template-columns:1fr 2fr;margin-top:80px;border-top:12px solid var(--ink)}
+.ch .side{padding:14px 14px 0 0}
+.ch .side b{font-size:28px;font-weight:500}
+.ch .body{padding:14px 0 0 14px;border-left:1px solid var(--rule)}
+.ch h2{font-size:clamp(26px,2.8vw,40px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px}
+.ch p{max-width:760px;margin:0 0 14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);margin-top:18px}
+.three>div{padding:12px 14px}.three>div+div{border-left:1px solid var(--rule)}
+.three h4{margin:6px 0 6px;font-size:17px;line-height:1.25}.three p{margin:0;font-size:14.5px}
+.steps{margin:0;padding-left:20px}.steps li{margin:0 0 10px;max-width:740px}
+code{font:13.5px var(--mono);background:var(--soft);padding:1px 5px}
+.draft{border:1px dashed var(--ink);padding:12px 14px;max-width:760px;margin-top:18px;background:var(--paper)}
+.draft p{margin:6px 0 0;font-size:14.5px}
+footer{margin:80px 0 0;border-top:1px solid var(--rule);padding:14px 0 40px;font-size:13.5px;color:var(--mute);display:grid;grid-template-columns:1fr 2fr}
+footer span+span{padding-left:14px}
+@media (max-width:900px){
+ .nav{grid-template-columns:1fr 1fr}.nav a:nth-child(n+4){display:none}
+ .hero,.finder,.ch{grid-template-columns:1fr}.route{grid-template-columns:1fr 1fr}.hero h1,.hero .box{grid-column:1}.hero h1{padding-left:0}.hero .box{grid-template-columns:1fr}.hero .box>div+div{border-left:0;border-top:1px solid var(--rule)}
+ .ch .body{border-left:0;padding-left:0}footer{grid-template-columns:1fr}footer span+span{padding-left:0}.three{grid-template-columns:1fr}.three>div+div{border-left:0;border-top:1px solid var(--rule)}
+ .lib{grid-template-columns:1fr}.idx{border-right:0}
+ .desk{position:sticky;bottom:0;top:auto;min-height:0;padding:12px 0 14px;background:var(--bg);border-top:2px solid var(--ink);order:2}
+ .desk .refs,.desk .kv,.desk .then{display:none}.desk .dt{font-size:20px;margin:8px 0 2px}.desk .dn{margin:0}
+ .desk.full .refs,.desk.full .kv,.desk.full .then{display:block}
+}
+@media (max-width:560px){.frame{padding:0 16px}}
+.sg .sgl{display:none}.sg.open .sgl{display:block}
+.stg{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer;grid-template-columns:44px 1fr 20px;padding:16px 14px 12px 0}
+.stg em{grid-column:2;font-size:13.5px;line-height:1.4;color:var(--mute);margin-top:2px}
+.stg .chev{grid-column:3;grid-row:1;font-style:normal;font-size:18px;color:var(--mute)}
+.sg.open .stg .chev{transform:rotate(45deg)}
+.stg:hover{background:var(--soft)}
+.row{border-bottom:0;padding:7px 14px 7px 0}
+.row .ra{font-weight:400;color:var(--mute);margin-top:1px}
+.row[aria-selected=true] .ra{color:var(--ink)}
+.sg.open .sgl{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.uw{margin:6px 0 14px;font-size:15px;line-height:1.4}.uw .lbl{color:var(--mute);font-size:11px;margin-bottom:2px}
+.dn{margin:0 0 10px}
+.refs{border:0}.refs .lbl{background:none;border:0;padding:0 0 4px;color:var(--mute);font-size:11px}
+.ref{padding:7px 0;border-bottom:1px solid var(--line)}.ref:last-child{border-bottom:0}
+.kv{border:0;gap:20px;margin-top:16px}.kv>div{padding:0}.kv>div+div{border:0}
+.flow>div{border-top:0;padding-top:0}
+.xt th,.xt td{border:0;border-bottom:1px solid var(--line);padding:6px 8px 6px 0}.xt th{background:none;color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.get{border:0;gap:8px}.get a+a{border:1px solid var(--ink)}
+.stg .chev{display:inline-block;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);margin:0 12px 2px 2px;vertical-align:middle;transition:transform .15s;font-size:0}
+.sg.open .stg .chev{transform:rotate(45deg);margin-bottom:5px}
+.stg em{padding-left:24px}
+.stg{grid-template-columns:44px 1fr}
+.stg .cnt{font-size:12px;font-weight:400;color:var(--mute);margin-left:10px}
+.sg.open .stg .cnt{display:none}
+
+.sg .sgl{margin:0 0 0 60px;border-left:1px solid var(--ink)}
+.sg.open .sgl{padding:4px 0 10px;border-bottom:0}
+.sg{border-bottom:1px solid var(--line)}
+.sgl .row{grid-template-columns:34px minmax(0,1fr);padding:6px 14px 6px 12px}
+.bl{color:var(--mute);font-size:11px;margin-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{border:1px solid var(--ink);padding:10px 12px 11px;background:var(--paper);display:flex;flex-direction:column;gap:2px}
+.card i{font:normal 13px var(--mono);color:var(--mute)}
+.card b{font-size:15.5px;line-height:1.25}
+.card span{font-size:13px;color:var(--mute)}
+.route{display:block;border:0}
+.metro{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative}
+.metro::before{content:"";position:absolute;left:5.5%;right:5.5%;top:26px;height:3px;background:var(--ink)}
+.route .metro button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 2px;cursor:pointer;position:relative;text-align:center}
+.route .metro button:hover{background:none}
+.route .metro b{width:38px;height:38px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.route .metro button:hover b,.route .metro button:focus-visible b{background:var(--accent)}
+.route .metro span{font-size:13.5px;font-weight:600;line-height:1.2}
+.route .metro i{grid-column:auto;font-style:normal;font-size:12px;color:var(--mute);margin:0}
+.mcap{margin:18px 0 0;font-size:14px;color:var(--mute);text-align:center}
+.fmain{border:0}.fbox{border:1px solid var(--rule)}
+.ex{border:0;gap:8px;padding:12px 0 0}
+.ex button{border:0;background:var(--soft);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--ink)}
+.ex button:hover{background:var(--accent)}
+.res{border:0;padding:12px 0 0}
+.finder .side p,.ch .side p,.finder .side .lbl{max-width:260px}
+.finder .side{padding-right:32px}
+@media (max-width:900px){.metro{grid-template-columns:repeat(3,1fr);row-gap:18px}.metro::before{display:none}}
+.hero h1 .kt{display:block;font-size:clamp(84px,11vw,168px);font-weight:600;letter-spacing:-.045em;line-height:.92}
+.hero h1 .ks{display:block;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(17px,1.45vw,21px);line-height:1.25;letter-spacing:0;margin-top:14px;max-width:560px;text-wrap:balance}
+.route .metro button.on b{background:var(--accent)}
+.rpan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.3fr);gap:24px;margin-top:22px;padding:16px 18px;background:var(--paper);border:1px solid var(--ink)}
+.rpan h3{margin:4px 0 0;font-size:26px;font-weight:500;letter-spacing:-.02em}
+.rpan p{margin:0 0 6px;font-size:15px;line-height:1.4}.rpan .w{color:var(--mute);font-size:14px}
+.rpan button{display:block;border:0;background:none;padding:2px 0;text-align:left;cursor:pointer;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.rpan button:hover{background:var(--accent)}
+.idx .vm{position:relative;padding:6px 0 24px}
+.idx .vm::before{content:"";position:absolute;left:19px;top:30px;bottom:40px;width:3px;background:var(--ink)}
+.idx .vst{display:flex;align-items:center;gap:12px;padding:16px 0 6px;border:0;background:none;cursor:default}
+.idx .vst:hover{background:none}
+.idx .vst b{width:40px;height:40px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;position:relative;z-index:1}
+.idx .vst span{font-size:17px;font-weight:600}
+.idx .sg{border-bottom:0}
+.idx .sg .sgl{display:block;margin:0;border:0;padding:0}
+.idx .sgl .row{display:flex;align-items:center;padding:5px 10px 5px 52px;position:relative;border:0}
+.idx .sgl .row::before{content:"";position:absolute;left:14px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);box-sizing:border-box}
+.idx .sgl .row .rm{font-size:14.5px;font-weight:500;white-space:normal}
+.idx .sgl .row[aria-selected=true]{background:var(--accent)}
+.idx .sgl .row[aria-selected=true]::before{background:var(--ink)}
+.kv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:4px 0 20px}
+.kv3 .lbl{color:var(--mute);font-size:11px;margin-bottom:4px}.kv3 p{margin:0;font-size:15px;line-height:1.42}
+.card b{order:1}.card span{order:2}
+@media (max-width:900px){.rpan,.kv3{grid-template-columns:1fr}}
+p,li,em,.ks{text-wrap:pretty}
+.fbox textarea{font-size:clamp(15px,1.45vw,20px)}
+
+/* hero: download fills the bottom of its cell; labels get a marker stroke on hover */
+.hero .box>div{display:flex;flex-direction:column}
+.hero .box .kitdl{margin:auto -14px -14px;padding:16px 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.hero .box .kitdl::after{content:"\2193"}
+.hero .box>div:last-child p{margin-bottom:22px}
+.hero .box .lbl{align-self:flex-start;background:linear-gradient(var(--accent),var(--accent)) 0 88%/0 .5em no-repeat;transition:background-size .25s ease}
+.hero .box>div:hover .lbl{background-size:100% .5em}
+/* finder: button takes one nav cell (1/5 of the column), field is shorter */
+.fbox textarea{padding:16px 16px}
+.fbox button{flex:0 0 20%;font-size:17px;text-align:left;padding:0 14px;display:flex;justify-content:space-between;align-items:center}
+.fbox button::after{content:"\2192"}
+code{white-space:nowrap}.ch h2{max-width:760px;text-wrap:balance}.three h4{text-wrap:balance}.three h4{margin:0 0 6px}.ch+.lib{margin-top:80px}
+
+/* no black bars on Why / Use it, like Find and Route */
+.ch{border-top:0;margin-top:72px}.ch .body{border-left:0}
+/* Why as sticky notes */
+.three{border:0;gap:26px;margin-top:26px;padding:6px 4px 10px}
+.three>div{background:var(--accent);padding:18px 18px 22px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 18px -10px rgba(0,0,0,.35);position:relative}
+.three>div+div{border-left:0}
+.three>div:nth-child(1){transform:rotate(-1.6deg)}
+.three>div:nth-child(2){transform:rotate(1.1deg) translateY(6px)}
+.three>div:nth-child(3){transform:rotate(-.7deg)}
+.three>div::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+/* subtitle as a casually stuck note */
+.hero h1 .ks{display:inline-block;background:var(--accent);padding:10px 16px 12px;transform:rotate(-1.8deg);box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 16px -10px rgba(0,0,0,.35);margin:-6px 0 18px 6px;max-width:none;width:max-content;text-wrap:nowrap}
+@media (max-width:900px){.three>div{transform:none!important}}
+
+/* hero: title with a classic square sticky note next to it */
+.hero h1{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.hero h1 .ks{display:block;width:200px;height:200px;flex:none;box-sizing:border-box;padding:22px 20px;background:var(--accent);transform:rotate(3deg);margin:0;max-width:none;text-wrap:pretty;white-space:normal;font-size:19px;line-height:1.3;box-shadow:0 1px 2px rgba(0,0,0,.12),4px 14px 18px -12px rgba(0,0,0,.45);border-radius:0 0 18px 0/0 0 6px 0}
+/* Why: square sticky notes */
+.ch .lead{font-size:18px;line-height:1.45;max-width:640px;margin:0 0 8px}
+.notes{display:flex;flex-wrap:wrap;gap:26px;margin-top:28px}
+.note{width:190px;height:190px;box-sizing:border-box;padding:18px 18px;background:var(--accent);cursor:grab;user-select:none;box-shadow:0 1px 2px rgba(0,0,0,.12),4px 14px 18px -12px rgba(0,0,0,.45);border-radius:0 0 18px 0/0 0 6px 0;transition:transform .15s ease,box-shadow .15s ease}
+.note:nth-child(4n+1){transform:rotate(-2deg)}.note:nth-child(4n+2){transform:rotate(1.5deg)}.note:nth-child(4n+3){transform:rotate(-.8deg)}.note:nth-child(4n){transform:rotate(2.2deg)}
+.note:hover,.note:focus-visible{transform:rotate(0) translateY(-3px);outline:none;box-shadow:0 2px 3px rgba(0,0,0,.12),6px 20px 24px -12px rgba(0,0,0,.45)}
+.note.lift{opacity:.5}
+.note h4{margin:0 0 8px;font-size:17px;line-height:1.2}.note p{margin:0;font-size:14px;line-height:1.38}
+/* Route: a stepper with the stage panel attached, instead of the line */
+.metro{gap:0;padding:0;border:1px solid var(--ink);border-bottom:0}
+.metro::before{display:none}
+.metro li+li{border-left:1px solid var(--ink)}
+.route .metro button{align-items:flex-start;text-align:left;padding:10px 10px 12px;gap:2px;height:100%}
+.route .metro b{width:auto;height:auto;border:0;border-radius:0;background:none;font-size:12px;font-weight:500;color:var(--mute);display:block}
+.route .metro button:hover{background:var(--soft)}
+.route .metro button:hover b,.route .metro button:focus-visible b,.route .metro button.on b{background:none}
+.route .metro button.on{background:var(--accent)}
+.route .metro button.on b{color:var(--ink)}
+.rpan{margin-top:0;border-top:1px solid var(--ink)}
+@media (max-width:900px){.metro li+li{border-left:0}.metro li{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}.note{width:calc(50% - 13px)}}
+
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);max-width:860px}
+.note{width:auto;height:auto;aspect-ratio:1;padding:clamp(12px,1.3vw,18px)}
+.note h4{font-size:clamp(14px,1.2vw,17px)}.note p{font-size:clamp(12.5px,1vw,14px)}
+.route .metro{grid-template-columns:repeat(9,auto)}.route .metro span{font-size:clamp(12px,1vw,13.5px);overflow-wrap:normal;hyphens:manual}.route .metro button{padding:10px 8px 12px}
+@media (max-width:900px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.note{width:auto}}
+
+/* ===== v6 ===== */
+.nav a.navdl{white-space:nowrap}
+.res .rc em::after{content:"\2192"}
+.rcards{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.res .rc b,.res .rc span{overflow-wrap:break-word;max-width:100%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+.facts b{display:block;margin:0 0 2px}
+@media (max-width:900px){.facts{grid-template-columns:1fr}}
+.nav{grid-template-columns:5fr repeat(5,2fr)}
+.nav a.navdl{background:var(--ink);color:var(--bg);font-weight:600;display:flex;justify-content:space-between}
+.nav a.navdl:hover{background:#000}
+.hero{display:grid;grid-template-columns:1fr 2fr;margin-top:40px;row-gap:0}
+.hero>*{grid-column:2}
+.hero h1{margin-bottom:26px}
+.hero h1 .ks{width:180px;height:180px;font-size:18px;line-height:1.28;padding:20px 18px}
+.hero .fmain{border:0}
+/* one button system: 48px primary/secondary, 32px chips */
+.fbox{border:1px solid var(--ink)}
+.fbox textarea{height:48px;min-height:48px;padding:12px 14px;font-size:17px;line-height:24px}
+.fbox button,.get a{height:48px;box-sizing:border-box;font-size:15px;font-weight:600}
+.fbox button{flex:0 0 20%;padding:0 14px}
+.get a{padding:0 14px;align-items:center}
+.ex{padding-top:10px}.ex button{height:32px;padding:0 13px;font-size:13px}
+.facts{list-style:none;padding:18px 0 0;margin:0;font-size:13.5px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600;margin-right:4px}
+/* results as cards */
+.res{display:block;padding:18px 0 0}
+.res .rh{margin:0 0 10px;font-size:13.5px;color:var(--mute);display:flex;gap:14px;align-items:baseline}
+.res .clear{border:0;background:none;padding:0;cursor:pointer;color:var(--mute);text-decoration:underline;font-size:13.5px}
+.rcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.res .rc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;text-decoration:none;border:1px solid var(--ink);background:var(--paper);padding:12px 12px 0;cursor:pointer;font:inherit;min-height:150px}
+.res .rc i{font-style:normal;font-size:12px;color:var(--mute)}
+.res .rc b{font-size:16px;line-height:1.2}
+.res .rc span{font-size:13.5px;line-height:1.35;flex:1}
+.res .rc em{font-style:normal;font-weight:600;font-size:14px;align-self:stretch;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin:0 -12px;padding:10px 12px}
+.res .rc:first-child{background:var(--accent)}
+.res .rc:hover em{background:var(--ink);color:var(--bg)}
+.ch:first-of-type,#route{margin-top:72px}
+@media (max-width:900px){.rcards{grid-template-columns:1fr 1fr}.hero>*{grid-column:1}}
+
+/* ===== v6b: first screen = title, search, bullets at the bottom ===== */
+.hero{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);grid-template-rows:auto auto 1fr auto;margin-top:0;padding-top:40px;box-sizing:border-box}
+.hero .facts{align-self:end;margin:28px 0 0;padding:16px 0 26px;border-top:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hero .facts li{position:relative;padding-left:20px}
+.hero .facts li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;background:var(--accent);outline:1px solid var(--ink)}
+#why{margin-top:56px}
+#route{margin-top:80px}
+#route+.lib{margin-top:40px}
+/* sticker: bigger number line, one-line method line; facts without square bullets */
+.hero h1 .ks{width:220px;height:220px;padding:22px 20px}
+.hero h1 .ks .kn{display:block;font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+.hero h1 .ks .nw{white-space:nowrap}
+.hero .facts li{padding-left:0}
+.hero .facts li::before{display:none}
+/* first screen: the left column speaks too, like every section below */
+.hero .hside{grid-column:1;grid-row:2;padding:14px 32px 0 0;align-self:start}
+.hero .hside p{margin:8px 0 14px;font-size:14px;color:var(--mute);max-width:260px}
+.hero .browse{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-flex;gap:6px}
+.hero .browse:hover{background:var(--accent)}
+.ch .side p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+@media (max-width:900px){.hero .hside{grid-row:auto}}
+
+/* ===== v7: route tabs are the library header; left = this stage only ===== */
+.nav{grid-template-columns:7fr repeat(4,2fr)}
+.lib{grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-top:0;margin-top:80px}
+.lib .lhead{grid-column:1;padding:0 32px 18px 0;align-self:end}
+.lib .lhead p{margin:8px 0 0;font-size:14px;color:var(--mute);max-width:260px}
+.lib .route{grid-column:2;align-self:end}
+.lib .rpan{display:none}
+.lib .metro{border-bottom:1px solid var(--ink)}
+.lib .idx,.lib .desk{grid-row:2}
+.idx .vm::before{display:none}
+.idx .sg{display:none}
+.idx .sg.cur{display:block}
+.idx .vm{padding:0 24px 24px 0}
+.idx .vst{padding:22px 0 8px}
+.idx .vst b{width:auto;height:auto;border:0;background:none;font-size:13px;color:var(--mute);font-weight:500}
+.idx .vst span{font-size:26px;font-weight:500;letter-spacing:-.02em}
+.idx .sgw{margin:0 0 8px;font-size:15px;line-height:1.42}
+.idx .sgwhen{margin:0 0 18px;font-size:14px;line-height:1.4;color:var(--mute)}
+.idx .sgwhen b{color:var(--ink);font-weight:600;margin-right:4px}
+.idx .sgk{color:var(--mute);font-size:11px;margin-bottom:6px;border-top:1px solid var(--line);padding-top:12px}
+.idx .sgl .row{padding:9px 10px;border-bottom:1px solid var(--line)}
+.idx .sgl .row::before{display:none}
+.idx .sgl .row .rm{font-size:15.5px}
+.idx .sgl .row:hover{background:var(--soft)}
+@media (max-width:900px){.lib .lhead,.lib .route{grid-column:1}.lib .idx,.lib .desk{grid-row:auto}}
+/* v7: title on the grid line, sticker in the left column, steady first screen */
+.hero h1{padding-left:0;margin-left:-.06em}
+.hero h1 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .hst{grid-column:1;grid-row:1;align-self:center;justify-self:start;display:block;width:220px;height:220px;box-sizing:border-box;padding:22px 20px;background:var(--accent);transform:rotate(-3deg);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-size:18px;line-height:1.28;box-shadow:0 1px 2px rgba(0,0,0,.12),4px 14px 18px -12px rgba(0,0,0,.45);border-radius:0 0 18px 0/0 0 6px 0}
+.hero .hst .kn{display:block;font-size:34px;line-height:1.05;font-weight:600;margin-bottom:10px}
+.hero .hst .nw{white-space:nowrap}
+.hero .res,.hero .res:empty{display:block;height:250px;box-sizing:border-box;overflow:visible}
+.rcards{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.hero .hst{grid-row:auto;justify-self:start;margin:0 0 20px}.rcards{grid-template-columns:1fr 1fr}.hero .res{min-height:0}}
+/* v7: air between sticker and 00 Find; seven chips only where they fit two lines */
+.hero .hst{align-self:start;margin:26px 0 0 6px}
+.hero .hside{padding-top:44px}
+@media (max-width:1279px){.hero .ex button:nth-child(7){display:none}}
+/* ===== v8: search sits on the bottom strip; cards rise above it ===== */
+.hero{grid-template-rows:auto 1fr auto auto}
+.hero h1{grid-row:1}
+.hero .res,.hero .res:empty{grid-row:2;height:auto;min-height:250px;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 16px}
+.hero .fmain{grid-row:3}
+.hero .facts{grid-row:4;align-self:start;margin-top:18px}
+.hero .hside{grid-row:3;padding-top:4px}
+@media (max-width:900px){.hero .res,.hero .fmain,.hero .facts,.hero .hside{grid-row:auto}}
+/* library: divider runs the full height; all skills as pills; Built on as plain lines */
+.lib .idx{align-self:stretch}
+.allk{margin:26px 24px 30px 0;padding-top:14px;border-top:1px solid var(--line)}
+.allk .lbl{color:var(--mute);font-size:11px;margin-bottom:8px}
+.allk div{display:flex;flex-wrap:wrap;gap:6px}
+.pk{border:0;background:var(--soft);border-radius:999px;height:28px;padding:0 11px;font-size:12.5px;cursor:pointer;color:var(--mute)}
+.pk.st{color:var(--ink);background:#dcdcd5}
+.pk.on{background:var(--accent);color:var(--ink);font-weight:600}
+.pk:hover{background:var(--accent);color:var(--ink)}
+.bo{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 32px}
+.bo li{display:flex;flex-direction:column;gap:1px}
+.bo b{font-size:15px;font-weight:600}
+.bo span{font-size:13.5px;color:var(--mute)}
+/* fit the first screen on a 13-inch laptop: less air between title and search */
+.hero{padding-top:18px}
+.hero h1{margin-bottom:6px}
+.hero h1 .kt{font-size:clamp(84px,min(11vw,19vh),168px);line-height:.84}
+.hero .hst{width:200px;height:200px;margin:8px 0 0 6px;padding:20px 18px}
+.hero .hst .kn{font-size:31px;margin-bottom:8px}
+.hero .ex{padding-top:8px}
+.hero .facts{margin-top:14px;padding:12px 0 14px}
+.hero .res,.hero .res:empty{min-height:214px}
+.hero .facts{margin-top:12px}
+/* sticker edit mode (?edit=1): drag, Alt+wheel to rotate */
+.hst.editable{cursor:grab;touch-action:none;outline:2px dashed var(--ink);outline-offset:4px;z-index:5;position:relative}
+.hst.editable.grab{cursor:grabbing}
+.stedit{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:var(--bg);font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.stedit button{font:inherit;background:var(--accent);color:var(--ink);border:0;padding:4px 8px;cursor:pointer}
+.hero{padding-top:6px}.hero .facts{margin-top:10px;padding-bottom:8px}
+.hero .hst{margin-top:20px}
+.stedit label{display:flex;gap:6px;align-items:center}.stedit input[type=range]{width:140px;accent-color:#FFE14D}
+/* sticker pinned to the title where she placed it (x 825, y 100, rotate 11.5 on her screen) */
+.hero h1 .ktw{display:inline-block;position:relative}
+.hero h1 .kt{display:inline-block}
+.hero .hst{position:absolute;left:91%;top:55%;margin:0;transform:rotate(11.5deg);font-size:18px;z-index:2}
+.hero .hst .kn{font-size:31px}
+@media (max-width:900px){.hero .hst{position:static;display:block;margin:16px 0 0;transform:rotate(3deg)}}
+.hero h1{min-height:214px;display:flex;align-items:center}
+@media (max-width:900px){.hero h1{min-height:0;display:block}}
+.hero h1 .ks.hst{position:absolute;left:91%;top:55%;margin:0;width:200px;height:200px;padding:20px 18px;transform:rotate(11.5deg);z-index:2}
+@media (max-width:900px){.hero h1 .ks.hst{position:static;transform:rotate(3deg);margin:16px 0 0}}
+/* story: each block hands over to the next, more air between blocks */
+#why{margin-top:120px}#use{margin-top:120px}.lib{margin-top:120px!important}
+.next{display:inline-flex;align-items:baseline;gap:10px;margin-top:40px;font-size:16px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.next span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.next i{font-style:normal}
+.next:hover{background:var(--accent)}
+.ch .body{padding-left:0}
+/* card: file name above title, Built on right after Use when */
+.desk .dtop{margin:14px 0 2px;font-size:12.5px;color:var(--mute)}
+.desk .dtop+.dt{margin-top:0}
+.desk .bow{margin:4px 0 18px}
+.desk .bow .bl{margin:0 0 6px;display:block}
+/* the pad of notes sitting on the Find button */
+.fbox{position:relative;overflow:visible}
+.fbox .pad{position:absolute;right:58px;top:-14px;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;z-index:3}
+.fbox .pad{height:34px;flex:none;display:block;color:inherit}
+.fbox .pad::after{content:none}
+.fbox .pad i{position:absolute;inset:0;background:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.fbox .pad i:nth-child(1){transform:rotate(-7deg) translate(-2px,2px)}
+.fbox .pad i:nth-child(2){transform:rotate(4deg) translate(1px,1px)}
+.fbox .pad i:nth-child(3){transform:rotate(-1deg)}
+.fbox .pad:hover i:nth-child(3){transform:rotate(-1deg) translateY(-3px)}
+.fbox .pad:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.then .nw{white-space:nowrap}
+</style></head>
+<body><div class="frame">
+<div class="bar"></div>
+<nav class="nav"><a href="../">Irina Mumrikova</a><a href="#why"><i>01</i>Why</a><a href="#use"><i>02</i>Use it</a><a href="#library"><i>03</i>Library</a><a class="navdl" href="download/ux-kit.zip" download>Download kit<span aria-hidden="true">&#8595;</span></a></nav>
+
+<section class="hero" id="find">
+<div class="side hside"><span class="lbl">00 Find</span><p>Say what is happening in your project. The kit picks the skills that fit.</p><a class="browse" href="#library">Or browse all 28 skills<span aria-hidden="true">&#8595;</span></a></div>
+<h1><span class="ktw"><span class="kt">UX kit</span><span class="ks hst" aria-hidden="true"><b class="kn">28 skills.</b><span class="nw">Methods you know.</span><br>An AI assistant<br>runs them.</span></span><span class="sr">: 28 skills. Methods you know. An AI assistant runs them.</span></h1>
+<div class="res" id="res" aria-live="polite"></div>
+<div class="fmain">
+<div class="fbox"><textarea id="task" rows="1" placeholder="What is going on in your project right now?" aria-label="Describe your task"></textarea><button type="button" id="go">Find</button><button type="button" class="pad" aria-label="Replay the note"><i></i><i></i><i></i></button></div>
+<div class="ex" aria-label="Example tasks">
+<button type="button">More screens, same fee</button>
+<button type="button">Eight transcripts, no themes</button>
+<button type="button">Launch soon, no metrics</button>
+<button type="button">AI personas, no interviews</button>
+<button type="button">Case study for a hiring panel</button>
+<button type="button">Stakeholders disagree</button>
+<button type="button">Contrast fails on mobile</button>
+</div>
+</div>
+<ul class="facts"><li><b>For</b> UX and product designers who use Claude Code</li><li><b>Each skill</b> runs one known method and writes one file you can check</li><li><b>MIT licence</b> free to use, change and share</li></ul>
+</section>
+
+
+
+<section class="ch" id="why"><div class="side"><span class="lbl">01 Why</span><p>Drag the notes to sort them your way.</p></div><div class="body">
+<h2>Why not just ask the assistant?</h2>
+<p class="lead">It answers in seconds and sounds certain. You cannot tell what it found and what it made up. The kit changes that.</p>
+<div class="notes" data-notes>
+<div class="note" draggable="true" tabindex="0"><h4>Every line shows its source</h4><p>Seen in research, said by someone, assumed or missing.</p></div>
+<div class="note" draggable="true" tabindex="0"><h4>It stops instead of inventing</h4><p>No interviews yet? It says so and waits for you.</p></div>
+<div class="note" draggable="true" tabindex="0"><h4>Each file serves a decision</h4><p>It names who decides and by when.</p></div>
+<div class="note" draggable="true" tabindex="0"><h4>Methods you already know</h4><p>Jobs to be done, MoSCoW, Nielsen's heuristics. Author and year included.</p></div>
+</div>
+</div></section>
+
+<section class="ch" id="use"><div class="side"><span class="lbl">02 Use it</span><p>Three steps. Works in any project that uses Claude Code.</p></div><div class="body">
+<h2>Copy one skill, or the whole kit</h2>
+<ol class="steps">
+<li>Download a skill or the whole kit. Unzip it into <code>.claude/skills/</code> of your project.</li>
+<li>Say what is happening in your own words, or name the skill. Not sure where to start? Run <code>ux-kit-router</code>.</li>
+<li>Read the file it writes and answer its questions. Nothing leaves your project until you say so.</li>
+</ol>
+<p class="small" style="margin-top:14px">MIT licence. Source on GitHub: <a href="https://github.com/iramum/ux-portfolio/tree/main/ux-kit">iramum/ux-portfolio/ux-kit</a></p>
+</div></section>
+
+<section class="lib" id="library">
+<div class="lhead"><span class="lbl">03 Library</span><p>Nine stages of a project, from the first call to the case study. Pick a stage, then a skill.</p></div>
+<div class="route" data-route></div>
+<div class="idx" data-idx role="listbox" aria-label="Skills by stage"></div>
+<aside class="desk" data-desk aria-live="polite"></aside>
+</section>
+
+
+<footer><span>Irina Mumrikova, Cologne</span><span>Skills under the MIT licence. Methods belong to their authors, named on every skill.</span></footer>
+</div>
+<script>
+const D={"stages": [{"id": "s0", "t": "Engagement", "sub": "Brief, call, scope, fee, AI use", "what": "Everything before the design work: reading the brief, the first call, who decides, the fee, the scope and how you use AI.", "when": "From first contact to a signed contract, and again when scope changes. Skipped for in-house and solo work.", "helps": "You price and promise only what the client actually decided."}, {"id": "s1", "t": "Frame", "sub": "What problem, for whom, what we assume", "what": "Naming whose problem it is, and what the team is betting on, before anyone researches or designs.", "when": "At kickoff, or when a feature request arrives without a reason.", "helps": "Research then answers the question that matters, not the one that is easy."}, {"id": "s2", "t": "Research", "sub": "Plan and recruit, talk, synthesise, check", "what": "Planning the study and recruiting real people, learning from them and from existing sources, then making sense of what you heard.", "when": "In discovery, and whenever a decision or a published claim has no evidence behind it.", "helps": "Every claim can be traced back to a session or a source."}, {"id": "s3", "t": "Define", "sub": "Journey, personas, scope, spec, metrics", "what": "Turning findings into shared pictures and decisions: journey, personas, scope, spec and metrics, up to a build-ready check.", "when": "After synthesis, before design starts, and again before handing over to build.", "helps": "The team agrees what to build first and how success will be measured."}, {"id": "s4", "t": "Design", "sub": "Ideas, options, copy, prototype", "what": "Making and choosing: ideas, options, copy and prototypes, and checking a prototype before its link is shared.", "when": "Once the scope is agreed.", "helps": "Choices are argued with their costs, not with taste or volume."}, {"id": "s5", "t": "Test", "sub": "Expert reviews and usability tests", "what": "Checking the design with experts and with users: heuristic and accessibility reviews, and usability tests.", "when": "From the first prototype to launch.", "helps": "What counts as success is fixed before anyone looks at results."}, {"id": "s6", "t": "Ship and learn", "sub": "Impact, readouts, a cold read", "what": "Reading what changed after launch, telling the deciders, and a cold read before anything goes out.", "when": "At launch, in the weeks after, and before any document or deck is sent.", "helps": "Decisions after launch rest on data you have checked."}, {"id": "s7", "t": "AI features", "sub": "Behaviour contracts and evals", "what": "Designing a product feature that uses an AI model: what it must do, must never do, and how to test that.", "when": "Whenever a model is part of the product.", "helps": "The feature's behaviour is tested, not hoped for."}, {"id": "s8", "t": "Portfolio", "sub": "Case studies", "what": "Telling the project afterwards, for a portfolio or a hiring panel.", "when": "At the end of a project, or when you apply for a job.", "helps": "You show your decisions and sourced outcomes, and only what you may show."}], "skills": [{"n": "ux-kit-router", "st": "s0", "moment": "I have a project and no idea which step comes next.", "plate": "Guessing the stage. It reads your project folder, sets up the context file on a new project, and names one next skill.", "get": "A status line and the next skill", "decide": "Whether to run it", "short": "A project status table and the next skill", "ex": ["commonplace/ux/context.html", "commonplace/ux/decisions.html", "commonplace/ux/status.html"], "show": "show/ux-kit-router.html", "sc": {"input": "The demo project folder: Commonplace, a writing tool shown on invented data.", "did": ["Read the folder and set up a project context file in solo mode.", "Checked all nine stages for their main file. At first, all were missing.", "Ran again after the whole route and noted where each stage stopped."], "result_title": "Next skill: the research plan, because no real sessions exist and every later stage leans on them.", "excerpt": {"type": "table", "head": ["Stage", "State after the run", "Why"], "rows": [["Frame", "draft", "the owner has not picked a problem question"], ["Research", "stopped", "0 of 0 interview sessions"], ["Test", "draft", "success lines not signed, no sessions"], ["Portfolio", "draft", "waits for permissions and the designer's own mistake"]]}, "stopped": null, "you_decide": "Whether to run the research plan next, instead of polishing a version no writer has seen."}, "by": [["Double Diamond", "Design Council", "2004"], ["Stage-Gate", "Cooper", "1990"]], "trig": ["what next", "where are we", "which skill should I use", "start a UX project", "help me with this project"], "also": "describes a design task without naming a skill. Use it even for", "next": []}, {"n": "ux-brief-and-call", "st": "s0", "moment": "A polished brief arrived, the first client call is tomorrow, and I can't tell what to price.", "plate": "Quoting on words the client never decided, and a recap in words they never said. Each brief line is labelled, call notes go in separate bins, a playback goes out the same day.", "get": "One brief-and-call file: a reading sheet, a call guide, a call record and a playback draft; the call parts stay \"not run yet\" until the call happens", "decide": "Which questions go out, what is sent, and when", "short": "A brief reading sheet and a call record", "ex": ["commonplace/ux/00-engagement/brief-and-call-commonplace-v1.html"], "show": "show/ux-brief-and-call.html", "sc": {"input": "No client brief, so the product's own case pages were read as one.", "did": ["Split the pages into 16 units, each labelled decision, generic, assumption or claim to check.", "Checked budget, decider, deadline, past tries, success measures and scope.", "Wrote five questions for the owner, each tied to scope."], "result_title": "9 of 16 brief units are real decisions. Budget, deadline and success measures are missing.", "excerpt": {"type": "table", "head": ["Brief line", "Label", "Why"], "rows": [["A plan that missed its date turns red, with one action: move it", "decision", "a promise about built behaviour"], ["Design for moments, not features", "generic", "fits any product brief unchanged"], ["The writer lacks one place that says what the data means this morning", "assumption", "stated as fact, with no source"], ["Desk research: 34 sources and a trends check", "claim to check", "the notes are not in the project"]]}, "stopped": "The call parts were skipped: in solo mode there is no client to call.", "you_decide": "New features next, or first making the built screens match the case page."}, "by": [["Requirement quality, ISO/IEC/IEEE 29148", "ISO", "2018"], ["Brief quality", "BetterBriefs", null], ["SPIN questions", "Rackham", "1988"], ["Active listening", "Rogers and Farson", "1957"]], "trig": ["read this brief before I quote", "what did the client actually decide", "this brief looks AI-written", "get me ready for the client call", "sort my call notes", "write the recap email"], "also": "a polished brief arrives and nobody can say what to price", "next": ["ux-scope-and-fee", "ux-stakeholder-map"]}, {"n": "ux-stakeholder-map", "st": "s0", "moment": "A sign-off got reopened by someone nobody planned for.", "plate": "Guessing who decides. Every role carries a fact or guess tag and a question that could prove you wrong.", "get": "A stakeholder map for one decision", "decide": "Who to ask first", "short": "A stakeholder map for one decision", "ex": ["commonplace/ux/00-engagement/stakeholder-map-commonplace-v1.html"], "show": "show/ux-stakeholder-map.html", "sc": {"input": "One decision: which change goes into the next version of Commonplace.", "did": ["Listed five roles, from the owner to the outlets whose data the product reads, and tagged every cell as fact or guess.", "Placed the roles on a power and interest grid.", "Wrote one question per key role that could prove the designer wrong."], "result_title": "\"Nobody else decides. The open questions are about users and platforms, not sign-off.\"", "excerpt": {"type": "table", "head": ["Role", "Decision right", "Question that could prove the belief wrong"], "rows": [["Owner", "decides (fact)", "With what writers said, which change goes first?"], ["Writers who publish in several outlets", "informed, no channel to them yet (fact)", "Walk me through the first hour of your last writing day."], ["Outlets whose data the product reads", "can block (guess)", "Which data do your terms allow a personal tool to read?"]]}, "stopped": null, "you_decide": "Confirm the map, and who to ask first. The map suggests a writer, before any platform."}, "by": [["Power and interest grid", "Mendelow", "1981"], ["Buying roles", "Webster and Wind", "1972"], ["DACI", "Atlassian", null]], "trig": ["who actually decides here", "map the stakeholders", "who signs off the redesign", "who can block this"], "also": "a sign-off was reopened by someone nobody planned for", "next": ["ux-scope-and-fee"]}, {"n": "ux-scope-and-fee", "st": "s0", "moment": "My one take-it-or-leave-it price keeps getting a no, and every \"small change\" means more screens for the same fee.", "plate": "Inventing a price under pressure, and scope that grows by adjectives. Options climb one axis, deliverables get pass lines, each new ask is priced, swapped or declined in writing.", "get": "Options, a statement of work and change requests in one file, plus a private floor-rate page; draft up to the owner's prices and the signature", "decide": "Every number, signing, and which option a change takes", "short": "Priced options, statement of work and change log", "ex": ["commonplace/ux/00-engagement/scope-and-fee-commonplace-v1.html"], "show": "show/ux-scope-and-fee.html", "sc": {"input": "A personal tool with no client, no offer and no price.", "did": ["Looked for client words, an offer or a price.", "Found none, so its own stop rule fired.", "Wrote down what would reopen the file."], "result_title": "Stopped: nothing is offered or bought, so there is nothing to price.", "excerpt": {"type": "quote", "text": "What would reopen this file: the owner writes an offer statement (for example, Commonplace offered to other writers, or the route itself sold as a service)."}, "stopped": "Stopped at the start: pricing would mean inventing numbers, so it wrote no options and no floor rate.", "you_decide": "Whether Commonplace will ever be offered to other writers. That would restart this file."}, "by": [["Decoy effect", "Huber, Payne and Puto", "1982"], ["BATNA", "Fisher and Ury", "1981"], ["MoSCoW", "Clegg and Barker", "1994"], ["Performance work statement", "FAR 37.602", null]], "trig": ["give the client options", "how should I charge for this", "what is my minimum day rate", "write the SOW", "acceptance criteria for my deliverables", "it's just one small change", "is this in scope"], "also": "one take-it-or-leave-it price keeps getting a no", "next": ["ux-ai-with-clients"]}, {"n": "ux-ai-with-clients", "st": "s0", "moment": "Should I tell the client I use AI, and what do I say to \"couldn't we just ask AI?\"", "plate": "A vague answer that later costs trust, or a quiet discount. Each task gets an AI mode and a checker, each data type a rule, and only measured time counts.", "get": "An AI use statement with a blueprint and, when challenged, four options and reply drafts; draft up to the owner's choice", "decide": "What you promise, which option you offer, and what is sent", "short": "An AI use statement with data rules", "ex": ["commonplace/ux/00-engagement/ai-with-clients-commonplace-v1.html"], "show": "show/ux-ai-with-clients.html", "sc": {"input": "The pages that say how Commonplace was made.", "did": ["Listed six tasks, from code to illustrations, and asked what AI did in each.", "Sorted data into what may go into an AI tool and what never may.", "Drafted a disclosure line for the owner to approve."], "result_title": "0 of 6 tasks have a confirmed AI mode, so nothing can go on a page yet.", "excerpt": {"type": "quote", "text": "Built in code with an AI coding assistant, which drafted parts of the code that I read, changed and tested. The illustrations on the day page were made with an image model from my prompts."}, "stopped": "No page changed: the second sentence holds only if the owner confirms a model made the illustrations.", "you_decide": "Mark what AI really did, then approve or rewrite the line."}, "by": [["Service blueprint", "Shostack", "1984"], ["Automation and augmentation", "Handa et al.", "2025"], ["LAER", "Carew", null], ["Time-driven costing", "Kaplan and Anderson", "2004"]], "trig": ["should I tell the client I use AI", "write my AI disclosure", "which client data can go into which tool", "my client thinks AI can do this", "they want a discount because I use AI"], "also": "a client sets the work beside a chatbot", "next": ["ux-ai-contract-and-evals", "ux-problem-frame"]}, {"n": "ux-problem-frame", "st": "s1", "moment": "We were told to build a feature and nobody said whose problem it is.", "plate": "Shipping the request on time and missing the problem. The problem sentence names a person and an obstacle, never a feature.", "get": "A one-page problem frame", "decide": "The decider agrees the frame", "short": "A one-page problem frame", "ex": ["commonplace/ux/01-frame/problem-frame-commonplace-v1.html"], "show": "show/ux-problem-frame.html", "sc": {"input": "The request as it arrived: three next features listed on the case page.", "did": ["Took the solution words out and wrote the problem as a person and an obstacle.", "Split what is known, unknown and assumed.", "Tested three how-might-we questions for width."], "result_title": "Problem, shortened: a writer who publishes in several outlets wants to get from 'what needs me' to the first written line, but their material, numbers and plans sit in different places.", "excerpt": {"type": "table", "head": ["How might we...", "Verdict"], "rows": [["help writers write more?", "too wide: any writing tool fits"], ["help a writer who publishes in several outlets get from the start of a writing day to the first written line, without rebuilding the state of their work by hand?", "proposed"], ["show a writer which plans slipped?", "too narrow: it already names a fix"]]}, "stopped": null, "you_decide": "Pick one how-might-we line. The problem sentence rests on the owner's own account until writers are asked."}, "by": [["How might we", "Basadur, IDEO", "1970s"], ["Point-of-view statement", "d.school", "2010"], ["Decision quality", "Spetzler et al.", "2016"]], "trig": ["frame the problem", "what problem are we solving", "we were told to build X", "turn this request into a problem"], "also": "a feature arrives and nobody has said whose problem it is", "next": ["ux-assumption-map", "ux-jobs-to-be-done"]}, {"n": "ux-jobs-to-be-done", "st": "s1", "moment": "Three theories about why people would want this feature.", "plate": "A feature renamed as a \"job\". Jobs are written without the product, and every force cites a real note.", "get": "A jobs map with forces and alternatives; a hypothesis draft until sessions exist", "decide": "Which job to design for", "short": "A jobs map with forces and alternatives", "ex": ["commonplace/ux/01-frame/jobs-to-be-done-commonplace-v1.html"], "show": "show/ux-jobs-to-be-done.html", "sc": {"input": "The owner's own job lines on the case pages, with no interviews behind them.", "did": ["Wrote seven jobs without the product in them, each marked as a hypothesis.", "Filled the four forces only where a real line exists. The rest read 'to confirm'.", "Found one place where the page and the code disagree."], "result_title": "Seven jobs, all hypotheses. None can be chosen yet.", "excerpt": {"type": "table", "head": ["Job", "Push, in the owner's own words"], "rows": [["see what needs attention first at the start of a writing day", "\"My morning used to start in several places\""], ["learn honestly that a planned piece slipped", "\"many statuses were stale, because a person had to update them\""], ["send a bio of the right length when an editor asks", "\"it always lives in an old email\""]]}, "stopped": "Stopped before choosing a job: most forces read 'to confirm', and one voice is not enough to pick.", "you_decide": "Which job the next version is for, once interviews fill in the forces."}, "by": [["Jobs to be done", "Christensen", "2016"], ["Four forces", "Moesta and Spiek", "2020"], ["Job stories", "Klement", "2016"]], "trig": ["jobs to be done", "JTBD", "what job is this for", "why would they switch", "what do people use instead"], "also": "a request arrives and nobody knows what people were trying to get done", "next": ["ux-assumption-map", "ux-research-plan"]}, {"n": "ux-assumption-map", "st": "s1", "moment": "Research time is about to be cut.", "plate": "Betting blind without knowing which bet. Beliefs are ranked by importance against the kind of evidence behind them.", "get": "An assumption map with a research-first list", "decide": "Where the cut line goes, and the risk below it", "short": "An assumption map with a research-first list", "ex": ["commonplace/ux/01-frame/assumption-map-commonplace-v1.html"], "show": "show/ux-assumption-map.html", "sc": {"input": "The beliefs behind the problem frame, the jobs map and the brief.", "did": ["Wrote nine claims that can be proved false and graded the evidence behind each.", "Placed them by importance against evidence. Four important claims have only weak evidence.", "Ranked those four for research, each with a rival explanation and a kill result written before any test."], "result_title": "Research first: do writers want new features more than they want the built screens fixed?", "excerpt": {"type": "table", "head": ["Rank", "Claim", "Rival explanation"], "rows": [["1", "Writers want the three next items more than fixes to what is built", "their biggest loss is trust in what the screens show"], ["2", "Writers would make one screen their first stop", "they already have a first stop and keep it"], ["3", "Writers open several sources before they write", "the owner's morning is shaped by a day job, not by writing"]]}, "stopped": null, "you_decide": "Confirm the order, and draw the cut line: which bets go untested, and the risk you accept below it."}, "by": [["Assumptions mapping", "Bland and Osterwalder", "2019"], ["Desirability, feasibility, viability", "IDEO", "2009"], ["Confidence meter", "Gilad", "2017"]], "trig": ["what are we assuming", "riskiest assumptions", "assumption map", "which bets have no evidence"], "also": "research time is about to be cut", "next": ["ux-desk-research", "ux-research-plan"]}, {"n": "ux-desk-research", "st": "s2", "moment": "What do we already know before fieldwork?", "plate": "A summary whose key claim the original never makes. Sources are graded and the important ones opened and quoted.", "get": "An evidence table and open questions", "decide": "Approving the brief and the sources", "short": "A graded evidence table and open questions", "ex": ["commonplace/ux/02-research/desk-research-commonplace-v1.html"], "show": "show/ux-desk-research.html", "sc": {"input": "The open claims from the assumption map, plus three figures on the case pages.", "did": ["Opened the sources behind the figures and quoted the passages.", "Graded each finding as established or only suggestive, with a reason.", "Listed what no source answered, as questions for interviews."], "result_title": "Nothing found on the four claims that matter most, so they go to interviews.", "excerpt": {"type": "table", "head": ["Claim on the page", "What the source showed"], "rows": [["\"Only 6% of independent writers live on it\"", "not in the survey release, and the survey asked a different group"], ["\"Substack says 15 people clicked... Medium says 2\"", "confirmed word for word, in one writer's post"], ["\"Write Up, 2024\" as a source", "cannot be checked: no title, author or link"]]}, "stopped": "The owner never approved the brief. The demo read sources anyway, and says so.", "you_decide": "Approve the brief and the sources, and decide whether the 6% figure stays on the page."}, "by": [["Triangulation", "Denzin", "1970"], ["CRAAP test", "Blakeslee", "2004"], ["Just Enough Research", "Hall", "2013"]], "trig": ["what do we already know", "desk research", "secondary research", "summarise past research", "research this and cite everything"], "also": "fieldwork is close and the team has not looked at what it already holds", "next": ["ux-research-plan", "ux-synthesis"]}, {"n": "ux-research-plan", "st": "s2", "moment": "Someone wants to book participants and nothing is written down.", "plate": "A study that answers the wrong question, or the wrong people in the sessions. Each question gets a method and its limit, criteria are recent actions, consent has separate ticks.", "get": "A research plan with a recruitment pack and consent kit; draft up to the owner's signature and the consent approval", "decide": "The owner signs before booking; a person sends every message", "short": "A research plan with consent kit", "ex": ["commonplace/ux/02-research/research-plan-commonplace-v1.html"], "show": "show/ux-research-plan.html", "sc": {"input": "The open questions from desk research and the assumption map.", "did": ["Wrote three research questions, each with a method and its limit.", "Wrote recruitment criteria as recent actions, and a screener with a fake product name to catch made-up answers.", "Drafted a consent kit."], "result_title": "Interviews about the last writing day. 0 booked: no way to reach writers exists yet.", "excerpt": {"type": "table", "head": ["Research question", "Method", "Cannot answer"], "rows": [["What do writers do first on a writing day?", "interview about the last writing day, in order", "how many writers do it, or whether they would switch"], ["Where do things noticed away from the desk end up?", "interview, with the writer showing a real note", "how often notes are lost across a year"], ["What happened when their own records turned out wrong?", "interview: the story of the last time", "which fix they would pay for"]]}, "stopped": "Nobody was booked: the owner has not signed, and a qualified adviser has not approved the consent kit.", "you_decide": "Agree the questions, sign the plan, and find a way to reach writers."}, "by": [["Research methods landscape", "Rohrer, NN/g", "2014"], ["Just Enough Research", "Hall", "2013"], ["Screener questions", "Whitenton, NN/g", "2019"], ["Informed consent", "Belmont Report", "1979"]], "trig": ["write a research plan", "which method should we use", "we have two weeks to learn X", "recruit participants", "write a screener", "consent form"], "also": "someone wants to book sessions and nothing is written down", "next": ["ux-interview-guide", "ux-usability-test"]}, {"n": "ux-interview-guide", "st": "s2", "moment": "My draft questions all start with \"would you\".", "plate": "Polite answers that predict nothing. Every line asks about one past episode and serves a research question.", "get": "An interview guide with a note sheet", "decide": "The research lead approves it", "short": "An interview guide with a note sheet", "ex": ["commonplace/ux/02-research/interview-guide-commonplace-v1.html"], "show": "show/ux-interview-guide.html", "sc": {"input": "The three research questions from the plan. The owner gave no draft questions.", "did": ["Wrote a script where every line asks about one past day, never about the future.", "Ran obvious first-draft questions through a strike list.", "Added a note sheet that keeps exact quotes apart from interpretation."], "result_title": "\"Can you take me through the last day you sat down to write? Start from the moment you began.\"", "excerpt": {"type": "table", "head": ["First draft", "Problem", "Rewrite"], "rows": [["Would you use one screen that shows what needs you each morning?", "future intent, a pitch", "cut: asked through the last writing day instead"], ["How often do you check your stats?", "asks how often", "On that day, what did you open or look at before the first line?"], ["Do you keep notes and use them for pieces?", "yes or no, two questions in one", "Think of the last thing you noticed away from your desk. What did you do with it?"]]}, "stopped": null, "you_decide": "Set length and numbers, do a dry run with a real person, and approve the guide."}, "by": [["Story-based interviewing", "Torres", "2021"], ["The Mom Test", "Fitzpatrick", "2013"], ["Contextual inquiry", "Beyer and Holtzblatt", "1998"]], "trig": ["write an interview guide", "draft the questions for users", "prepare the user interviews", "plan a field visit", "contextual inquiry", "would you"], "also": "sessions are booked and the draft questions start with", "next": ["ux-synthesis"]}, {"n": "ux-synthesis", "st": "s2", "moment": "Eight interviews done, a wall of notes. Or the deck goes out tomorrow: is every claim sourced?", "plate": "The two most vivid sessions becoming \"users want\", or a headline number from another base. Themes are counted by session; every claim, caption and figure is traced to its source.", "get": "A synthesis file with themes and insights, or a trace audit with a fix list; a stopped stub below two real sessions", "decide": "Confirming the themes, each fix, and when to send", "short": "Research themes, or a claim-by-claim trace audit", "ex": ["commonplace/ux/02-research/synthesis-commonplace-v1.html", "commonplace/ux/02-research/trace-commonplace-v1.html"], "show": "show/ux-synthesis.html", "sc": {"input": "No interviews to synthesise, and three published case pages to audit.", "did": ["Found 0 of 0 sessions and listed demo content that must never count.", "Checked 22 claims on the case pages against their sources.", "Wrote a fix list for every claim that failed."], "result_title": "7 claims traced and 7 mismatched. The calendar promise fails on the public demo.", "excerpt": {"type": "table", "head": ["Claim on the page", "Status", "Why"], "rows": [["A plan that missed its date turns red", "mismatch", "plans from the data file never turn red on the frozen demo"], ["Seven screens, one morning", "mismatch", "the menu lists 13 entries"], ["No interviews and no user tests yet", "traced", "the honest status holds"], ["7 searches out of 931", "untraced", "the keyword export is not in the project"]]}, "stopped": "Stopped before themes: below two real sessions it writes none rather than invent them.", "you_decide": "Decide each fix: change the page, change the product, or accept the risk."}, "by": [["Thematic analysis", "Braun and Clarke", "2006"], ["Affinity mapping, KJ method", "Kawakita", "1967"], ["Audit trail", "Lincoln and Guba", "1985"], ["Requirements traceability", "Gotel and Finkelstein", "1994"]], "trig": ["synthesise these interviews", "pull themes out of the transcripts", "affinity map my notes", "what did users tell us", "check the evidence in this deck", "is every claim sourced", "fact-check my case study", "trace these numbers"], "also": "sessions are done, or a deliverable is about to be shared", "next": ["ux-case-study", "ux-impact-readout", "ux-journey-map", "ux-personas", "ux-red-team", "ux-synthetic-check"]}, {"n": "ux-synthetic-check", "st": "s2", "moment": "We simulated users with AI, or made up demo personas. What of it can we use?", "plate": "Simulated or invented lines quietly turning into evidence. Each claim is checked against real data and every file that cites it is found.", "get": "A check file with hypotheses to test", "decide": "Which tag edits are applied", "short": "A check of synthetic and invented claims", "ex": ["commonplace/ux/02-research/synthetic-check-commonplace-v1.html"], "show": "show/ux-synthetic-check.html", "sc": {"input": "All the invented demo material: the demo writer, her notes, reader types, a pain map, and illustrations of unknown origin.", "did": ["Checked seven claims against real evidence. None had any.", "Turned two of them into hypotheses with a real interview test.", "Followed each claim to every page that repeats it."], "result_title": "A pain map shows \"checked\" on screen, though no check ever happened.", "excerpt": {"type": "table", "head": ["Invented claim", "Verdict"], "rows": [["\"How do I price my work?\" asked 38 times in comments", "rejected: invented detail, demo texture only"], ["Nine reader pains shown as checked", "rejected as evidence until each has a real source"], ["Five reader types", "rejected: they echo the product, never a persona"], ["A writer does not start the day by reading analytics", "kept as a hypothesis to test in interviews"]]}, "stopped": null, "you_decide": "Which label changes to make in the next version and on the case page."}, "by": [["Synthetic users", "NN/g", "2024"], ["Sycophancy in models", "Sharma et al.", "2023"], ["Models as survey stand-ins", "Argyle et al.", "2023"]], "trig": ["check these AI personas", "we simulated some interviews", "can we use synthetic users", "the model played our customer", "is our demo data being used as research", "validate this simulation"], "also": "a persona, scope or case study may rest on model output or made-up content", "next": ["ux-personas", "ux-red-team"]}, {"n": "ux-personas", "st": "s3", "moment": "Everyone pictures a different \"user\".", "plate": "Personas made of guesses. Each line traces to participant codes; untested ones live apart.", "get": "Three or four persona composites, or proto-personas marked untested when there is no research yet", "decide": "Which persona the decision serves", "short": "Research-traced personas or marked proto-personas", "ex": ["commonplace/ux/03-define/personas-commonplace-v1.html"], "show": "show/ux-personas.html", "sc": {"input": "No interviews, only the owner's own account and the jobs map.", "did": ["Left out the demo writer, the reader types and the pain map, because they are invented.", "Wrote two proto-personas, each line with the question that would test it.", "Marked every design implication as untested."], "result_title": "Two proto-personas, marked untested: the writer with a day job, and the contributor to several outlets.", "excerpt": {"type": "table", "head": ["Line", "Question that would test it"], "rows": [["Writes in the evening, after other work", "Where were you the last time you wrote a first line?"], ["Has started own pieces and not finished them", "Tell me about the last piece you started and did not publish."], ["Numbers for one piece disagree across platforms", "Tell me about the last time two numbers about your work did not match."]]}, "stopped": "Stopped before real personas: there are no interviews yet, so it wrote proto-personas marked untested instead of inventing users.", "you_decide": "Which persona the next decision serves, once interviews test the lines."}, "by": [["Goal-directed personas", "Cooper", "1999"], ["Proto-personas", "Gothelf", "2013"], ["Persona lifecycle", "Pruitt and Adlin", "2006"]], "trig": ["build personas", "personas from these interviews", "proto-personas", "who is our user", "the user"], "also": "the team argues about  and each person pictures someone else", "next": ["ux-journey-map", "ux-opportunity-and-scope"]}, {"n": "ux-journey-map", "st": "s3", "moment": "Synthesis is done. Where along the journey do things break?", "plate": "A tidy map of the designed flow sold as the real one. Every cell cites sessions or says \"not researched\".", "get": "A current-state journey and a one-page walkthrough; with no sessions yet, the gaps and questions by stage", "decide": "Which pain to act on", "short": "A current-state journey map with gaps", "ex": ["commonplace/ux/03-define/journey-map-commonplace-v1.html"], "show": "show/ux-journey-map.html", "sc": {"input": "One scenario, from sitting down to the first written line, with no sessions.", "did": ["Drew four stages, every cell \"not researched\" unless a source exists.", "Left out the designed demo day, because a designed flow is not the real journey.", "Turned each gap into an interview question."], "result_title": "\"There is no journey to walk yet.\" The gaps list is the useful part: it is the question list for the first round.", "excerpt": {"type": "table", "head": ["Stage", "What is not known", "Question"], "rows": [["Sitting down", "when and where a writing day starts", "Can you take me through the last day you sat down to write?"], ["Finding out what needs me", "what writers open first, and why it stays first", "On that day, what did you open or look at before the first line?"], ["The first line", "what happens between choosing and writing", "After you knew what to write, what happened before the first sentence?"]]}, "stopped": "Stopped at the gaps: a filled map would be the designer's guess.", "you_decide": "Which gap to act on first."}, "by": [["Experience mapping", "Kalbach", "2016"], ["Service blueprint", "Shostack; Bitner et al.", "1984"]], "trig": ["make a journey map", "map the customer journey", "where does the experience break", "service blueprint", "map the steps end to end"], "also": "synthesis is done and the team needs to see where along a scenario the pains sit", "next": ["ux-opportunity-and-scope"]}, {"n": "ux-opportunity-and-scope", "st": "s3", "moment": "We jumped from a pain point to one solution, and everything is a must.", "plate": "One idea with no rivals, and a release that never fits. Opportunities come from research, each target gets three ideas and a test, and a Must is only what the release would be cancelled without.", "get": "An opportunity tree and a scoped first release with a drop order; draft up to the target pick and the owner's appetite", "decide": "The target opportunity, the appetite and the final cut", "short": "An opportunity tree and first-release scope", "ex": ["commonplace/ux/03-define/opportunity-and-scope-commonplace-v1.html"], "show": "show/ux-opportunity-and-scope.html", "sc": {"input": "The outcome from the frame, the built app and every promised item.", "did": ["Listed 24 items, built, promised or fixes, and placed every one.", "Drew three opportunities, each marked as needing an interview.", "Wrote three ideas for the one with an observed record, each with its riskiest belief and a test."], "result_title": "The thinnest working version breaks at \"see slipped plans\" on the demo data.", "excerpt": {"type": "table", "head": ["Opportunity", "Evidence now"], "rows": [["know what needs them before opening several places", "the owner's account only"], ["find what they noticed earlier when it is time to write", "the owner's account only"], ["trust that what the product shows about their work is current", "the code shows the product's own records go stale"]]}, "stopped": "Stopped before cutting scope: no time budget is set, and it proposed none.", "you_decide": "Pick the target opportunity, set the time budget, and make the final cut."}, "by": [["Opportunity solution tree", "Torres", "2016"], ["MoSCoW", "Clegg", "1994"], ["Shape Up", "Singer", "2019"], ["User story mapping", "Patton", "2014"]], "trig": ["opportunity solution tree", "which problem do we go after", "map the riskiest assumption", "MVP scope", "MoSCoW this", "what goes in the first release", "everything is a must", "cut scope to the date"], "also": "the team jumps from a pain point to one solution with no timebox", "next": ["ux-prototype", "ux-spec", "ux-success-metrics"]}, {"n": "ux-spec", "st": "s3", "moment": "Engineers say the requirements are unclear, or ask which file is the real one.", "plate": "Requirements each reader reads differently, and building from a draft. One behaviour per requirement with a tester's check, and a status table that marks what is final.", "get": "A spec with a build-ready check; draft up to the build owner's walk-through", "decide": "What is marked final, and publishing it to the team's tool", "short": "A testable spec with a ready check", "ex": ["commonplace/ux/03-define/spec-commonplace-v1.html"], "show": "show/ux-spec.html", "sc": {"input": "How plans behave in the built calendar: make, show, miss and move.", "did": ["Wrote nine requirements, one behaviour each, with a check a tester can run.", "Wrote two stories with an error path each.", "Listed open questions, such as what 'missed' means."], "result_title": "The spec records its own defect: plans from the data file never show as missed.", "excerpt": {"type": "table", "head": ["Requirement", "Check a tester runs"], "rows": [["A plan added in the browser shows as missed when its date is before today", "add a plan dated yesterday and reload: it shows red"], ["A plan from the data file shows as missed only if its stored flag says so", "on the demo, three past plans still show as Planned"], ["Saving a plan with an empty title does nothing and shows nothing", "clear the title and press Save: no message"]]}, "stopped": "Handoff and the ready check were not run: no new screens exist yet.", "you_decide": "Whether 'missed' comes from a stored flag or from today's date, and what is marked final."}, "by": [["PRD", "Cagan", "2005"], ["User stories", "Cohn", "2004"], ["Given/When/Then", "North", "2006"], ["WCAG 2.2", "W3C", "2023"]], "trig": ["write the PRD", "spec this feature", "user stories", "acceptance criteria", "write the handoff", "dev handoff", "is this ready to build"], "also": "engineers say the requirements are unclear or ask which file is the real one", "next": ["ux-copy-deck", "ux-impact-readout", "ux-prototype", "ux-success-metrics", "ux-usability-test"]}, {"n": "ux-success-metrics", "st": "s3", "moment": "Launch is close and nobody agreed what a good result looks like, or a number just jumped.", "plate": "A target picked after the numbers arrive, or a story built on a tracking glitch. Metrics are locked first, and a number is checked before anyone explains it.", "get": "A locked HEART metrics plan with tracking events, plus dated checks of the numbers; draft up to the lock", "decide": "Every target and threshold, and the lock", "short": "A locked metrics plan and data checks", "ex": ["commonplace/ux/03-define/success-metrics-commonplace-v1.html"], "show": "show/ux-success-metrics.html", "sc": {"input": "The owner's own test plan: five writers, one week each, the morning only.", "did": ["Kept two of five quality dimensions, dropped three with reasons.", "Wrote three metrics and two guardrails.", "Checked the four numbers on the Today screen against the data fields behind them."], "result_title": "Three of the four numbers on Today count something other than their label.", "excerpt": {"type": "table", "head": ["Label on screen", "What it really shows"], "rows": [["Reads, 28 days", "search clicks"], ["Views", "search impressions"], ["New followers", "a field named for apply clicks"], ["Pieces live", "pieces live (the one that passes)"]]}, "stopped": "Not locked: no baseline exists and every target reads 'set by owner', so it invented none.", "you_decide": "Every target and threshold, and locking the plan before the test week."}, "by": [["HEART", "Rodden, Hutchinson and Fu, Google", "2010"], ["Guardrail metrics", "Kohavi, Tang and Xu", "2020"], ["Sample ratio mismatch", "Fabijan et al.", "2019"], ["North Star", "Amplitude", "2019"]], "trig": ["success metrics", "HEART metrics", "how will we know it worked", "KPIs for this feature", "tracking plan", "why did this drop", "is this number real", "check the data"], "also": "a launch is close with no agreed result, or a dashboard shows a jump or a dip", "next": ["ux-ideas-and-options", "ux-impact-readout"]}, {"n": "ux-ideas-and-options", "st": "s4", "moment": "We only ever get the same three ideas, and two camps keep arguing about one screen.", "plate": "A narrow idea pool and a choice made by volume. Ideas are widened on purpose, and each option, including keeping today's, shows what it costs.", "get": "A spread of directions, concept cards for the picks, and an options comparison with a pre-mortem; draft up to the pick", "decide": "Which ideas become cards, and which option wins", "short": "Concept cards and an options comparison", "ex": ["commonplace/ux/04-design/ideas-and-options-commonplace-v1.html"], "show": "show/ux-ideas-and-options.html", "sc": {"input": "One problem: a writer should learn that a plan slipped, even when the data behind the screen is old.", "did": ["Widened the ideas to nine directions, from close-in to far.", "Wrote three equal concept cards.", "Compared four options, keeping today's design as one, against three criteria, and ran a pre-mortem."], "result_title": "Two options fail the case page's own promise. Two remain, each with a cost.", "excerpt": {"type": "table", "head": ["Option", "Gives up"], "rows": [["Keep current", "slipped plans from the data file show as Planned"], ["Missed by today's date", "a false 'missed' when a piece went out but was not linked"], ["Say how old the data is", "the screen still shows the wrong state"], ["Ask the writer once", "one more question each morning"]]}, "stopped": null, "you_decide": "Which directions become cards, and which option wins."}, "by": [["SCAMPER", "Eberle", "1971"], ["Synectics", "Gordon", "1961"], ["Design space analysis, QOC", "MacLean et al.", "1991"], ["Pre-mortem", "Klein", "2007"]], "trig": ["give us more ideas", "we only ever get the same three ideas", "write concept cards", "compare these design options", "which layout should we go with", "write up the trade-offs"], "also": "two camps keep arguing about one screen", "next": ["ux-prototype"]}, {"n": "ux-prototype", "st": "s4", "moment": "Let's mock it up and see. Can I send this link?", "plate": "A demo that proves nothing, or a link that leaks real data or a key. One question and a pass line set first, then labels, data, secrets and access checked.", "get": "A prototype brief with a test card and a share check; marked \"demo, not a test\" until a pass line is dated", "decide": "The pass line, and a named yes before the link leaves", "short": "A prototype test card and share check", "ex": ["commonplace/ux/04-design/prototype-commonplace-v1.html"], "show": "show/ux-prototype.html", "sc": {"input": "The public demo, and one question: does a writer get from opening it to a first written line?", "did": ["Wrote a test card, marked 'demo, not a test': no pass line was set before building.", "Listed what is real or faked, and what it cannot prove.", "Checked labels, data, secrets, access and indexing."], "result_title": "No secrets or real personal data, but the app screens carry no demo label.", "excerpt": {"type": "table", "head": ["Share check", "Result"], "rows": [["Secrets", "none found in the files or the full history"], ["Demo label", "one line in Settings only, missing on the app screens"], ["Hosted version", "three commits ahead of the portfolio tag"], ["Indexing", "some pages and the PDFs can still be found by search engines"]]}, "stopped": "Results not run: no sessions yet, and no pass line has a date.", "you_decide": "Set the pass line, and say yes before the link is shared."}, "by": [["Test card", "Strategyzer", "2015"], ["Fidelity dimensions", "McCurdy et al.", "2006"], ["What do prototypes prototype?", "Houde and Hill", "1997"], ["Least privilege", "Saltzer and Schroeder", "1975"]], "trig": ["brief a prototype", "what should we prototype", "let's mock this up and test it", "can I send this prototype", "share the prototype link", "is this safe to show the client"], "also": "a demo is about to go to people outside the team", "next": ["ux-accessibility-review", "ux-ai-contract-and-evals", "ux-copy-deck", "ux-usability-test"]}, {"n": "ux-copy-deck", "st": "s4", "moment": "Strings are typed straight into the designs or the code.", "plate": "Error messages that help nobody, text that breaks the layout. One row per string with a limit, a visible label and an approver.", "get": "A copy deck with errors and empty states", "decide": "Approving each string", "short": "A copy deck with errors and empty states", "ex": ["commonplace/ux/04-design/copy-deck-commonplace-v1.html"], "show": "show/ux-copy-deck.html", "sc": {"input": "Every string in the flow from a note to a plan, read from the code.", "did": ["Wrote one row per string with its label, limit and longest realistic version.", "Found silent failures in the code and wrote a message for each.", "Listed empty states, and flagged a title that gets cut mid-word."], "result_title": "\"Saved to your notes\" shows even when the note was not saved.", "excerpt": {"type": "table", "head": ["What happens in the code", "Proposed message"], "rows": [["the browser refused to store the note, but a success message shows", "This note was not saved: your browser's storage is full or blocked. Copy the text before you leave."], ["Save with an empty title or date does nothing", "Add a title and a date to save this plan."], ["an empty note is dropped without a word", "Write a line or add a photo first."]]}, "stopped": null, "you_decide": "Approve each string, and pick one word for a plan that did not go out: missed or slipped."}, "by": [["Error message guidelines", "Nielsen", "2001"], ["Error-message guidelines", "Neusesser and Sunwall, NN/g", "2023"], ["GOV.UK Design System", "GDS", null], ["Plain language, ISO 24495-1", "ISO; Digital.gov guides", "2023"]], "trig": ["write the microcopy", "make a copy deck", "our error messages are useless", "simplify this text"], "also": "strings are being written straight into designs or code", "next": ["ux-accessibility-review", "ux-heuristic-review", "ux-usability-test"]}, {"n": "ux-heuristic-review", "st": "s5", "moment": "Only I have looked at this flow so far.", "plate": "Problems found by users or engineers instead of you. Issues are tied to a screen or a code line and a heuristic, with severity.", "get": "A heuristic review with ranked fixes", "decide": "Severity and what to fix", "short": "A heuristic review with ranked fixes", "ex": ["commonplace/ux/05-test/heuristic-review-commonplace-v1.html"], "show": "show/ux-heuristic-review.html", "sc": {"input": "One task on the built app: keep a note, plan it for a date, then see that the plan slipped.", "did": ["Walked seven screens and read the code behind them.", "Found ten problems, each tied to a screen and a heuristic.", "Ranked eight fixes by severity and cost."], "result_title": "Three severe problems: old plans never turn red, a failed save says 'saved', a filter wipes your text.", "excerpt": {"type": "table", "head": ["Problem", "Severity, 0 to 4"], "rows": [["Past plans from the data file still read Planned", "3, proposed"], ["\"Saved to your notes\" shows when the save failed", "3, proposed"], ["Clicking a filter while typing clears the note", "3, proposed"], ["\"Reads\" and \"Views\" show search clicks and impressions", "2, proposed"]]}, "stopped": "One evaluator, a model, and no human pass, so every severity stays proposed.", "you_decide": "Agree the severities, and choose which fixes go into the next version."}, "by": [["10 usability heuristics", "Nielsen", "1994"], ["Heuristic evaluation", "Nielsen and Molich", "1990"], ["Severity ratings", "Nielsen", "1994"]], "trig": ["review my screens", "heuristic evaluation", "what is wrong with this flow", "is this too cluttered", "critique my design before testing"], "also": "a design is about to reach users or engineers and only its maker has looked at it", "next": ["ux-accessibility-review", "ux-usability-test"]}, {"n": "ux-accessibility-review", "st": "s5", "moment": "Is this contrast ok? Are my targets big enough?", "plate": "A design declared accessible on trust. Each criterion is pass, fail or \"cannot tell from what was given\", on the design file or the built code.", "get": "A WCAG check of the design file or the built prototype", "decide": "The level the team commits to", "short": "A WCAG 2.2 check, criterion by criterion", "ex": ["commonplace/ux/05-test/accessibility-review-commonplace-v1.html"], "show": "show/ux-accessibility-review.html", "sc": {"input": "The built code of the note-to-plan flow, read against WCAG 2.2 level AA.", "did": ["Answered 16 criteria rows: pass, fail or 'cannot tell'.", "Estimated contrast from the colours in the code.", "Listed what still needs testing with a screen reader and a keyboard."], "result_title": "Ten criteria fail at level AA on the reviewed screens.", "excerpt": {"type": "table", "head": ["Element", "Result", "Change"], "rows": [["Missed-plan text on pale red", "fail: about 4 to 1, needs 4.5 to 1", "darken the text"], ["Note and tags fields", "fail: a placeholder is the only label", "add visible labels"], ["Pop-up messages", "fail: not announced to screen readers", "one live region"], ["Missed plans in red", "pass: red comes with a symbol and words", "none"]]}, "stopped": "Some rows read 'cannot tell': keyboard traps and link sizes need a real browser.", "you_decide": "The level the next version commits to, and when testing with assistive technology happens."}, "by": [["WCAG 2.2", "W3C", "2023"], ["Easy Checks", "W3C WAI", null]], "trig": ["accessibility review", "check my screens against WCAG", "is this contrast ok", "are my targets big enough", "a11y check before handoff"], "also": "a tool has declared the design accessible and nobody trusts it", "next": ["ux-usability-test"]}, {"n": "ux-usability-test", "st": "s5", "moment": "The prototype is ready and nobody agreed what success looks like. Then the session notes are waiting.", "plate": "Success decided after watching, and findings bent to fit hopes. Tasks and success lines are signed first, and results are read against them.", "get": "A usability test plan with a script and pilot, then findings with a rainbow sheet; draft up to the signed success lines, and a not-run stub until sessions exist", "decide": "Signing the success lines, and the verdict per goal", "short": "A usability test plan, then findings", "ex": ["commonplace/ux/05-test/usability-test-commonplace-v1.html"], "show": "show/ux-usability-test.html", "sc": {"input": "The demo's Today, Notes and Calendar screens, for a round with five writers.", "did": ["Tied three goals to the riskiest beliefs.", "Wrote four tasks with no path hints, each with a success line.", "Wrote a word-for-word moderator script."], "result_title": "\"Last week you meant to publish a piece and it did not happen. Find out what is still waiting, and pick a new day for it.\"", "excerpt": {"type": "table", "head": ["Task", "Done alone means"], "rows": [["Keep a detail you noticed at an exhibition", "the note is stored and they say where they would look for it, with no prompt"], ["Find it again a week later", "they reach the note with no prompt"], ["Find what is still waiting and pick a new day", "they name a waiting piece and set a new date"]]}, "stopped": "Not run, 0 of 0: the success lines are not signed, so no session may start.", "you_decide": "Sign the success lines, then judge each goal after real sessions."}, "by": [["Thinking aloud", "Lewis", "1982"], ["Handbook of Usability Testing", "Rubin and Chisnell", "2008"], ["Rainbow spreadsheet", "Sharon", "2013"], ["Evaluator effect", "Hertzum and Jacobsen", "2001"]], "trig": ["plan a usability test", "write tasks for the test", "moderator script", "how many people do we need", "write up the usability test", "what did the sessions show", "make a rainbow sheet"], "also": "a prototype is ready and nobody agreed what success looks like", "next": ["ux-impact-readout"]}, {"n": "ux-impact-readout", "st": "s6", "moment": "Did the redesign work? The decision makers need to hear it.", "plate": "A success story that hides the metric that got worse, told in topic slides. Intent comes from documents dated before launch, and the titles alone carry the argument.", "get": "A post-launch review and a ghost deck of titles; slides only after the titles are approved", "decide": "Keep, fix or remove, and approving the titles", "short": "A post-launch review and ghost deck", "ex": ["commonplace/ux/06-ship/impact-readout-commonplace-v1.html"], "show": "show/ux-impact-readout.html", "sc": {"input": "A public demo that nobody uses for real, with nothing set up to measure it.", "did": ["Took the intent from the test plan written before launch.", "Filled the before and after table: every row reads 'not measured'.", "Wrote seven full-sentence slide titles."], "result_title": "Recommendation: fix the three claims that fail on the public demo, then run the planned test week.", "excerpt": {"type": "table", "head": ["Slide", "Title"], "rows": [["1", "Commonplace has not been used or tested by any writer other than its author."], ["2", "The calendar shows slipped plans as still planned, against what the case promises."], ["3", "Three of the four numbers on Today count something other than their label."], ["6", "The three next items rest on the author's belief only."]]}, "stopped": "No slides were built: titles and figures wait for approval.", "you_decide": "Approve the titles, check the figures, set the slide count."}, "by": [["After-action review", "USAID, US Army", "2006"], ["HEART", "Rodden et al., Google", "2010"], ["Pyramid Principle", "Minto", "1987"], ["Assertion-evidence slides", "Alley", "2003"]], "trig": ["did it work", "write up the impact", "post-launch review", "make the readout", "build the deck", "present the findings", "slides for the exec review"], "also": "a release has been live long enough to measure", "next": ["ux-case-study", "ux-red-team"]}, {"n": "ux-red-team", "st": "s6", "moment": "Is this ready to send?", "plate": "The question you hoped nobody would ask. A cold read as the absent reader lists risks and edits by severity, and never rewrites your text.", "get": "A red-team edit list; draft up to your own pre-mortem reasons", "decide": "Which edits you make", "short": "A cold-read edit list by severity", "ex": ["commonplace/ux/06-ship/red-team-commonplace-v1.html"], "show": "show/ux-red-team.html", "sc": {"input": "The public case page and its demo, read cold as a hiring reader.", "did": ["Wrote what the reader believes and asks first.", "Traced every claim on the page, including the linked demo.", "Wrote sceptic questions with 30-second answers, and an edit list by severity."], "result_title": "Ready after edits. The one blocking item is a single line about the frozen calendar.", "excerpt": {"type": "quote", "text": "This is a well-made personal tool and a page that describes it in the language of a product study, without the study."}, "stopped": "The pre-mortem waits for the owner's own reasons for failure.", "you_decide": "Which edits to make, and whether to change the frozen page now or accept the risk."}, "by": [["Pre-mortem", "Klein", "2007"], ["Red Teaming Handbook", "UK MOD", "2021"], ["Key assumptions check", "US intelligence tradecraft", "2009"]], "trig": ["red team this", "poke holes", "what will they push back on", "pre-mortem", "is this ready to send"], "also": "a plan or document is about to go to a decider or a public reader", "next": ["ux-ai-contract-and-evals", "ux-case-study"]}, {"n": "ux-ai-contract-and-evals", "st": "s7", "moment": "The only requirement for our AI feature is \"be helpful\", and we just changed the prompt.", "plate": "A must-never rule that lives only in the prompt, and an average that hides a worse blocker. Each rule gets a control outside the model; failures come from reading real outputs.", "get": "A behaviour contract and an eval set with a regression rule; draft up to the decider's keep or strike", "decide": "The must-do and must-never lists, and whether a change ships", "short": "An AI behaviour contract and eval set", "ex": ["commonplace/ux/07-ai/ai-contract-and-evals-commonplace-v1.html"], "show": "show/ux-ai-contract-and-evals.html", "sc": {"input": "Write with AI: the product builds a brief the writer copies into their own AI tool.", "did": ["Wrote ten behaviour lines (must do, must never, when unsure), each as a scenario.", "Asked for a control outside the prompt for each must-never line.", "Kept made-up test cases apart from real ones."], "result_title": "Hold opening a real AI session until stranger text and personal data are checked first.", "excerpt": {"type": "table", "head": ["The brief must never", "Control today"], "rows": [["carry text from strangers as an instruction", "none yet: blocks the next step"], ["carry other people's personal data", "none yet: blocks the next step"], ["publish anything the model wrote", "no publish step exists in this version"]]}, "stopped": "The eval pass stopped: 0 real model outputs to read, so it named no failure types.", "you_decide": "Keep or strike each line, and decide whether a change ships."}, "by": [["Given/When/Then", "North", "2006"], ["FMEA", "US DoD", "1949"], ["Error analysis by open coding", "Glaser and Strauss", "1967"], ["LLM as a judge", "Zheng et al.", "2023"]], "trig": ["behaviour contract", "what should the AI never do", "when should the bot hand off to a person", "build evals", "error analysis", "golden dataset", "LLM as a judge", "did this prompt change break anything", "we are switching models", "be helpful"], "also": "a model feature's only requirement is", "next": ["ux-case-study"]}, {"n": "ux-case-study", "st": "s8", "moment": "I have to show this project to a hiring panel.", "plate": "Claims you can't show or aren't allowed to show. Told through three to five decisions, with sourced outcomes and claim titles.", "get": "A case study in three lengths; the short versions stay pending until every permission row is cleared", "decide": "What you may show", "short": "A portfolio case study in three lengths", "ex": ["commonplace/ux/08-portfolio/case-study-commonplace-v1.html"], "show": "show/ux-case-study.html", "sc": {"input": "The whole project record, from decisions to the code history.", "did": ["Rebuilt the case around four decisions, each with what it gave up.", "Marked every result as not measured or invented, never as an outcome.", "Wrote a 40-word version, a one-page version and a timed walkthrough."], "result_title": "\"A writer's morning now starts on one screen, for the one writer who has used it so far.\"", "excerpt": {"type": "quote", "text": "I designed and built Commonplace alone: one morning screen for a writer who publishes in several outlets. My own mornings start there now. No other writer has tried it yet; the next step is a week with five writers."}, "stopped": "It left the mistake empty: that is the designer's to name.", "you_decide": "What you may show, your own mistake, and when to publish."}, "by": [["Design rationale, QOC", "MacLean et al.", "1991"], ["Reflective cycle", "Rolfe et al.", "2001"], ["Pyramid Principle", "Minto", "1987"]], "trig": ["case study", "portfolio case", "write up this project for my portfolio", "prepare my portfolio review", "check my existing case"], "also": "a finished project has to be shown to a hiring panel", "next": []}]};
+(()=>{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byStage=D.stages.map(s=>D.skills.filter(k=>k.st===s.id));
+const flat=[];byStage.forEach((ks,i)=>ks.forEach((k,j)=>flat.push({k,i,j})));
+const cite=m=>[m[1],m[2]].filter(Boolean).join(', ');
+const title=n=>{const t=n.replace(/^ux-/,'').replace(/-/g,' ').replace(/\bai\b/g,'AI').replace(/\bux\b/g,'UX');return t.charAt(0).toUpperCase()+t.slice(1)};
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const basis=k=>{const m=k.by[0],a=norm(m[0]),b=norm(title(k.n));return (a.includes(b)||b.includes(a))?cite(m):m[0]+', '+cite(m)};
+const idx=document.querySelector('[data-idx]'),desk=document.querySelector('[data-desk]');
+idx.innerHTML=`<div class="vm">`+D.stages.map((s,i)=>`<div class="sg open" data-sg="${i}"><div class="stg vst"><b>${i}</b><span>${esc(s.t)}</span></div><p class="sgw">${esc(s.what)}</p><p class="sgwhen"><b>When</b> ${esc(s.when)}</p><span class="lbl sgk">${byStage[i].length} skill${byStage[i].length>1?'s':''}</span><div class="sgl">`+
+ byStage[i].map((k,j)=>`<button type="button" class="row" role="option" aria-selected="false" data-n="${k.n}"><span class="rm">${esc(title(k.n))}<span class="dot" aria-hidden="true"></span></span></button>`).join('')+`</div></div>`).join('')+`</div><div class="allk"><span class="lbl">All ${flat.length} skills</span><div>${flat.map(f=>`<button type="button" class="pk" data-pk="${f.k.n}" data-ps="${f.i}">${esc(title(f.k.n))}</button>`).join('')}</div></div>`;
+const groups=[...idx.querySelectorAll('.sg')];
+function openStage(i,only){groups.forEach((g,q)=>g.classList.toggle('cur',q===i));if(typeof route!=='undefined')route.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',+b.dataset.st===i));groups.forEach((g,q)=>{const on=q===i?true:(only?false:g.classList.contains('open'));g.classList.toggle('open',on);g.querySelector('.stg').setAttribute('aria-expanded',on)})}
+
+const rows=[...idx.querySelectorAll('.row')];
+const route=document.querySelector('[data-route]');
+route.innerHTML=`<ol class="metro">${D.stages.map((s,i)=>`<li><button type="button" data-st="${i}"><b>${i}</b><span>${esc(s.t)}</span><i>${byStage[i].length} skill${byStage[i].length>1?'s':''}</i></button></li>`).join('')}</ol><div class="rpan" aria-live="polite"></div>`;
+const rpan=route.querySelector('.rpan');
+function showStation(i){route.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',+b.dataset.st===i));const s=D.stages[i];
+ rpan.innerHTML=`<div><span class="lbl">Stage ${i} of ${D.stages.length-1}</span><h3>${esc(s.t)}</h3></div><div><p>${esc(s.what)}</p><p class="w">${esc(s.when)}</p></div><div><span class="lbl">Skills in this stage</span>${byStage[i].map(k=>`<button type="button" data-go="${k.n}">${esc(title(k.n))}</button>`).join('')}</div>`}
+showStation(0);
+function fixPanel(){rpan.style.minHeight='';let m=0;const c=+(route.querySelector('[data-st].on')||{dataset:{st:0}}).dataset.st;D.stages.forEach((_,i)=>{showStation(i);m=Math.max(m,rpan.offsetHeight)});showStation(c);rpan.style.minHeight=m+'px'}
+fixPanel();addEventListener('resize',fixPanel);document.fonts&&document.fonts.ready.then(fixPanel);
+route.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){select(byName(g.dataset.go));document.getElementById('library').scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('[data-st]');if(b){const i=+b.dataset.st;showStation(i);select(flat.findIndex(f=>f.i===i))}});
+let cur=0;
+let tab='how';
+function exHtml(k){const c=k.sc,x=c.excerpt||{};
+ const exc=x.type==='table'?`<table class="xt"><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${x.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`:x.type==='quote'?`<blockquote class="xq">${esc(x.text)}</blockquote>`:'';
+ return `<div class="flow"><div><span class="lbl"><b>1</b> Given</span><p>${esc(c.input)}</p></div><div><span class="lbl"><b>2</b> It did</span><ol>${c.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ol></div><div class="res"><span class="lbl"><b>3</b> You get</span><p>${esc(c.result_title)}</p></div></div>
+ ${exc}${c.stopped?`<p class="stop"><span class="lbl">Where it stopped</span>${esc(c.stopped)}</p>`:''}
+ <p class="yd"><span class="lbl">You decide</span>${esc(c.you_decide)}</p>
+ ${k.ex&&k.ex.length?`<p class="raw">Run on Commonplace, a demo product with invented data. <a href="example/${esc(k.ex[0])}">Full working file</a></p>`:''}`}
+function render(p){const {k,i,j}=flat[p];const s=D.stages[i];
+ const nk=flat[p+1]&&flat[p+1].k;const nx=nk?`<button type="button" data-go="${nk.n}">${esc(title(nk.n))}</button>`:'';
+ desk.innerHTML=`<div class="dhead"><span><b>${i}.${j+1}</b>&nbsp;&nbsp;${esc(s.t)}</span><span class="pos">${p+1} of ${flat.length}</span>
+ <span class="dnav"><button type="button" data-step="-1" aria-label="Previous skill">&uarr;</button><button type="button" data-step="1" aria-label="Next skill">&darr;</button></span></div>
+ <p class="dn dtop">${esc(k.n)}</p><h2 class="dt">${esc(title(k.n))}</h2><p class="uw"><span class="lbl">Use when</span>${esc(k.moment)}</p><div class="bow"><span class="lbl bl">Built on</span><ul class="bo">${k.by.map(m=>`<li><b>${esc(m[0])}</b><span>${esc([m[1],m[2]].filter(Boolean).join(', '))}</span></li>`).join('')}</ul></div>
+ <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="how" aria-selected="${tab==='how'}">The skill</button><button type="button" role="tab" data-tab="ex" aria-selected="${tab==='ex'}">Example</button></div>
+ <div class="tp" ${tab==='ex'?'':'hidden'}>${k.sc?exHtml(k):'<p class="then">No example yet.</p>'}</div>
+ <div class="tp" ${tab==='how'?'':'hidden'}><div class="kv3"><div><span class="lbl">You get</span><p><b>${esc(k.short||k.get)}</b></p></div><div><span class="lbl">You still decide</span><p>${esc(k.decide)}</p></div><div><span class="lbl">Takes off your plate</span><p>${esc(k.plate)}</p></div></div></div>
+ <div class="get"><a class="dl" href="download/${k.n}.zip" download>Download this skill <small>.zip, folder for .claude/skills/</small></a><a href="https://github.com/iramum/ux-portfolio/tree/main/ux-kit/skills/${k.n}">View on GitHub <small>source files</small></a></div>
+ ${nx?`<p class="then">Next on the <span class="nw">route: ${nx}</span></p>`:''}`}
+function select(p,opts={}){cur=(p+flat.length)%flat.length;document.querySelectorAll('.pk').forEach(b=>{b.classList.toggle('st',+b.dataset.ps===flat[cur].i);b.classList.toggle('on',b.dataset.pk===flat[cur].k.n)});openStage(flat[cur].i,false);rows.forEach((r,q)=>r.setAttribute('aria-selected',q===cur));render(cur);
+ if(opts.focus)rows[cur].focus({preventScroll:true});
+ if(opts.reveal){const r=rows[cur].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)rows[cur].scrollIntoView({block:'center',behavior:opts.reveal==='now'?'auto':'smooth'})}}
+const byName=n=>flat.findIndex(x=>x.k.n===n);
+idx.addEventListener('click',e=>{const r=e.target.closest('.row');if(r){select(byName(r.dataset.n));desk.classList.add('full')}});
+idx.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d&&e.target.classList.contains('row')){e.preventDefault();select(cur+d,{focus:true,reveal:true})}});
+desk.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;render(cur);return}const s=e.target.closest('[data-step]'),g=e.target.closest('[data-go]');
+ if(s)select(cur+ +s.dataset.step,{reveal:true});if(g)select(byName(g.dataset.go),{reveal:true});if(!s&&!g)desk.classList.toggle('full')});
+
+/* task finder: plain word matching on each skill's moment, triggers, models and what it takes off */
+const STOP=new Set('a an the and or but of to in on for with is are was were be been it its this that these those i we you they my our your their me us them do does did have has had not no so as at by from into about just only very can could should would will what which who how why when where there here than then too also up out more most some any all one two get got make made need needs want wants already still nobody anyone someone thing things client clients project projects same week next last two eight forty'.split(' '));
+const SYN={price:'fee fees cost rate quote budget charge money pay cheaper discount',screens:'scope change extra more request screen small',
+ interview:'interviews transcripts sessions notes talk users',themes:'synthesis patterns affinity cluster',metrics:'kpi kpis success measure numbers tracking heart',
+ persona:'personas user users synthetic simulated simulation',chatbot:'ai bot model llm agent assistant feature',portfolio:'case study hiring panel interview job',
+ deck:'slides presentation readout present',test:'testing usability prototype tasks',drop:'dropped conversion number dashboard data fell',
+ accessible:'accessibility wcag contrast a11y',brief:'rfp requirements client brief',decide:'decision decided reopen debate argue',copy:'microcopy error messages text strings',
+ survey:'questionnaire poll',journey:'map experience blueprint',scope:'mvp release must cut timebox',spec:'prd stories requirements handoff developers engineers'};
+const ALIAS={};for(const [k,v] of Object.entries(SYN))for(const w of [k,...v.split(' ')])(ALIAS[w]=ALIAS[w]||new Set()).add(k);
+const stem=w=>w.replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,'');
+function words(t){return String(t).toLowerCase().replace(/[^a-z0-9/ ]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!STOP.has(w))}
+function bag(ws){const b=new Set();for(const w of ws){b.add(stem(w));(ALIAS[w]||[]).forEach(a=>b.add('#'+a))}return b}
+const models=k=>k.by.map(m=>m[0]).join(', ');
+const IDX=D.skills.map(k=>({k,f:[[bag(words(k.trig.join(' ')+' '+k.also)),3],[bag(words(k.moment)),3],[bag(words(models(k))),2],[bag(words(k.plate+' '+k.get)),1],[bag(words(k.n.replace(/-/g,' '))),2]]}));
+function find(q){const qb=bag(words(q));if(!qb.size)return[];
+ return IDX.map(({k,f})=>{let s=0;for(const t of qb)for(const [b,w] of f)if(b.has(t))s+=t[0]==='#'?w*.6:w;return{k,s}})
+  .filter(x=>x.s>=3).sort((a,b)=>b.s-a.s).slice(0,4)}
+const res=document.getElementById('res'),ta=document.getElementById('task');
+function mark(r){const h=new Set(r.map(x=>x.k.n));document.body.classList.toggle('q',r.length>0);rows.forEach(x=>x.classList.toggle('hit',h.has(x.dataset.n)))}
+function reset(){ta.value='';res.innerHTML='';mark([])}
+function run(now){const q=ta.value.trim();if(!q){reset();return}const r=find(q);mark(r);
+ res.innerHTML=r.length?`<p class="rh">${r.length===1?'One skill fits':r.length+' skills fit'}, best first <button type="button" class="clear" data-clear>Clear</button></p><div class="rcards">`+r.map((x,j)=>{const f=flat[byName(x.k.n)];return `<button type="button" class="rc" data-go="${x.k.n}"><i>${j+1} &middot; ${esc(D.stages[f.i].t)}</i><b>${esc(title(x.k.n))}</b><span>${esc(x.k.short||x.k.get)}</span><em>Open</em></button>`}).join('')+`</div>`
+  :`<p class="rh">Nothing in the library matches these words yet. Try saying what is happening, for example "the client sent forty comments", or run <code>ux-kit-router</code>.</p>`;
+ if(r.length)select(byName(r[0].k.n))}
+document.getElementById('go').onclick=()=>run();
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
+document.querySelectorAll('.ex button').forEach(b=>b.onclick=()=>{ta.value=b.textContent;run()});
+res.addEventListener('click',e=>{if(e.target.closest('[data-clear]')){reset();return}const g=e.target.closest('[data-go]');if(g){select(byName(g.dataset.go));document.getElementById('library').scrollIntoView({behavior:'smooth'})}});
+idx.addEventListener('click',e=>{const b=e.target.closest('.pk');if(b)select(byName(b.dataset.pk))});
+select(0);
+const q0=new URLSearchParams(location.search).get('task');if(q0){ta.value=q0;run(true)}
+})();
+
+/* keep short words (articles, prepositions, conjunctions) on the line with the next word */
+const GLUE=/(^|[\s\u00a0("'\u201c\u2018])(a|an|the|to|of|in|on|at|by|for|with|from|into|and|or|but|nor|as|is|it|if|so|no|not|you|your|we|I|its|per|via|than|each|one|any|all|what|who|how|when|that|this|our|my|me|they|them|be|are|was|do|up|has|can|will|out|just|off|over)[ \t\n\r]+/gi;
+function glueText(root){const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA|CODE|INPUT)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue;if(!/\s/.test(t))continue;let v=t,o;do{o=v;v=v.replace(GLUE,(m,a,b)=>a+b+'\u00a0')}while(v!==o);v=v.replace(/(\S)\s+(\S+)(\s*)$/,(m,a,b,c)=>b.length<=7&&t.trim().split(/\s+/).length>3?a+'\u00a0'+b+c:m);if(v!==t)n.nodeValue=v}}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1)glueText(x)}))).observe(document.body,{childList:true,subtree:true});
+glueText(document.body);
+
+/* sticky notes: drag to reorder; arrow keys move a focused note */
+(()=>{const box=document.querySelector('[data-notes]');if(!box)return;let drag=null;
+box.addEventListener('dragstart',e=>{drag=e.target.closest('.note');drag.classList.add('lift');e.dataTransfer.effectAllowed='move'});
+box.addEventListener('dragend',()=>{drag&&drag.classList.remove('lift');drag=null});
+box.addEventListener('dragover',e=>{e.preventDefault();const t=e.target.closest('.note');if(!drag||!t||t===drag)return;const r=t.getBoundingClientRect();box.insertBefore(drag,(e.clientX-r.left)>r.width/2?t.nextSibling:t)});
+box.addEventListener('keydown',e=>{const n=e.target.closest('.note');if(!n)return;if(e.key==='ArrowLeft'&&n.previousElementSibling){box.insertBefore(n,n.previousElementSibling);n.focus()}if(e.key==='ArrowRight'&&n.nextElementSibling){box.insertBefore(n.nextElementSibling,n);n.focus()}});})();
+
+
+/* the title note flies up out of the pad on the Find button */
+(()=>{const n=document.querySelector('.hero .hst'),pad=document.querySelector('.fbox .pad');if(!n||!pad||!n.animate)return;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fly(){const a=pad.getBoundingClientRect(),b=n.getBoundingClientRect();
+ const dx=(a.left+a.width/2)-(b.left+b.width/2),dy=(a.top+a.height/2)-(b.top+b.height/2);
+ n.animate([{transform:`translate(${dx}px,${dy}px) scale(.18) rotate(-8deg)`,opacity:.9},{transform:`translate(${dx*.35}px,${dy*.45-40}px) scale(.7) rotate(4deg)`,opacity:1,offset:.55},{transform:'rotate(11.5deg)',opacity:1}],{duration:still?0:1100,easing:'cubic-bezier(.25,.8,.25,1)',fill:'backwards',delay:still?0:350})}
+addEventListener('load',()=>requestAnimationFrame(fly));pad.addEventListener('click',fly)})();
+</script>
+</body></html>

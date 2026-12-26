@@ -1,0 +1,224 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/01-frame/problem-frame-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/01-frame/problem-frame-commonplace-v1.md</code></p><p><strong>Decision this serves:</strong> which change goes into the next version of Commonplace (DEC-02); <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 8: the owner picks one how-might-we line; step 11: self-approval]
+File: ux/01-frame/problem-frame-commonplace-v1.md; replaces: none; written 2026-12-23</p>
+<h1>Problem frame: Commonplace, the next version</h1>
+<h2>The request, as it arrived</h2>
+<blockquote>
+<p>"Next: social posts cut from each piece, a pitch tracker for editors, and a weekly review that suggests one darling to refresh and one to let go."
+Source: <code>case.html:219</code>, commit of 2026-11-26; Asked by: owner (solo)
+<strong>Trigger:</strong> v1 was frozen as a portfolio version and its pages went public with "No interviews and no user tests yet" (<code>day.html:331</code>) [Observed] [<code>case.html</code>, <code>day.html</code>, 2026-11-26]. The trigger is a moment to choose, not proof that the listed items are the cure.</p>
+</blockquote>
+<h2>Problem</h2>
+<p>A writer who publishes in several digital outlets, at the start of a writing day, wants to get from "what needs me" to the first written line, but their material, their numbers and their plans sit in different places and some of it only in their head.
+Parked ideas (solution words taken out of the problem): one morning screen; a scheduled data job; social posts cut from each piece; a pitch tracker; a weekly review; red missed plans.</p>
+<p>Source of the problem sentence: the owner's account, <code>day.html:207</code> ("Her numbers live in four different places. Her plans live in her head.") and <code>pdf/case-pdf.html:117</code>. One voice, <code>P0 (designer)</code>, so the sentence itself is <code>[Assumption]</code> held by the owner until sessions exist.</p>
+<h2>We know</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Claim</th>
+<th>Tag</th>
+<th>Source, date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K-01</td>
+<td>No interviews and no user tests have been run</td>
+<td>[Said]</td>
+<td><code>day.html:331</code>, 2026-11-26</td>
+</tr>
+<tr>
+<td>K-02</td>
+<td>The owner planned to write their own pieces and kept not getting to it</td>
+<td>[Said] P0, one voice</td>
+<td><code>pdf/case-pdf.html:117</code>, 2026-11-26</td>
+</tr>
+<tr>
+<td>K-03</td>
+<td>Two different "next" lists exist: three items on the case page, four on the PDF</td>
+<td>[Observed]</td>
+<td><code>case.html:219</code>, <code>pdf/case-pdf.html:330</code></td>
+</tr>
+<tr>
+<td>K-04</td>
+<td>In the demo, plans that come from the data file keep the overdue flag written when the data was made; only plans added in the browser are compared with today's date</td>
+<td>[Observed: <code>index.html:361-365</code>]</td>
+<td>commit 6897c99</td>
+</tr>
+<tr>
+<td>K-05</td>
+<td>The demo data was generated on 2026-11-25 and is marked <code>demo: true</code></td>
+<td>[Observed: <code>data/latest.json</code>]</td>
+<td>2026-11-25</td>
+</tr>
+<tr>
+<td>K-06</td>
+<td>The writer, the publication and every number in the demo are invented</td>
+<td>[Invented]</td>
+<td><code>README.md:5</code></td>
+</tr>
+</tbody>
+</table>
+<h2>We don't know</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Gap</th>
+<th>Question that would close it</th>
+<th>Who can answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U-01</td>
+<td>When the decision is needed</td>
+<td>By when must the next version exist, and why then?</td>
+<td>owner (solo), by 2026-12-30</td>
+</tr>
+<tr>
+<td>U-02</td>
+<td>Whether other writers start the day the way the owner does</td>
+<td>"Walk me through the first hour of your last writing day."</td>
+<td>writers, in sessions (ux-research-plan)</td>
+</tr>
+<tr>
+<td>U-03</td>
+<td>Where the desk research notes are</td>
+<td>Where are the notes behind "34 sources" (<code>day.html:331</code>)?</td>
+<td>owner (solo), by 2026-12-30</td>
+</tr>
+<tr>
+<td>U-04</td>
+<td>How much time the owner has</td>
+<td>How many hours a week go to this?</td>
+<td>owner (solo), by 2026-12-30</td>
+</tr>
+<tr>
+<td>U-05</td>
+<td>Whether the owner still uses the private version daily</td>
+<td><code>case.html:218</code> says "I keep testing it on my own work"; since when, and what broke?</td>
+<td>owner (solo)</td>
+</tr>
+</tbody>
+</table>
+<h2>We assume</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Belief</th>
+<th>Held by (role)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AS-01</td>
+<td>The writer lacks one place that says what the data means this morning (<code>case.html:115</code>)</td>
+<td>owner</td>
+</tr>
+<tr>
+<td>AS-02</td>
+<td>Other writers' mornings look like the owner's</td>
+<td>owner</td>
+</tr>
+<tr>
+<td>AS-03</td>
+<td>The three next items are what writers need next</td>
+<td>owner</td>
+</tr>
+<tr>
+<td>AS-04</td>
+<td>A visitor to the public demo can tell the invented data from real data</td>
+<td>owner</td>
+</tr>
+</tbody>
+</table>
+<h2>The decision</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Decider (role)</th>
+<th>Needed by</th>
+<th>Already fixed (by whom)</th>
+<th>Can be undone later</th>
+<th>Cannot be undone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which change goes into the next version</td>
+<td>owner (solo)</td>
+<td>[GAP] U-01</td>
+<td>v1 stays frozen (DEC-03, proposed, owner)</td>
+<td>the order of features in the next version</td>
+<td>what the public pages already told readers</td>
+</tr>
+</tbody>
+</table>
+<h2>Scope</h2>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+<th>Given (settled elsewhere)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the writer's day from opening the product to the first written line</td>
+<td>social posts (reserved, <code>pdf/case-pdf.html:123</code>)</td>
+<td>v1 is not edited (DEC-03)</td>
+</tr>
+<tr>
+<td>whether built screens keep the promises on the case pages</td>
+<td>archive and cross-posting (<code>day.html:370</code>)</td>
+<td>the data comes from the outlets themselves (B-06)</td>
+</tr>
+<tr>
+<td></td>
+<td>changing the visual language</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>How might we</h2>
+<p><strong>Chosen:</strong> waits for the owner (step 8). Proposed for the owner: the middle line below.
+| Candidate | Too narrow? | Too wide? | Why not chosen |
+|---|---|---|---|
+| How might we help writers write more? | no | yes: any writing tool fits | too wide |
+| How might we help a writer who publishes in several outlets get from the start of a writing day to the first written line, without rebuilding the state of their work by hand first? | no: notes, plans and numbers all fit | no: names the situation and the end point | proposed |
+| How might we show a writer which plans slipped? | yes: one answer fits, and it names a fix | no | too narrow; kept as a check on the built calendar |</p>
+<h2>Not solving</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Asked for or expected by</th>
+<th>Reason it is out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Social posts cut from each piece</td>
+<td>owner, <code>case.html:219</code></td>
+<td>reserved and not designed (<code>pdf/case-pdf.html:123</code>); it adds output, the frame is about getting to the first line</td>
+</tr>
+<tr>
+<td>A pitch tracker for editors</td>
+<td>owner, <code>case.html:219</code>; <code>pdf/case-pdf.html:330</code></td>
+<td>a second job (selling pieces), not the morning; parked for a later frame</td>
+</tr>
+<tr>
+<td>Cross-posting and an archive of pieces</td>
+<td>a writer comparing tools would expect it (<code>day.html:370</code> names tools that do it)</td>
+<td>"Commonplace does not compete there" (<code>day.html:370</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Swap test</h2>
+<p>Swapped with: a running app for amateur runners. Read true after swap: no. "Several outlets", "first written line", "plans in their head" and the two next lists fail on a running app. Nothing changed.</p></div></body></html>

@@ -1,0 +1,426 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/03-define/opportunity-and-scope-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/03-define/opportunity-and-scope-commonplace-v1.md</code></p><h1>Opportunity and scope: writers get from sitting down to the first written line, version 1</h1>
+<p><strong>Decision this serves:</strong> which opportunity to pursue, which test runs first, and what ships in [timebox, set by owner]; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 7: the owner picks the target; step 11: appetite, capacity, Must budget]
+File: ux/03-define/opportunity-and-scope-commonplace-v1.md
+Outcome: a writer who publishes in several outlets gets from sitting down to the first written line without rebuilding the state of their work by hand first <code>[Assumption]</code> held by the owner (from the proposed how-might-we line, <code>ux/01-frame/problem-frame-commonplace-v1.md</code>); Owner: owner (solo); Sessions: 0 of 0; Cycle: [set by team]</p>
+<p>Inputs read: the frame, jobs map and assumption map (all draft), <code>ux/02-research/synthesis-commonplace-v1.md</code> (stopped, 0 of 0), personas (proto, untested), journey map (N = 0), the brief-and-call file, and <code>index.html</code>. The trace audit was not read as research; its fix items enter the inventory with their own source, the code line they rest on.</p>
+<h2>Inventory (24 items)</h2>
+<table>
+<thead>
+<tr>
+<th>S-id</th>
+<th>Item</th>
+<th>Source</th>
+<th>Tag</th>
+<th>Category (after step 12)</th>
+<th>Effort</th>
+<th>Cancel test or workaround</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-01</td>
+<td>Today: greeting, counts, latest note, four numbers, two weeks of calendar, lists</td>
+<td><code>index.html:vToday</code></td>
+<td>[Observed: index.html:vToday]</td>
+<td>waits for step 11</td>
+<td>[set by team]</td>
+<td></td>
+</tr>
+<tr>
+<td>S-02</td>
+<td>Notes: one field, source, tags, photo, stages</td>
+<td><code>index.html:vNotes</code></td>
+<td>[Observed: index.html:vNotes]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-03</td>
+<td>Calendar: published, planned, missed; move a plan</td>
+<td><code>index.html:vCalendar</code>, <code>index.html:planDialog</code></td>
+<td>[Observed: index.html:vCalendar]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-04</td>
+<td>Ideas from several sources, checked against published pieces</td>
+<td><code>index.html:vIdeas</code></td>
+<td>[Observed: index.html:vIdeas]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-05</td>
+<td>Empty head: three ideas made from her notes and pieces</td>
+<td><code>index.html:emptyHead</code></td>
+<td>[Observed: index.html:emptyHead]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-06</td>
+<td>Write with AI: a brief to copy into an outside model</td>
+<td><code>index.html:writeDialog</code></td>
+<td>[Observed: index.html:writeDialog] stub: copy only (<code>index.html:513</code>)</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-07</td>
+<td>Darlings: five groups, numbers, twelve weeks of views</td>
+<td><code>index.html:vDarlings</code></td>
+<td>[Observed: index.html:vDarlings]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-08</td>
+<td>Readers: reader types, pain map</td>
+<td><code>index.html:vReaders</code></td>
+<td>[Observed: index.html:vReaders] demo content</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-09</td>
+<td>Keywords</td>
+<td><code>index.html:vKeywords</code></td>
+<td>[Observed: index.html:vKeywords]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-10</td>
+<td>Research: forums, reviews, questions to AI</td>
+<td><code>index.html:vResearch</code></td>
+<td>[Observed: index.html:vResearch]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-11</td>
+<td>Queue: written pieces waiting for the last step</td>
+<td><code>index.html:vQueue</code></td>
+<td>[Observed: index.html:vQueue] stub: actions show "Demo:" toasts (<code>index.html:658</code>)</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-12</td>
+<td>About me: five bios, word count, copy</td>
+<td><code>index.html:vAbout</code></td>
+<td>[Observed: index.html:vAbout]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-13</td>
+<td>How it works</td>
+<td><code>index.html:vHow</code></td>
+<td>[Observed: index.html:vHow]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-14</td>
+<td>Refresh</td>
+<td><code>index.html:659</code></td>
+<td>[Observed] stub: "Demo: data is generated, nothing to refresh"</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-15</td>
+<td>Social: a "Coming next" screen, in the menu list but in no menu group, so it opens only from the address <code>?tab=social</code></td>
+<td><code>index.html:583</code>, <code>index.html:315-317</code></td>
+<td>[Observed: index.html:vSocial] stub</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-16</td>
+<td>Social posts cut from each piece</td>
+<td>owner, <code>case.html:219</code></td>
+<td>[Assumption] held by owner</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-17</td>
+<td>A pitch tracker for editors</td>
+<td>owner, <code>case.html:219</code>, <code>pdf/case-pdf.html:330</code></td>
+<td>[Assumption]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-18</td>
+<td>A weekly review: one darling to refresh, one to let go</td>
+<td>owner, <code>case.html:219</code></td>
+<td>[Assumption]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-19</td>
+<td>An inbox for readers' questions</td>
+<td>owner, <code>pdf/case-pdf.html:330</code></td>
+<td>[Assumption]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-20</td>
+<td>AI suggests changes to a fading piece</td>
+<td>owner, <code>pdf/case-pdf.html:330</code></td>
+<td>[Assumption]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-21</td>
+<td>Missed plans computed from today's date for every plan</td>
+<td><code>index.html:361-365</code></td>
+<td>[Observed]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-22</td>
+<td>Metric labels that name what each field counts</td>
+<td><code>index.html:379-381</code></td>
+<td>[Observed]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-23</td>
+<td>Success messages only after the save or copy worked</td>
+<td><code>index.html:331</code>, <code>index.html:514</code>, <code>index.html:657</code></td>
+<td>[Observed]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S-24</td>
+<td>Composer text kept when a filter is clicked</td>
+<td><code>index.html:639</code>, <code>index.html:663</code></td>
+<td>[Observed]</td>
+<td>waits</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Count: 24.</p>
+<h2>Tree</h2>
+<ul>
+<li>Outcome: a writer gets from sitting down to the first written line without rebuilding the state of their work by hand <code>[Assumption]</code></li>
+<li>O-01 know what needs them before opening several places (0 of 0; needs an interview)</li>
+<li>O-02 find what they noticed earlier when it is time to write (0 of 0; needs an interview)</li>
+<li>O-03 trust that what the product shows about their work is current (0 of 0; needs an interview)</li>
+</ul>
+<h2>Needs an interview</h2>
+<table>
+<thead>
+<tr>
+<th>Believed opportunity</th>
+<th>Held by</th>
+<th>Question to ask</th>
+<th>Whom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O-01</td>
+<td>owner (P0)</td>
+<td>"On that day, what did you open or look at before the first line?"</td>
+<td>writers, group G1</td>
+</tr>
+<tr>
+<td>O-02</td>
+<td>owner (P0)</td>
+<td>"Think of the last thing you noticed away from your desk... What did you do with it?"</td>
+<td>G1</td>
+</tr>
+<tr>
+<td>O-03</td>
+<td>owner (rival to A-04)</td>
+<td>"Tell me about the last time something you kept about your own work turned out to be wrong."</td>
+<td>G1</td>
+</tr>
+</tbody>
+</table>
+<h2>Target</h2>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Sources</th>
+<th>Link to outcome (direct / one step / indirect)</th>
+<th>Frequency or stakes seen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O-01</td>
+<td>0 of 0; P0 only</td>
+<td>one step</td>
+<td>not seen</td>
+</tr>
+<tr>
+<td>O-02</td>
+<td>0 of 0; P0 only</td>
+<td>one step</td>
+<td>not seen</td>
+</tr>
+<tr>
+<td>O-03</td>
+<td>0 of 0; code shows the product's own records go stale (<code>index.html:361-365</code>)</td>
+<td>indirect</td>
+<td>stakes: a public page promises the opposite (<code>case.html:175</code>)</td>
+</tr>
+<tr>
+<td>Chosen: waits for the owner (step 7). No candidate has a session behind it; picking now is a choice on belief, and the reason must say so.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Candidate ideas</h2>
+<p>Written for O-03, the only candidate with an observed record; they move under the chosen target once the owner picks.
+| Idea | Riskiest belief ("We believe that ...") | D/F/V | Evidence now | Test type | Result that kills it |
+|---|---|---|---|---|---|
+| I-01 plain: one line on Today, "Data from 25 Nov 2026", and "missed" computed from today for every plan (S-21) | We believe that writers notice when a date or a status is stale and stop trusting the screen | D | none | interview probe about a past event | [set by decider] of [set by decider] writers describe no time a record of their work was wrong |
+| I-02 the weekly review (S-18) | We believe that writers will open a weekly review and act on one of its two suggestions | D | none | fake door on the next version | [set by decider] |
+| I-03 a status line per number: which outlet, which day | We believe that the outlets' terms let the job read and show each number with its date | F, V | none (A-06) | technical spike; terms read by the owner, check with a qualified adviser | the terms forbid a personal tool reading the stats |</p>
+<p>F and V lines: I-01 none found; I-02 F: "the job can pick two pieces by a rule the writer accepts", none found for V.</p>
+<h2>Parked ideas and excluded inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Branch or reason</th>
+<th>Origin (who asked, promised or built: file:function)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-01 to S-15</td>
+<td>built features, parked under O-01 (S-01, S-07), O-02 (S-02, S-05), O-03 (S-03, S-11, S-14) and no branch (S-06, S-08 to S-10, S-12, S-13, S-15)</td>
+<td>owner, built: <code>index.html</code> functions listed</td>
+</tr>
+<tr>
+<td>S-16 to S-20</td>
+<td>promised next items</td>
+<td>owner, <code>case.html:219</code>, <code>pdf/case-pdf.html:330</code></td>
+</tr>
+<tr>
+<td>S-21 to S-24</td>
+<td>fixes to built behaviour, parked under O-03</td>
+<td>code lines listed</td>
+</tr>
+<tr>
+<td>the demo writer, reader types, pain map</td>
+<td>excluded: [Invented]</td>
+<td><code>data/latest.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Scope: appetite [set by owner]; Must budget [set by owner]; Primary user: proto-persona "The writer with a day job" (untested, so every item below is [Assumption]); Goal: the first written line</h2>
+<p>Stopped at ⛔ step 11: appetite, capacity, Must budget and signer are not set. No numbers proposed.</p>
+<h3>Walking skeleton</h3>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Task</th>
+<th>Covered by (S-id or workaround)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sit down</td>
+<td>open one place</td>
+<td>S-01</td>
+</tr>
+<tr>
+<td>Find out what needs me</td>
+<td>see slipped plans</td>
+<td>S-03, breaks: S-21 (frozen flags)</td>
+</tr>
+<tr>
+<td>Choose what to write</td>
+<td>pick an idea</td>
+<td>S-04, S-05</td>
+</tr>
+<tr>
+<td>Start writing</td>
+<td>hand over to writing</td>
+<td>S-06 stub (copy only); writing happens outside</td>
+</tr>
+<tr>
+<td>Result: breaks at "see slipped plans" on the demo data; the owner decides whether to promote S-21 or accept the gap, after step 11.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Won't this time</h3>
+<p>waits for step 11.</p>
+<h3>Drop order</h3>
+<p>waits for step 11.</p>
+<h3>Rabbit holes and no-gos</h3>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Item</th>
+<th>Patch or question first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rabbit hole</td>
+<td>S-17 pitch tracker: depends on editors' email, a system nobody on the team controls</td>
+<td>question: which data would it read, and from where? owner</td>
+</tr>
+<tr>
+<td>Rabbit hole</td>
+<td>I-03: outlet terms</td>
+<td>question for the owner; check with a qualified adviser</td>
+</tr>
+<tr>
+<td>No-go</td>
+<td>no new screen in the next version until a fix for S-21 to S-23 is decided</td>
+<td>proposed; the owner decides</td>
+</tr>
+</tbody>
+</table>
+<h3>Reconciliation</h3>
+<p>Items in: 24; Placed: 24 (in the parked list); Unplaced: none</p></div></body></html>

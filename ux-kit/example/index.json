@@ -1,0 +1,89 @@
+{
+  "ux-kit-router": [
+    "commonplace/ux/context.md",
+    "commonplace/ux/decisions.md",
+    "commonplace/ux/status.md"
+  ],
+  "ux-brief-and-call": [
+    "commonplace/ux/00-engagement/brief-and-call-commonplace-v1.md"
+  ],
+  "ux-stakeholder-map": [
+    "commonplace/ux/00-engagement/stakeholder-map-commonplace-v1.md"
+  ],
+  "ux-scope-and-fee": [
+    "commonplace/ux/00-engagement/scope-and-fee-commonplace-v1.md"
+  ],
+  "ux-ai-with-clients": [
+    "commonplace/ux/00-engagement/ai-with-clients-commonplace-v1.md"
+  ],
+  "ux-problem-frame": [
+    "commonplace/ux/01-frame/problem-frame-commonplace-v1.md"
+  ],
+  "ux-jobs-to-be-done": [
+    "commonplace/ux/01-frame/jobs-to-be-done-commonplace-v1.md"
+  ],
+  "ux-assumption-map": [
+    "commonplace/ux/01-frame/assumption-map-commonplace-v1.md"
+  ],
+  "ux-desk-research": [
+    "commonplace/ux/02-research/desk-research-commonplace-v1.md"
+  ],
+  "ux-research-plan": [
+    "commonplace/ux/02-research/research-plan-commonplace-v1.md"
+  ],
+  "ux-interview-guide": [
+    "commonplace/ux/02-research/interview-guide-commonplace-v1.md"
+  ],
+  "ux-synthesis": [
+    "commonplace/ux/02-research/synthesis-commonplace-v1.md",
+    "commonplace/ux/02-research/trace-commonplace-v1.md"
+  ],
+  "ux-synthetic-check": [
+    "commonplace/ux/02-research/synthetic-check-commonplace-v1.md"
+  ],
+  "ux-personas": [
+    "commonplace/ux/03-define/personas-commonplace-v1.md"
+  ],
+  "ux-journey-map": [
+    "commonplace/ux/03-define/journey-map-commonplace-v1.md"
+  ],
+  "ux-opportunity-and-scope": [
+    "commonplace/ux/03-define/opportunity-and-scope-commonplace-v1.md"
+  ],
+  "ux-spec": [
+    "commonplace/ux/03-define/spec-commonplace-v1.md"
+  ],
+  "ux-success-metrics": [
+    "commonplace/ux/03-define/success-metrics-commonplace-v1.md"
+  ],
+  "ux-ideas-and-options": [
+    "commonplace/ux/04-design/ideas-and-options-commonplace-v1.md"
+  ],
+  "ux-prototype": [
+    "commonplace/ux/04-design/prototype-commonplace-v1.md"
+  ],
+  "ux-copy-deck": [
+    "commonplace/ux/04-design/copy-deck-commonplace-v1.md"
+  ],
+  "ux-heuristic-review": [
+    "commonplace/ux/05-test/heuristic-review-commonplace-v1.md"
+  ],
+  "ux-accessibility-review": [
+    "commonplace/ux/05-test/accessibility-review-commonplace-v1.md"
+  ],
+  "ux-usability-test": [
+    "commonplace/ux/05-test/usability-test-commonplace-v1.md"
+  ],
+  "ux-impact-readout": [
+    "commonplace/ux/06-ship/impact-readout-commonplace-v1.md"
+  ],
+  "ux-red-team": [
+    "commonplace/ux/06-ship/red-team-commonplace-v1.md"
+  ],
+  "ux-ai-contract-and-evals": [
+    "commonplace/ux/07-ai/ai-contract-and-evals-commonplace-v1.md"
+  ],
+  "ux-case-study": [
+    "commonplace/ux/08-portfolio/case-study-commonplace-v1.md"
+  ]
+}

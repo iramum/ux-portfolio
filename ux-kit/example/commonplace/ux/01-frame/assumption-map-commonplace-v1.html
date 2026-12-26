@@ -1,0 +1,219 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/01-frame/assumption-map-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/01-frame/assumption-map-commonplace-v1.md</code></p><p><strong>Decision this serves:</strong> which change goes into the next version of Commonplace (DEC-02); <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 8: the owner confirms the order; step 11: the owner draws the cut line]
+File: ux/01-frame/assumption-map-commonplace-v1.md; written 2026-12-23</p>
+<h1>Assumption map: Commonplace, the next version</h1>
+<p>Voices: one voice only: owner (solo)
+Inputs read: <code>ux/01-frame/problem-frame-commonplace-v1.md</code> (AS-01 to AS-04), <code>ux/01-frame/jobs-to-be-done-commonplace-v1.md</code> (forces to confirm), <code>ux/00-engagement/brief-and-call-commonplace-v1.md</code> (B-05, claims to check). <code>ux/02-research/desk-research-*.md</code> does not exist yet (first pass).</p>
+<h2>Claims</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Claim (can be proved false)</th>
+<th>Type</th>
+<th>Origin</th>
+<th>Evidence level</th>
+<th>Evidence and where</th>
+<th>Tag</th>
+<th>Importance and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-01</td>
+<td>Writers who publish in several outlets open more than one source before they write a line</td>
+<td>D</td>
+<td>team belief: owner (AS-02)</td>
+<td>1</td>
+<td>P0 account, <code>case.html:112</code></td>
+<td>[Assumption]</td>
+<td>high: the morning screen rests on it</td>
+</tr>
+<tr>
+<td>A-02</td>
+<td>Those writers would make one screen their first stop instead of the tabs they open now</td>
+<td>D</td>
+<td>team belief: owner (AS-01)</td>
+<td>1</td>
+<td>none</td>
+<td>[Assumption]</td>
+<td>high: if false, the core of v1 is a personal tool only</td>
+</tr>
+<tr>
+<td>A-03</td>
+<td>Writers lose notes they take away from the desk</td>
+<td>D</td>
+<td>team belief: owner (J-02)</td>
+<td>1</td>
+<td>P0 only</td>
+<td>[Assumption]</td>
+<td>high: Notes is the first screen of the loop (<code>pdf/case-pdf.html:162</code>)</td>
+</tr>
+<tr>
+<td>A-04</td>
+<td>Writers want the three next items (social posts, pitch tracker, weekly review) more than they want the built screens fixed</td>
+<td>D</td>
+<td>team belief: owner (AS-03)</td>
+<td>1</td>
+<td>none</td>
+<td>[Assumption]</td>
+<td>high: it decides DEC-02</td>
+</tr>
+<tr>
+<td>A-05</td>
+<td>Few independent writers live on their writing ("Only 6%")</td>
+<td>D</td>
+<td>data: <code>day.html:359</code></td>
+<td>1</td>
+<td>the figure has no source file in v1; level 3 only once its report is opened</td>
+<td>[GAP]</td>
+<td>low: context, not the decision</td>
+</tr>
+<tr>
+<td>A-06</td>
+<td>Each outlet's terms let a personal tool read the stats the scheduled job uses</td>
+<td>V</td>
+<td>team belief: owner</td>
+<td>1</td>
+<td>none; terms not read</td>
+<td>[Assumption]</td>
+<td>high: the job is the product's base (<code>pdf/case-pdf.html:171</code>)</td>
+</tr>
+<tr>
+<td>A-07</td>
+<td>The built calendar marks every slipped plan</td>
+<td>F</td>
+<td>team belief: owner (<code>case.html:175</code>)</td>
+<td>n/a</td>
+<td>contradicted in code: <code>index.html:361-365</code></td>
+<td>[Observed]</td>
+<td>high: a promise on the public page</td>
+</tr>
+<tr>
+<td>A-08</td>
+<td>A hiring reader can tell the demo's invented data from real data</td>
+<td>D</td>
+<td>team belief: owner (AS-04)</td>
+<td>1</td>
+<td>none</td>
+<td>[Assumption]</td>
+<td>low for DEC-02; high for the case study</td>
+</tr>
+<tr>
+<td>A-09</td>
+<td>Writers will paste a Commonplace brief into their own AI model rather than write from scratch</td>
+<td>D</td>
+<td>team belief: owner (<code>day.html:278</code>)</td>
+<td>1</td>
+<td>none</td>
+<td>[Assumption]</td>
+<td>low: a side path of the loop</td>
+</tr>
+</tbody>
+</table>
+<p>Types: 7 desirability, 1 feasibility, 1 viability. A-07 is settled by code and leaves the research list: it goes to ux-heuristic-review.</p>
+<h2>Map</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Strong (levels 4, 5)</th>
+<th>Market data (level 3)</th>
+<th>Weak (levels 1, 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Important</strong></td>
+<td>none: watch</td>
+<td>none: check fit</td>
+<td>A-01, A-02, A-03, A-04: research first</td>
+</tr>
+<tr>
+<td><strong>Less important</strong></td>
+<td>none: leave</td>
+<td>none: leave</td>
+<td>A-05, A-08, A-09: park</td>
+</tr>
+</tbody>
+</table>
+<h2>Research first (order proposed; waits for the owner)</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>ID</th>
+<th>Wasted if false</th>
+<th>Rival explanation</th>
+<th>Observation that separates them</th>
+<th>Kill result, written 2026-12-23</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A-04</td>
+<td>the next version's whole build</td>
+<td>writers' biggest loss is trust in what the built screens show, not missing features</td>
+<td>asked to pick one change, writers name a fix to what exists, not a new item</td>
+<td>[set by decider] of [set by decider] writers name a new item over a fix; below that, A-04 is false</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A-02</td>
+<td>the morning screen as the product's front door</td>
+<td>writers already have a first stop (an outlet's stats page, email) and keep it</td>
+<td>in sessions, writers describe the same first stop on two different days</td>
+<td>[set by decider]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A-01</td>
+<td>the case for one place</td>
+<td>the owner's morning is shaped by a job with several sites, not by writing</td>
+<td>writers without such a job also open several sources first</td>
+<td>[set by decider]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A-03</td>
+<td>Notes as the first screen</td>
+<td>writers lose ideas, not notes: they have notes they never reread</td>
+<td>writers show notes they took and never used</td>
+<td>[set by decider]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cut line:</strong> waits for the owner. Risk accepted below the line: waits for the owner, in their words.</p>
+<h2>Not telling</h2>
+<ul>
+<li>The owner uses the product on their own work (<code>case.html:218</code>): it fits A-02 and its rival alike, since the owner built it for their own morning.</li>
+</ul>
+<h2>Handed to owners (research cannot answer)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Claim</th>
+<th>Owner (role)</th>
+<th>Question</th>
+<th>Answer by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-06</td>
+<td>Outlet terms allow the data pull</td>
+<td>owner (solo)</td>
+<td>Which of Medium's and each magazine's terms cover a personal tool reading stats?</td>
+<td>[GAP]</td>
+</tr>
+<tr>
+<td>A-07</td>
+<td>The calendar marks every slipped plan</td>
+<td>owner (solo), through ux-heuristic-review</td>
+<td>Does the built code do what <code>case.html:175</code> says?</td>
+<td>stage 5</td>
+</tr>
+</tbody>
+</table></div></body></html>

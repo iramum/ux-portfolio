@@ -1,0 +1,269 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/05-test/heuristic-review-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/05-test/heuristic-review-commonplace-v1.md</code></p><h1>Heuristic review: from a note to a plan, and the morning check of plans, 2026-12-23</h1>
+<p><strong>Decision this serves:</strong> which fixes go into the next version before any test week; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 9: no human pass]
+File: ux/05-test/heuristic-review-commonplace-v1.md
+Task: open Today, keep a line you noticed as a note, plan it for a date, and later see that the plan slipped (from jobs J-01, J-02, J-05 in the jobs map 🔴 [to confirm: task]); User group: writers who publish in several outlets (proto-persona, untested); Stage: refine (not stated; run at refine)
+Evaluators: 1 (model), human: 0. No human pass; the order rule could not be kept. Seen: S01 Today, S02 Notes, S03 note card, S04 plan dialog, S05 Calendar month, S06 missed-plan row, S07 Write with AI dialog; states read in code; files read: <code>index.html</code> (all 675 lines), <code>data/latest.json</code>; strings from <code>ux/04-design/copy-deck-commonplace-v1.md</code>. Not seen: the private version with real data [GAP]; the phone layout was read in code only, not on a device [GAP]</p>
+<h2>Problems</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Screen</th>
+<th>Code (file:line, if built)</th>
+<th>What happens</th>
+<th>Heuristic</th>
+<th>Why it matters for this user</th>
+<th>Frequency</th>
+<th>Impact</th>
+<th>Persistence</th>
+<th>Severity</th>
+<th>Raised by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-01</td>
+<td>S01, S05</td>
+<td><code>index.html:364</code>, <code>index.html:374</code>, <code>index.html:397</code></td>
+<td>plans from the data file keep the flag written on 2026-11-25: on 2026-12-23 three past plans read Planned, "due this week" reads 0 and Upcoming says "Nothing planned yet."</td>
+<td>Visibility of system status</td>
+<td>the case promises a calendar that "does not pretend" (<code>pdf/case-pdf.html:248</code>); a writer reading it at breakfast gets the opposite of the promise</td>
+<td>[Assumption: reviewer, most: every visitor to the demo after 2026-12-10]</td>
+<td>they cannot tell, so they cannot act</td>
+<td>every time</td>
+<td>3 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-02</td>
+<td>S02</td>
+<td><code>index.html:331</code>, <code>index.html:657</code></td>
+<td>"Saved to your notes" shows even when the browser refused to store the note</td>
+<td>Recognising and recovering from errors</td>
+<td>a note typed at an opening, on a phone in private mode, is gone with a success message on screen</td>
+<td>[Assumption: reviewer, few: storage full or blocked]</td>
+<td>they lose the note</td>
+<td>every time it happens</td>
+<td>3 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-03</td>
+<td>S02</td>
+<td><code>index.html:639</code>, <code>index.html:663</code></td>
+<td>clicking a filter chip while typing re-renders Notes and clears the composer</td>
+<td>User control and freedom</td>
+<td>the chips sit just under the composer (<code>index.html:426</code>); a writer checking "Seeds" before saving loses the line</td>
+<td>[Assumption: reviewer, some]</td>
+<td>they retype from memory</td>
+<td>every time</td>
+<td>3 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-04</td>
+<td>S01</td>
+<td><code>index.html:379-381</code></td>
+<td>"Reads", "Views" and "New followers" show search clicks, search impressions and an apply-click field</td>
+<td>Match with the real world</td>
+<td>a Medium writer reads "Reads" and "Views" as Medium's own stats and compares them; they will not match (<code>day.html:360</code> is exactly that complaint)</td>
+<td>[Assumption: reviewer, most]</td>
+<td>wrong reading, no error</td>
+<td>every time</td>
+<td>2 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-05</td>
+<td>S04</td>
+<td><code>index.html:621</code></td>
+<td>Save with an empty title or date does nothing and says nothing</td>
+<td>Recognising and recovering from errors</td>
+<td>on a phone the date field can be cleared by accident; the dialog seems broken</td>
+<td>[Assumption: reviewer, few]</td>
+<td>slows them</td>
+<td>once</td>
+<td>2 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-06</td>
+<td>S07</td>
+<td><code>index.html:514</code></td>
+<td>"Brief copied" shows even when the clipboard write failed</td>
+<td>Visibility of system status</td>
+<td>the writer switches to their model and pastes nothing, or an old clipboard</td>
+<td>[Assumption: reviewer, few]</td>
+<td>slows them</td>
+<td>every time it fails</td>
+<td>2 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-07</td>
+<td>S01, S05</td>
+<td>none</td>
+<td>no screen says how old the data is; "Reads, 28 days" sits on a month-old window</td>
+<td>Visibility of system status</td>
+<td>the writer cannot tell a quiet week from a frozen file</td>
+<td>[Assumption: reviewer, most on the demo]</td>
+<td>wrong reading</td>
+<td>every time</td>
+<td>2 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-08</td>
+<td>S04, S07</td>
+<td><code>index.html:615-616</code></td>
+<td>dialogs close on the background or a button; Escape does nothing</td>
+<td>User control and freedom; Consistency and standards</td>
+<td>keyboard users expect Escape to leave a dialog</td>
+<td>[Assumption: reviewer, some]</td>
+<td>slows them</td>
+<td>every time</td>
+<td>2 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-09</td>
+<td>S04</td>
+<td><code>index.html:652</code></td>
+<td>"Plan it" fills the title with the note's first 80 characters, cut mid-word</td>
+<td>Recognition rather than recall</td>
+<td>the writer has to rewrite the title from memory of the note, which the dialog no longer shows</td>
+<td>[Assumption: reviewer, some: long notes]</td>
+<td>slows them</td>
+<td>every time</td>
+<td>1 proposed</td>
+<td>model</td>
+</tr>
+<tr>
+<td>H-10</td>
+<td>S01, S05</td>
+<td><code>index.html:401</code>, <code>index.html:442</code></td>
+<td>the missed state is "Missed" on Today and "Missed the date" in Calendar; planned is a yellow ring on Today and a pale fill in Calendar</td>
+<td>Consistency and standards</td>
+<td>one state, two names and two looks</td>
+<td>[Assumption: reviewer, some]</td>
+<td>no effect</td>
+<td>every time</td>
+<td>1 proposed</td>
+<td>model</td>
+</tr>
+</tbody>
+</table>
+<h2>What works</h2>
+<ul>
+<li>S06: one missed plan, one action, "Move it", with the date it missed in words ("Was planned for [date], not published"), so the writer acts without reading the calendar.</li>
+<li>S02: one field and a source picker; nothing else is required before Save, which fits a line typed standing at an opening.</li>
+<li>S03: "Plan it" on every note carries the note into a plan without retyping (apart from H-09).</li>
+</ul>
+<h2>Over-design check</h2>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Element that could go</th>
+<th>What the task loses without it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>the mini month calendar, when the two-week strip and the missed row are on the same screen</td>
+<td>a month view at a glance; the full calendar is one tap away</td>
+</tr>
+<tr>
+<td>S01</td>
+<td>"Taking off" list at the start of a writing day</td>
+<td>a reason to feel good before writing; nothing in this task</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>"Social" layer toggle, while social posts are "Coming next" (<code>index.html:583</code>)</td>
+<td>nothing in this task</td>
+</tr>
+</tbody>
+</table>
+<h2>Passed to ux-accessibility-review</h2>
+<ul>
+<li>S02: the note field and the tags field are labelled by placeholders only; the source select has no label.</li>
+<li>S04, S07: focus does not move into a dialog when it opens, and does not return when it closes.</li>
+<li>S01: legend swatches and the planned ring are yellow <code>#FFC017</code> on white; check non-text contrast.</li>
+<li>Side menu: entries marked "later" are <code>#B3B3B3</code> on white (<code>index.html:38</code>); check text contrast.</li>
+<li>S02: chips and the photo button may be small touch targets on the phone.</li>
+</ul>
+<h2>Fixes, ranked</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Fix</th>
+<th>Problem IDs</th>
+<th>Cost (proposed, confirmed by owner)</th>
+<th>Before next test?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>compute "missed" and "due" from today's date for every plan, or show the data's age (DEC-04)</td>
+<td>H-01, H-07</td>
+<td>small</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>show success only after the storage write returns, and an error in place otherwise</td>
+<td>H-02, H-06</td>
+<td>small</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>keep the composer's text across re-renders</td>
+<td>H-03</td>
+<td>small</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>relabel the four numbers by what they count</td>
+<td>H-04</td>
+<td>small</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>say why Save did nothing</td>
+<td>H-05</td>
+<td>small</td>
+<td>no</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Escape closes a dialog</td>
+<td>H-08</td>
+<td>small</td>
+<td>no</td>
+</tr>
+<tr>
+<td>7</td>
+<td>cut the title at a word and show the note under it</td>
+<td>H-09</td>
+<td>small</td>
+<td>no</td>
+</tr>
+<tr>
+<td>8</td>
+<td>one name and one look for missed and planned</td>
+<td>H-10</td>
+<td>small</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<h2>Limits of this review</h2>
+<p>1 evaluator (model); human pass: none. An inspection forecasts problems; it cannot show how often users meet them. Questions only users can answer: do writers read "Reads" as Medium reads (H-04)? do they open Notes filters before saving (H-03)? do they trust red, or ignore it (H-01)?</p></div></body></html>

@@ -1,0 +1,532 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/02-research/trace-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/02-research/trace-commonplace-v1.md</code></p><h1>Synthesis: trace audit of the Commonplace case pages, version 1</h1>
+<p><strong>Decision this serves:</strong> whether the public case pages can stay as they are while v1 is frozen (DEC-03), and what the next case must not repeat; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> before the next case page is published
+<strong>Status:</strong> draft up to ⛔ [step 16: the owner decides each fix]
+File: ux/02-research/trace-commonplace-v1.md
+Mode: trace; Sessions: N = 0 (none); P0 (designer): the owner's own account is the source of most claims, listed as such; Threshold: rule not set</p>
+<p>This is an audit, not research. It counts toward no stage 2 exit, and no later skill reads it as evidence about users.</p>
+<h2>Excluded (never counted)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>Tag ([SYNTHETIC] / [Invented])</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The demo writer, her pieces, notes, numbers and quotes</td>
+<td><code>case.html:114</code>, <code>day.html:195</code>, <code>data/latest.json</code></td>
+<td>[Invented]</td>
+<td>disclosed as invented on every page</td>
+</tr>
+<tr>
+<td>Day illustrations from image folders with <code>gpt</code> in their names</td>
+<td><code>day.html:234</code> onward</td>
+<td>[SYNTHETIC], if a model made them</td>
+<td>not disclosed; see T-04 in <code>ux/00-engagement/ai-with-clients-commonplace-v1.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Trace mode</h2>
+<p>Formats traced: <code>case.html</code>, <code>day.html</code>, <code>pdf/case-pdf.html</code> (the source of <code>pdf/Commonplace-case.pdf</code>), all at commit 6897c99. Claims traced: every figure, every quote, every research claim and every claim about built behaviour. Plain description of screens and design rationale was not split into claims in this version 🔴.
+Sources allowed: assumed, 🔴 not confirmed by owner: the v1 code and data (<code>index.html</code>, <code>data/latest.json</code>, <code>README.md</code>), the files in <code>ux/02-research/</code>, and the two outside sources opened in <code>ux/02-research/desk-research-commonplace-v1.md</code>.</p>
+<h3>Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>traced</td>
+<td>7</td>
+</tr>
+<tr>
+<td>illustrative (disclosed)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>thin</td>
+<td>2</td>
+</tr>
+<tr>
+<td>mismatch</td>
+<td>7</td>
+</tr>
+<tr>
+<td>untraced</td>
+<td>2</td>
+</tr>
+<tr>
+<td>untraced: source not in reach</td>
+<td>3</td>
+</tr>
+<tr>
+<td>synthetic</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Blocking: 1. C-10 (the calendar promise fails on the public demo) 2. C-12 (metric labels name other metrics) 3. C-06 (a research figure with the wrong group and no source in reach); Ready: no</p>
+<h3>Claims</h3>
+<table>
+<thead>
+<tr>
+<th>C</th>
+<th>Format and page</th>
+<th>Where (title, body, caption, chart, note)</th>
+<th>Claim as written</th>
+<th>Source (file:line)</th>
+<th>Status</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td><code>case.html:102</code></td>
+<td>facts row</td>
+<td>"Built with AI-assisted coding (Claude Code)"</td>
+<td>owner's account only</td>
+<td>thin</td>
+<td>P0; and see C-02</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td><code>day.html:191</code></td>
+<td>facts row</td>
+<td>"Built with Figma, AI-assisted coding (Claude Code)"</td>
+<td>owner's account only</td>
+<td>mismatch</td>
+<td>two formats name different tools; neither names image generation</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td><code>case.html:163</code></td>
+<td>section title</td>
+<td>"Seven screens, one morning"</td>
+<td><code>index.html:315</code> lists 13 menu entries; <code>day.html:377</code> "Twelve screens, one loop"</td>
+<td>mismatch</td>
+<td>seven is the case's scope (<code>pdf/case-pdf.html:123</code>), twelve is the menu without Social; the title reads as the product's size</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td><code>case.html:137</code>, <code>pdf/case-pdf.html:149</code></td>
+<td>body</td>
+<td>"eight steps. Five of them are hers, one belongs to AI, and two run on their own"</td>
+<td><code>case.html:143-150</code> lists eight steps</td>
+<td>thin</td>
+<td>"Index: one tap to Search Console" is a tap, and the app's own How it works marks "Ask Google to index" as the writer's step (<code>index.html:580</code>); then the split is six, one, one</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td><code>day.html:331</code></td>
+<td>body</td>
+<td>"Desk research in November 2026: 34 sources and a Google Trends check"</td>
+<td><code>day.html:358</code>: 5 + 5 + 19 + 5 = 34; the notes themselves are not in v1</td>
+<td>untraced: source not in reach</td>
+<td>the page's own count adds up; the sources behind it cannot be opened</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td><code>day.html:359</code></td>
+<td>diagram card</td>
+<td>"Only 6% of independent writers live on it."</td>
+<td>desk research E-01</td>
+<td>mismatch</td>
+<td>the survey's base is 522 self-identified creator journalists; the figure was not found in the release; full report not in reach</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td><code>day.html:360</code></td>
+<td>diagram card</td>
+<td>"Substack says 15 people clicked… Medium says 2."</td>
+<td>desk research E-02</td>
+<td>traced</td>
+<td>word for word, a writer's post of 2023-02-10; one writer, one pair of links</td>
+</tr>
+<tr>
+<td>C-08</td>
+<td><code>case.html:182</code></td>
+<td>body</td>
+<td>"one of them showed volume for 7 searches out of 931"</td>
+<td>none in v1</td>
+<td>untraced: source not in reach</td>
+<td>the owner's keyword export</td>
+</tr>
+<tr>
+<td>C-09</td>
+<td><code>day.html:372</code></td>
+<td>source line</td>
+<td>"Write Up, 2024"</td>
+<td>none</td>
+<td>untraced</td>
+<td>names no title, author or link</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td><code>case.html:175</code>, <code>day.html:307</code>, <code>pdf/case-pdf.html:248</code></td>
+<td>body</td>
+<td>"A plan that missed its date turns red with one action: move it."</td>
+<td><code>index.html:361-365</code>, <code>data/latest.json</code> (calendar)</td>
+<td>mismatch</td>
+<td>on the public demo, plans from the data file keep the flag written on 2026-11-25; on 2026-12-23 three past plans (2026-11-28, 2026-12-03, 2026-12-10) show as Planned. Only plans added in the browser turn red</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td><code>pdf/case-pdf.html:214</code></td>
+<td>numbered caption</td>
+<td>"Four counters: needs you now, due this week, seeds to grow, missed the date."</td>
+<td><code>index.html:374</code></td>
+<td>mismatch</td>
+<td>"due this week" counts only future data plans, so it reads 0 on the demo from 2026-12-11 on; same cause as C-10</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td><code>pdf/case-pdf.html:213</code></td>
+<td>numbered caption</td>
+<td>"Reads, views, new followers, pieces live"</td>
+<td><code>index.html:379-381</code> show the fields <code>clicks</code>, <code>impr</code>, <code>apply_clicks</code></td>
+<td>mismatch</td>
+<td>the labels name other metrics than the fields they show (search clicks as Reads, an apply-click field as New followers); the definition goes to ux-success-metrics</td>
+</tr>
+<tr>
+<td>C-13</td>
+<td><code>case.html:178</code></td>
+<td>body</td>
+<td>"with twelve weeks of views"</td>
+<td><code>data/latest.json</code> articles, <code>weekly</code> holds 12 points</td>
+<td>traced</td>
+<td></td>
+</tr>
+<tr>
+<td>C-14</td>
+<td><code>case.html:182</code>, <code>pdf/case-pdf.html:279</code></td>
+<td>body</td>
+<td>"Five reader types"</td>
+<td><code>data/latest.json</code> audiences, 5 personas</td>
+<td>traced</td>
+<td>demo content</td>
+</tr>
+<tr>
+<td>C-15</td>
+<td><code>case.html:184</code></td>
+<td>body</td>
+<td>"One line, short third person, short first person, CV line, speaker intro."</td>
+<td><code>data/latest.json</code> profile, 5 bios</td>
+<td>traced</td>
+<td>demo content</td>
+</tr>
+<tr>
+<td>C-16</td>
+<td><code>case.html:172</code></td>
+<td>body</td>
+<td>"Ideas come from five sources: her notes, readers' questions, search demand, keywords with no piece yet and the digests she follows."</td>
+<td><code>data/latest.json</code> ideas: sources <code>gsc</code>, <code>keys</code>, <code>pain</code>, <code>painmap</code>, <code>telegram</code></td>
+<td>mismatch</td>
+<td>notes are not a source of the idea list; they feed Empty head (<code>data/latest.json</code> empty_head)</td>
+</tr>
+<tr>
+<td>C-17</td>
+<td><code>pdf/case-pdf.html:315</code></td>
+<td>card</td>
+<td>"No horizontal scroll at 390 pixels, checked on every screen"</td>
+<td>none</td>
+<td>untraced</td>
+<td>no record of the check; ux-accessibility-review checks reflow</td>
+</tr>
+<tr>
+<td>C-18</td>
+<td><code>case.html:114</code>, <code>day.html:195</code></td>
+<td>body</td>
+<td>"every number, note and quote in the demo are invented"</td>
+<td><code>README.md:5</code></td>
+<td>illustrative (disclosed)</td>
+<td></td>
+</tr>
+<tr>
+<td>C-19</td>
+<td><code>day.html:331</code>, <code>pdf/case-pdf.html:124</code></td>
+<td>body</td>
+<td>"No interviews and no user tests yet"; "user testing with other writers is the next step"</td>
+<td><code>ux/02-research/synthesis-commonplace-v1.md</code> (0 of 0)</td>
+<td>traced</td>
+<td>the honest status holds</td>
+</tr>
+<tr>
+<td>C-20</td>
+<td><code>case.html:218</code></td>
+<td>body</td>
+<td>"The real version already collects my data every morning on its own"</td>
+<td>the private version, not in v1</td>
+<td>untraced: source not in reach</td>
+<td>the demo itself has no scheduled job (<code>case.html:211</code>)</td>
+</tr>
+<tr>
+<td>C-21</td>
+<td><code>case.html:112</code> against <code>pdf/case-pdf.html:117</code></td>
+<td>body</td>
+<td>"I write long articles for a website every week" / "I planned to write my own pieces … and kept not getting to it"</td>
+<td>owner's account</td>
+<td>traced</td>
+<td>both are P0 statements and both can be true; the two formats tell the origin differently, see the fix list</td>
+</tr>
+<tr>
+<td>C-22</td>
+<td><code>pdf/case-pdf.html:261</code></td>
+<td>caption</td>
+<td>"Five groups: Working, growing, waved and faded, let it go?, new"</td>
+<td><code>data/latest.json</code> articles, five group codes</td>
+<td>traced</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Quotes</h3>
+<table>
+<thead>
+<tr>
+<th>C</th>
+<th>As written</th>
+<th>In source (code and time, or page and access date)</th>
+<th>Match / mismatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-07</td>
+<td>"Substack says 15 people clicked… Medium says 2."</td>
+<td>lindac.substack.com, "Medium &amp; Substack Stats Don't Match", accessed 2026-12-23: "Substack says 15 people clicked the 'friend' link. Medium says 2."</td>
+<td>match: the ellipsis marks the cut</td>
+</tr>
+</tbody>
+</table>
+<h3>Numbers register and hedges</h3>
+<table>
+<thead>
+<tr>
+<th>Figure as written</th>
+<th>Claim</th>
+<th>Source</th>
+<th>Base</th>
+<th>Period</th>
+<th>Status</th>
+<th>Mismatch note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"34 sources"</td>
+<td>desk research</td>
+<td><code>day.html:358</code> sums to 34</td>
+<td>sources read by the owner</td>
+<td>November 2026</td>
+<td>untraced: source not in reach</td>
+<td></td>
+</tr>
+<tr>
+<td>"6%"</td>
+<td>writers who live on it</td>
+<td>Muck Rack release</td>
+<td>522 creator journalists</td>
+<td>April 2025</td>
+<td>mismatch</td>
+<td>base names another group; figure not in the opened release</td>
+</tr>
+<tr>
+<td>"15", "2"</td>
+<td>platform counts</td>
+<td>writer's post</td>
+<td>one writer's two links</td>
+<td>February 2023</td>
+<td>traced</td>
+<td></td>
+</tr>
+<tr>
+<td>"7 searches out of 931"</td>
+<td>keyword tool</td>
+<td>none</td>
+<td>not stated</td>
+<td>not stated</td>
+<td>untraced: source not in reach</td>
+<td></td>
+</tr>
+<tr>
+<td>"Seven screens"</td>
+<td>case title</td>
+<td><code>index.html:315</code></td>
+<td>menu entries</td>
+<td>v1</td>
+<td>mismatch</td>
+<td>7 / 12 / 13 across formats</td>
+</tr>
+<tr>
+<td>"eight steps", "Five", "one", "two"</td>
+<td>the loop</td>
+<td><code>case.html:143-150</code></td>
+<td>steps</td>
+<td>v1</td>
+<td>thin</td>
+<td>Index reads as hers</td>
+</tr>
+<tr>
+<td>"Four counters"</td>
+<td>Today</td>
+<td><code>index.html:374</code></td>
+<td>demo plans</td>
+<td>from 2026-11-25</td>
+<td>mismatch</td>
+<td>due this week reads 0 on the frozen data</td>
+</tr>
+<tr>
+<td>"twelve weeks"</td>
+<td>Darlings</td>
+<td><code>data/latest.json</code></td>
+<td>weekly points</td>
+<td>demo</td>
+<td>traced</td>
+<td></td>
+</tr>
+<tr>
+<td>"Five reader types", "five versions" (bios), "Five groups"</td>
+<td>Readers, About me, Darlings</td>
+<td><code>data/latest.json</code></td>
+<td>demo items</td>
+<td>demo</td>
+<td>traced</td>
+<td></td>
+</tr>
+<tr>
+<td>"five sources"</td>
+<td>Ideas</td>
+<td><code>data/latest.json</code></td>
+<td>idea sources</td>
+<td>demo</td>
+<td>mismatch</td>
+<td>notes not among them</td>
+</tr>
+<tr>
+<td>"390 pixels"</td>
+<td>phone</td>
+<td>none</td>
+<td>screens</td>
+<td>v1</td>
+<td>untraced</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Source wording (file:line)</th>
+<th>Deliverable wording (format, page)</th>
+<th>Kept / lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"No interviews and no user tests yet" (<code>day.html:331</code>)</td>
+<td><code>case.html</code> has no research status line</td>
+<td>lost on <code>case.html</code>: the long case never says that no user research was done</td>
+</tr>
+<tr>
+<td>"demo on invented data" (<code>case.html:104</code>)</td>
+<td>kept on all three formats</td>
+<td>kept</td>
+</tr>
+</tbody>
+</table>
+<h3>Fix list</h3>
+<table>
+<thead>
+<tr>
+<th>C</th>
+<th>Flag</th>
+<th>Fix type</th>
+<th>Exact change proposed</th>
+<th>Decided (owner role, date)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-10, C-11</td>
+<td>built behaviour contradicts the page</td>
+<td>fix the product or the claim</td>
+<td>next version: compute "missed" from today's date for every plan; for the frozen demo, add one line under the calendar: "Demo data frozen on 25 Nov 2026."</td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td>labels name other metrics</td>
+<td>relabel</td>
+<td>next version: label the fields by what they count, or map real fields; definitions in <code>ux/03-define/success-metrics-commonplace-v1.md</code></td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>wrong group, figure not in reach</td>
+<td>rewrite or remove</td>
+<td>"Only 6% of creator journalists in a 2025 survey earn their full income from self-publishing", once the full report is opened and quoted; until then remove</td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>three screen counts</td>
+<td>align</td>
+<td>"Seven of the twelve screens, one morning"</td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>tools differ by format, image generation not named</td>
+<td>align and disclose</td>
+<td>one "Built with" line on every format, with the image model if T-04 is confirmed</td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-16</td>
+<td>notes not an idea source</td>
+<td>rewrite</td>
+<td>"Ideas come from readers' questions, search demand, keywords with no piece yet and the digests she follows; Empty head adds her own notes."</td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td>split unclear</td>
+<td>rewrite</td>
+<td>count Index with her steps, or say it runs on its own</td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-08, C-05, C-09, C-17, C-20</td>
+<td>not in reach or untraced</td>
+<td>add a source or a hedge</td>
+<td>link the research notes, name "Write Up, 2024" fully, or remove the figures</td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>hedge lost</td>
+<td><code>case.html</code> lacks the research status</td>
+<td>add</td>
+<td>the line from <code>day.html:331</code> on <code>case.html</code></td>
+<td>waits for owner</td>
+</tr>
+<tr>
+<td>C-21</td>
+<td>two origin stories</td>
+<td>choose one</td>
+<td>owner picks one origin for all formats</td>
+<td>waits for owner</td>
+</tr>
+</tbody>
+</table>
+<h2>Open questions for the next round</h2>
+<ul>
+<li>[GAP] Confirm the source list for this audit -&gt; owner</li>
+<li>[GAP] Split the design-rationale prose into claims in version 2 -&gt; owner</li>
+</ul></div></body></html>

@@ -1,0 +1,217 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>commonplace/ux/05-test/accessibility-review-commonplace-v1.md</title><style>:root{--bg:#f3f3ef;--ink:#121212;--mute:#5f5f5a;--soft:#e7e7e1;--accent:#FFE14D}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}.bar{height:12px;background:var(--ink)}.w{max-width:900px;margin:0 auto;padding:24px 28px 80px}.note{background:var(--accent);padding:10px 14px;font-size:14px;margin:0 0 24px}h1{font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em}h2{font-size:22px;margin-top:32px}h3{font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}code{font:13px Menlo,monospace;background:var(--soft);padding:1px 4px}pre{background:var(--soft);padding:12px;overflow:auto}a{color:inherit}blockquote{border-left:4px solid var(--ink);margin:0;padding-left:14px;color:var(--mute)}</style></head><body><div class=bar></div><div class=w><p class=note>Example output of the UX kit, run on Commonplace v1 (a product with invented demo data). File: <code>commonplace/ux/05-test/accessibility-review-commonplace-v1.md</code></p><h1>Accessibility review: from a note to a plan, and the morning check of plans, 2026-12-23</h1>
+<p><strong>Decision this serves:</strong> which fixes go into the next version; which WCAG 2.2 level the product commits to; when assistive-technology testing happens; <strong>Decider:</strong> owner (solo); <strong>Needed by:</strong> [GAP]
+<strong>Status:</strong> draft up to ⛔ [step 10: the owner takes or declines each fix and commits the level]
+File: ux/05-test/accessibility-review-commonplace-v1.md
+Stage: built prototype, files read: <code>index.html</code> (all 675 lines, CSS at lines 16-290); Level: 🔴 level not committed: rows at AA shown so the owner can choose; Platform: web, desktop and phone browsers
+Reviewed: Today (calendar strip, missed row, legends), Notes (composer, filters, note cards), plan dialog, Write with AI dialog, side menu, toasts; Not reviewed: Darlings, Readers, Keywords, Research, Queue, About me, How it works, Social, Settings content; <code>case.html</code>, <code>day.html</code>, <code>system.html</code>; the PDFs</p>
+<p>Thresholds were copied on 2026-12-23 from W3C "Understanding Success Criterion 1.4.3", "1.4.11" and "2.5.8" (WCAG 2.2): "a contrast ratio of at least 4.5:1", large-scale text "at least 3:1", "18 point text or 14 point bold text is judged to be large enough"; non-text "a contrast ratio of at least 3:1 against adjacent color(s)"; targets "at least 24 by 24 CSS pixels", with a spacing exception. Ratios below are <code>[Estimate]</code>, computed from the CSS values with the WCAG relative-luminance formula.</p>
+<h2>Criteria</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Level</th>
+<th>Where (frame, element or file:line)</th>
+<th>Answer</th>
+<th>Values or what was given</th>
+<th>Change to make</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.4.3 Contrast (Minimum)</td>
+<td>AA</td>
+<td>(a) missed-plan chip text, 11px (<code>index.html:154</code>, <code>index.html:160</code>); (b) empty-state text, 13px (<code>index.html:93</code>); (c) Settings entry in the side menu, an active button (<code>index.html:38</code>, <code>index.html:628</code>)</td>
+<td>fail</td>
+<td>(a) <code>#C94A4A</code> on <code>#FBECEC</code>: 4.01:1; (b) <code>#8C8C8C</code> on <code>#FFFFFF</code>: 3.36:1; (c) <code>#B3B3B3</code> on <code>#FFFFFF</code>: 2.1:1; threshold 4.5:1, none of the three is large text</td>
+<td>(a) darken the missed text token, or <code>--ink</code> text with the red as a side mark; (b) <code>--body</code> <code>#6B6B6B</code> (5.33:1) for empty states; (c) <code>--body</code> for Settings: it works, so it needs 4.5:1 even if it is meant to look quiet</td>
+</tr>
+<tr>
+<td>1.4.3 Contrast (Minimum)</td>
+<td>AA</td>
+<td>body and lede text (<code>index.html:57</code>, <code>index.html:91</code>), planned chip (<code>index.html:157</code>), green links (<code>index.html:71</code>)</td>
+<td>pass</td>
+<td><code>#6B6B6B</code> on white 5.33:1; <code>#7A5A00</code> on <code>#FFFAE1</code> 6.08:1; <code>#1A8917</code> on white 4.53:1</td>
+<td>none; the green link passes by 0.03</td>
+</tr>
+<tr>
+<td>1.4.11 Non-text Contrast</td>
+<td>AA</td>
+<td>(a) borders of text, date and select inputs, and of filter chips (<code>index.html:120</code>, <code>index.html:95</code>); (b) "Planned" ring in the mini calendar legend (<code>index.html:401</code>)</td>
+<td>fail</td>
+<td>(a) <code>#E5E5E5</code> on <code>#FFFFFF</code>: 1.26:1; (b) <code>#FFC017</code> on <code>#FFFFFF</code>: 1.64:1; threshold 3:1. The "Missed" ring <code>#C94A4A</code> on white, 4.6:1, passes</td>
+<td>(a) a border of at least 3:1 against white, or a filled field; (b) a darker ring, or a fill plus text</td>
+</tr>
+<tr>
+<td>1.4.1 Use of Color</td>
+<td>A</td>
+<td>missed plans (<code>index.html:440</code>)</td>
+<td>pass</td>
+<td>red is paired with "↻" and, in the row, "Was planned for [date], not published"</td>
+<td>none</td>
+</tr>
+<tr>
+<td>3.3.2 Labels or Instructions</td>
+<td>A</td>
+<td>note field and tags field (<code>index.html:422</code>, <code>index.html:424</code>); source picker (<code>index.html:423</code>)</td>
+<td>fail</td>
+<td>the placeholders "What did you notice today?" and "tags, comma separated" are the only labels; the <code>select</code> has no label</td>
+<td>visible labels: "What did you notice?", "Tags", "Source"</td>
+</tr>
+<tr>
+<td>1.3.1 Info and Relationships</td>
+<td>A</td>
+<td>plan dialog (<code>index.html:619</code>)</td>
+<td>fail</td>
+<td><code>&lt;label&gt;Title&lt;/label&gt;</code> and <code>&lt;label&gt;Publish on&lt;/label&gt;</code> have no <code>for</code>, and do not wrap their inputs</td>
+<td>tie each label to its input</td>
+</tr>
+<tr>
+<td>3.3.1 Error Identification</td>
+<td>A</td>
+<td>plan dialog Save with an empty field (<code>index.html:621</code>); note Save with nothing typed (<code>index.html:655</code>)</td>
+<td>fail</td>
+<td>the action returns with no message</td>
+<td>an error in text next to the field (strings in <code>ux/04-design/copy-deck-commonplace-v1.md</code>)</td>
+</tr>
+<tr>
+<td>4.1.3 Status Messages</td>
+<td>AA</td>
+<td>toasts (<code>index.html:342</code>)</td>
+<td>fail</td>
+<td>a <code>div</code> added and removed after 2.4 s, with no <code>role="status"</code> or <code>aria-live</code></td>
+<td>one live region for toasts</td>
+</tr>
+<tr>
+<td>2.4.7 Focus Visible</td>
+<td>AA</td>
+<td>editable bios on About me (<code>index.html:598</code>; seen only as the flow's neighbour); text inputs (<code>index.html:121</code>); buttons, chips, menu entries</td>
+<td>fail (bios)</td>
+<td>bios: <code>outline:none</code> inline on a <code>contenteditable</code> block, nothing else changes on focus. Inputs pass: outline removed, border turns <code>#191919</code>. Buttons: cannot tell from what was given, no rule removes the browser's ring</td>
+<td>a focus style for the bio block; test buttons in each browser</td>
+</tr>
+<tr>
+<td>2.4.3 Focus Order</td>
+<td>A</td>
+<td>dialogs (<code>index.html:615-616</code>)</td>
+<td>fail</td>
+<td>focus stays behind the dialog when it opens and is not returned when it closes</td>
+<td>move focus into the dialog on open, back to the opener on close</td>
+</tr>
+<tr>
+<td>2.1.1 Keyboard</td>
+<td>A</td>
+<td>dialogs</td>
+<td>cannot tell from what was given</td>
+<td>buttons are real <code>button</code> elements, so they take focus; whether focus can wander behind the open dialog needs the build</td>
+<td>keyboard-only pass</td>
+</tr>
+<tr>
+<td>2.5.8 Target Size (Minimum)</td>
+<td>AA</td>
+<td>small buttons 30px high on desktop, 36px on the phone; chips 32px; mini calendar days 30px (<code>index.html:69</code>, <code>index.html:95</code>, <code>index.html:200</code>, <code>index.html:252-253</code>); text links such as "Add photo" on note cards (<code>index.html:71</code>, <code>index.html:434</code>: 13px text, no padding)</td>
+<td>cannot tell from what was given</td>
+<td>heights of buttons, chips and days are above 24 CSS px, widths not computed; the rendered height of text links not computed</td>
+<td>measure text links in the browser; buttons, chips and days need no change for height</td>
+</tr>
+<tr>
+<td>3.1.1 Language of Page</td>
+<td>A</td>
+<td><code>index.html:2</code></td>
+<td>pass</td>
+<td><code>lang="en"</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>2.4.2 Page Titled</td>
+<td>A</td>
+<td><code>index.html:8</code></td>
+<td>fail</td>
+<td>one title for every screen: "Commonplace. Oops, I wrote it again."</td>
+<td>set the title per screen ("Notes, Commonplace")</td>
+</tr>
+<tr>
+<td>1.1.1 Non-text Content</td>
+<td>A</td>
+<td>sparkline (<code>index.html:526</code>), icon-only "More" (<code>index.html:631</code>), corner buttons (<code>index.html:398</code>)</td>
+<td>pass</td>
+<td><code>role="img" aria-label="Views by week"</code>; <code>aria-label="More"</code>; <code>aria-label="Open calendar"</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>3.2.4 Consistent Identification</td>
+<td>AA</td>
+<td>missed state: "Missed" in the mini calendar legend (<code>index.html:401</code>), "Missed the date" on the Today count and the calendar legend (<code>index.html:388</code>, <code>index.html:442</code>)</td>
+<td>fail</td>
+<td>same state, two names</td>
+<td>one name</td>
+</tr>
+</tbody>
+</table>
+<h2>Quick checks</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Run / not run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Greyscale</td>
+<td>not run</td>
+<td>needs a render</td>
+</tr>
+<tr>
+<td>2. Labels out of context</td>
+<td>run</td>
+<td>"Move it" and "Plan it" read clearly alone; "Save" in the plan dialog does not say what it saves</td>
+</tr>
+<tr>
+<td>3. Focus order over frames</td>
+<td>run, from the DOM</td>
+<td>dialogs break it (row 2.4.3)</td>
+</tr>
+<tr>
+<td>4. Inputs empty, filled, in error</td>
+<td>run, from the code</td>
+<td>no visible label in any state for the note and tags fields; no error state</td>
+</tr>
+<tr>
+<td>5. Smallest target</td>
+<td>run, from the CSS</td>
+<td>30px mini calendar days; text links not measured</td>
+</tr>
+<tr>
+<td>6. Text enlarged</td>
+<td>not run</td>
+<td></td>
+</tr>
+<tr>
+<td>7. Narrowest width</td>
+<td>not run</td>
+<td>the PDF claims "No horizontal scroll at 390 pixels" (<code>pdf/case-pdf.html:315</code>); not verified here</td>
+</tr>
+<tr>
+<td>8. Chart without legend</td>
+<td>not run</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Needs assistive-technology testing</h2>
+<ul>
+<li>What a screen reader announces: the note composer, the plan dialog, toasts, the missed row.</li>
+<li>Keyboard-only use: dialogs (trap, return of focus), filter chips, the editable bios.</li>
+<li>Browser zoom, reflow and text spacing: Today on a 390-pixel screen, with long demo titles.</li>
+<li>Reduced motion: none found in the reviewed code.</li>
+<li>Voice control and switch access: "Move it", "Plan it", "Save note".</li>
+<li>Status messages announced without moving focus: every toast.</li>
+<li>Sessions with disabled people: not planned yet.</li>
+</ul>
+<h2>Questions for a qualified adviser</h2>
+<ul>
+<li>Does any accessibility law apply to a free personal portfolio demo, and to a future version offered to other writers, in the markets where it would be offered? Check with a qualified adviser.</li>
+</ul>
+<p>Line to use when sharing: "Accessibility check of the note-to-plan flow and the morning plan check on 2026-12-23, from the built prototype. This is no audit and makes no claim of conformance."</p></div></body></html>
