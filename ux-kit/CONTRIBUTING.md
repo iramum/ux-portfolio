@@ -50,6 +50,19 @@ description: <What it produces, one clause>. <Its core rule or method, one claus
 
 The description is what a model reads to pick the skill. Literal phrases people really type make it fire. The `Not for` clause stops two neighbouring skills from fighting over one request.
 
+**The card on the kit page.** A new skill can carry its own card text, so the page needs no other edit. The build puts the skill into its stage, makes its card and its zip, and counts it in the total:
+
+```yaml
+kit-stage: Define                 # the stage id (s3) or its name
+kit-moment: <when to open it, in the designer's words>
+kit-get: <the one file it writes>
+kit-short: <the same, shorter, for the card>      # optional
+kit-decide: <what stays with a person>
+kit-built-on: <Method>, <Author>, <Year>; <Method>, <Author>, <Year>
+```
+
+If a field is missing, the build stops and names it. Add the skill to the stage table in ux-kit-router too: `contract_check.py` fails until the router lists it.
+
 ## 4. Body sections, in this order and with these headings
 
 | Heading | What goes there |

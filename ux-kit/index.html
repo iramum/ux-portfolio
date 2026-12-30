@@ -470,17 +470,163 @@ code{white-space:nowrap}.ch h2{max-width:760px;text-wrap:balance}.three h4{text-
 .fbox .pad:hover i:nth-child(3){transform:rotate(-1deg) translateY(-3px)}
 .fbox .pad:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .then .nw{white-space:nowrap}
+/* 26.12: no animation on the title note; Why as plain points, one sticker on the page */
+#why .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;padding:0;margin-top:32px}
+#why .note{background:none!important;box-shadow:none!important;transform:none!important;border-top:2px solid var(--ink);padding:14px 0 0!important;cursor:auto;width:auto;height:auto;min-height:0;aspect-ratio:auto}
+#why .note h4{font-family:inherit;font-style:normal}
+@media (max-width:700px){#why .notes{grid-template-columns:1fr}}
+/* v9: a lighter library. One list of all skills grouped by stage, one card. No stage tabs, no stage text, no pills, no card header, no next link */
+.lib .route,.allk,.idx .sgw,.idx .sgwhen,.idx .sgk,.desk .dhead,.desk .then{display:none!important}
+.idx .sg{display:block}
+.lib .lhead{align-self:start}
+.idx .vm{padding:0 28px 24px 0}
+.idx .vst{display:flex;align-items:baseline;gap:8px;padding:22px 0 6px;border-bottom:1px solid var(--ink)}
+.idx .sg:first-child .vst{padding-top:4px}
+.idx .vst b,.idx .vst span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.idx .vst b{color:var(--mute)}
+.idx .sgl .row{padding:7px 10px;border-bottom:1px solid var(--line)}
+.idx .sgl .row .rm{font-size:15px;font-weight:500}
+.lib .desk{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;border-top:0;padding:4px 0 20px 32px;background:none}
+.lib .lhead,.lib .idx{grid-column:1}
+.lib .desk{grid-column:2;grid-row:1 / span 2}
+@media (max-width:900px){.lib .desk{position:static;max-height:none;grid-column:1;grid-row:auto;padding-left:0}}
+/* v9: Route as its own block (stages + all skills as a cloud); no vertical line in the library */
+.nav{grid-template-columns:5fr repeat(5,2fr)}
+.lib .idx{border-right:0!important}
+.lib .desk{border-left:0!important}
+.rt .rpan{display:none}
+.rt .route{margin-top:26px}
+.rt .route .metro{grid-template-columns:repeat(9,minmax(0,1fr))}
+.rt .cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;max-width:900px}
+#route{margin-top:120px}
+@media (max-width:900px){.rt .route .metro{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{grid-template-columns:1fr 1fr}}
+/* v10: Route before Use it, as a table: stage, what it is, its skills. Library divider back, full height. Card names its stage */
+.rt .stages{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.rt .stages li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr);gap:0 28px;padding:16px 0 18px;border-bottom:1px solid var(--line);align-items:start}
+.rt .sn{font-size:26px;font-weight:500;line-height:1;letter-spacing:-.03em}
+.rt .sw h3{margin:0 0 5px;font-size:18px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.rt .sw p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.rt .sk{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding-top:1px}
+.rt .pk{color:var(--ink);background:var(--soft)}
+.rt .pk.st{background:#dcdcd5}
+.rt .pk.on{background:var(--accent)}
+.lib{position:relative}
+.lib::before{content:"";position:absolute;top:0;bottom:0;left:33.3333%;width:1px;background:var(--rule)}
+.desk .dhead{display:block!important;border:0!important;padding:0!important;margin:0 0 10px!important;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);min-height:0}
+.desk .dhead b{color:var(--ink);font-weight:600}
+.desk .dhead .pos,.desk .dhead .dnav{display:none!important}
+.desk .dtop{margin-top:0}
+@media (max-width:900px){.lib::before{display:none}.rt .stages li{grid-template-columns:36px minmax(0,1fr);gap:0 14px}.rt .sk{grid-column:2;margin-top:12px}}
+/* v11: the library holds together as one frame the height of the screen: the list scrolls in its own column, the card stands next to it */
+.lib{grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 40px);min-height:560px;max-height:880px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.lib .lhead{grid-column:1;grid-row:1;padding:18px 28px 14px 0;align-self:start}
+.lib .idx{grid-column:1;grid-row:2;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.lib .idx .vm{padding:0 20px 24px 0}
+.lib .idx .sg:first-child .vst{padding-top:6px}
+.lib .idx .vst{position:sticky;top:0;background:var(--bg);z-index:1}
+.lib .desk{grid-column:2;grid-row:1 / span 2;position:static!important;max-height:none;overflow-y:auto;min-height:0;padding:20px 0 24px 32px!important;align-self:stretch}
+.lib::before{top:0;bottom:0}
+@media (max-width:900px){.lib{height:auto;max-height:none;min-height:0}.lib .idx{overflow:visible}.lib .desk{grid-column:1;grid-row:auto;padding-left:0!important}}
+/* v12: shortest path to the skills. Caption instead of the sticker; library right after the first screen;
+   the stage header (name and what it is) sticks on top of the list while its skills scroll */
+.nav{grid-template-columns:3fr 2fr 2fr 2fr}
+.hero h1 .ktw{display:flex;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.hero h1 .kc{display:flex;flex-direction:column;font-size:clamp(18px,1.6vw,23px);line-height:1.3;font-weight:400;letter-spacing:-.005em;padding-bottom:.55em}
+.hero h1 .kc b{font-weight:600}
+.lib .idx .vst{display:grid!important;grid-template-columns:26px minmax(0,1fr);align-items:baseline;gap:2px 0;position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 10px!important;border-bottom:1px solid var(--ink)}
+.lib .idx .vst b{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0;text-transform:none}
+.lib .idx .vst span{font-size:16px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.lib .idx .vst .vw{grid-column:2;padding-left:0!important;font-style:normal;font-size:13px;line-height:1.4;color:var(--mute);margin-top:3px}
+.lib .idx .sg:first-child .vst{padding-top:6px!important}
+.lib{margin-top:96px!important}
+#use{margin-top:96px}
+@media (max-width:900px){.hero h1 .ktw{gap:14px}.nav{grid-template-columns:1fr 1fr}}
+/* v12b: caption under the title, in the italic serif of the old note; usefulness strip as three short lines */
+.hero h1 .ktw{flex-direction:column;align-items:flex-start;gap:0}
+.hero h1 .kc{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-size:clamp(19px,1.7vw,24px);line-height:1.28;padding:14px 0 0 .06em}
+.hero h1 .kc b{font-weight:600}
+.hero .facts li b{font-weight:600}
+.hero h1{padding-top:34px;align-items:flex-start}
+/* v13: library as stages + cards */
+.lib13{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-top:96px;border-top:2px solid var(--ink);position:relative}
+.lib13::before{content:"";position:absolute;top:0;bottom:0;left:33.3333%;width:1px;background:var(--rule)}
+.l13s{padding:18px 28px 24px 0;position:sticky;top:0;align-self:start}
+.l13s>p{margin:8px 0 18px;font-size:14px;color:var(--mute);max-width:280px}
+.l13s ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.l13s button{display:grid;grid-template-columns:28px 1fr auto;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 10px 11px 0;cursor:pointer;font:inherit;color:var(--ink)}
+.l13s button b{font-size:13px;font-weight:600;color:var(--mute)}
+.l13s button span{font-size:16px;font-weight:600}
+.l13s button i{font-style:normal;font-size:12.5px;color:var(--mute)}
+.l13s button:hover{background:var(--soft)}
+.l13s button.on{background:var(--accent);padding-left:10px;grid-template-columns:28px 1fr auto}
+.l13s button.on b,.l13s button.on i{color:var(--ink)}
+.l13s button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.l13c{padding:18px 0 28px 32px}
+.l13h h3{margin:0 0 6px;font-size:26px;font-weight:500;letter-spacing:-.02em}
+.l13h h3 b{font-size:14px;font-weight:600;color:var(--mute);margin-right:10px;vertical-align:middle}
+.l13h p{margin:0 0 20px;max-width:640px;font-size:15px;line-height:1.45;color:var(--mute)}
+.l13g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.c13{display:flex;flex-direction:column;gap:9px;background:var(--paper);border:1px solid var(--line);padding:16px 16px 14px}
+.c13.hit{outline:2px solid var(--ink);outline-offset:-1px}
+.c13 .fn{margin:0;font:12px var(--mono,Menlo,monospace);color:var(--mute)}
+.c13 h4{margin:-4px 0 2px;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.c13 p{margin:0;font-size:13.5px;line-height:1.4}
+.c13 .lbl{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
+.c13 .by{font-size:13px;line-height:1.45}
+.c13 .by span{color:var(--mute)}
+.c13 .act{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:14px}
+.c13 .dl{flex:1;display:flex;align-items:center;justify-content:center;height:40px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none}
+.c13 .dl:hover{background:#000}
+.c13 .exl{font-size:13.5px;font-weight:600;color:var(--ink)}
+#library-old{display:none!important}
+@media (max-width:900px){.lib13{grid-template-columns:1fr}.lib13::before{display:none}.l13c{padding-left:0}.l13s ol{display:grid;grid-template-columns:1fr 1fr}}
+/* v13b: bigger 28 skills; no strip under the search */
+.hero h1 .kc b{font-size:clamp(30px,2.7vw,42px);line-height:1.05;margin-bottom:6px;letter-spacing:-.01em}
+/* v13c: two-font title. UX kit in the grotesque, 28 skills almost as big in the italic serif, the two short lines on its baseline */
+.hero h1 .kc{flex-direction:row;align-items:flex-end;gap:28px;padding:2px 0 0;flex-wrap:wrap}
+.hero h1 .kc b{font-size:clamp(64px,min(8.4vw,15vh),132px);line-height:.92;font-weight:400;letter-spacing:-.025em;margin:0;white-space:nowrap}
+.hero h1 .kc .kl{display:flex;flex-direction:column;font-size:clamp(17px,1.5vw,22px);line-height:1.25;padding-bottom:.35em}
+.hero h1{padding-top:22px}
+.hero .res,.hero .res:empty{min-height:150px}
+@media (max-width:700px){.hero h1 .kc{gap:10px}.hero h1 .kc b{font-size:58px}}
+/* v13d: the library frame closes with a line at the bottom; card labels marked in yellow; no yellow line on the Download button */
+.lib13{border-bottom:2px solid var(--ink)}
+.c13 .lbl{display:table;background:var(--accent);color:var(--ink);font-weight:600;padding:2px 6px 1px;margin:0 0 5px -1px;letter-spacing:.07em}
+.c13 .dl:hover,.c13 .dl:active,.c13 .dl:focus{box-shadow:none!important;text-decoration:none!important;background:#000}
+.c13 .dl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* v13d: the card outline only when it came from the search */
+.c13.hit{outline:none}
+body.q .c13.hit{outline:2px solid var(--ink);outline-offset:-1px}
+/* kit_v18.html: hero = title + two italic lines of one size; no section numbers */
+.hero h1.h15{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding-top:26px;min-height:0}
+.h15 .sub{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.25;max-width:30ch;margin-top:18px;letter-spacing:-.005em}
+/* v14+: calmer cards. Labels black bold caps, thin rules between the blocks, no yellow */
+.c13 .lbl{display:block!important;background:none!important;color:var(--ink)!important;font-weight:700!important;padding:0!important;margin:0 0 3px!important;font-size:10.5px;letter-spacing:.08em}
+.c13>p:not(.fn){border-top:1px solid var(--line);padding-top:8px}
+.c13{gap:8px}
+.h15 .sub2{font-size:15px;color:var(--mute);margin-top:10px;letter-spacing:0;font-weight:400}
+.l13s [data-s13] i{white-space:nowrap}
+/* v18 fit 26.12: title a bit higher, about 40px less air before Find; one column under 900px */
+.hero{min-height:calc(100vh - 112px);min-height:calc(100svh - 112px)}
+.hero h1.h15{padding-top:20px}
+/* air above Find stops growing on tall screens (1024x768 had 340px) */
+.hero{min-height:min(calc(100svh - 112px),52vw,720px)}
+.hero .res,.hero .res:empty{min-height:240px}
+@media (max-width:900px){.hero .res,.hero .res:empty{min-height:0;order:5;padding-top:18px}}
+@media (max-width:900px){.l13s ol{column-gap:24px}.l13s button{padding-left:10px}}
+@media (max-width:600px){.fbox textarea{height:72px;min-height:72px}.fbox button{align-self:stretch;height:auto;gap:10px;flex-basis:auto}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:0}.hero>*{grid-column:1!important}.hero .res,.hero .res:empty{min-height:0;padding:0}.hero h1.h15{padding-top:28px;margin-bottom:44px}.hero .hside{padding:0 0 14px}}
 </style></head>
 <body><div class="frame">
 <div class="bar"></div>
-<nav class="nav"><a href="../">Irina Mumrikova</a><a href="#why"><i>01</i>Why</a><a href="#use"><i>02</i>Use it</a><a href="#library"><i>03</i>Library</a><a class="navdl" href="download/ux-kit.zip" download>Download kit<span aria-hidden="true">&#8595;</span></a></nav>
+<nav class="nav"><a href="../">Irina Mumrikova</a><a href="#library">Library</a><a href="#use">Use it</a><a class="navdl" href="download/ux-kit.zip" download>Download kit<span aria-hidden="true">&#8595;</span></a></nav>
 
 <section class="hero" id="find">
-<div class="side hside"><span class="lbl">00 Find</span><p>Say what is happening in your project. The kit picks the skills that fit.</p><a class="browse" href="#library">Or browse all 28 skills<span aria-hidden="true">&#8595;</span></a></div>
-<h1><span class="ktw"><span class="kt">UX kit</span><span class="ks hst" aria-hidden="true"><b class="kn">28 skills.</b><span class="nw">Methods you know.</span><br>An AI assistant<br>runs them.</span></span><span class="sr">: 28 skills. Methods you know. An AI assistant runs them.</span></h1>
+<div class="side hside"><span class="lbl">Find</span><p>Say what is happening in your project. The kit picks the skills that fit.</p><a class="browse" href="#library">Or browse all 28 skills<span aria-hidden="true">&#8595;</span></a></div>
+<h1 class="h15"><span class="kt">UX kit</span><span class="sub">28 skills for Claude Code.<br>From the first call to the case study.</span></h1>
 <div class="res" id="res" aria-live="polite"></div>
 <div class="fmain">
-<div class="fbox"><textarea id="task" rows="1" placeholder="What is going on in your project right now?" aria-label="Describe your task"></textarea><button type="button" id="go">Find</button><button type="button" class="pad" aria-label="Replay the note"><i></i><i></i><i></i></button></div>
+<div class="fbox"><textarea id="task" rows="1" placeholder="What is going on in your project right now?" aria-label="Describe your task"></textarea><button type="button" id="go">Find</button></div>
 <div class="ex" aria-label="Example tasks">
 <button type="button">More screens, same fee</button>
 <button type="button">Eight transcripts, no themes</button>
@@ -491,23 +637,23 @@ code{white-space:nowrap}.ch h2{max-width:760px;text-wrap:balance}.three h4{text-
 <button type="button">Contrast fails on mobile</button>
 </div>
 </div>
-<ul class="facts"><li><b>For</b> UX and product designers who use Claude Code</li><li><b>Each skill</b> runs one known method and writes one file you can check</li><li><b>MIT licence</b> free to use, change and share</li></ul>
+
 </section>
 
 
 
-<section class="ch" id="why"><div class="side"><span class="lbl">01 Why</span><p>Drag the notes to sort them your way.</p></div><div class="body">
-<h2>Why not just ask the assistant?</h2>
-<p class="lead">It answers in seconds and sounds certain. You cannot tell what it found and what it made up. The kit changes that.</p>
-<div class="notes" data-notes>
-<div class="note" draggable="true" tabindex="0"><h4>Every line shows its source</h4><p>Seen in research, said by someone, assumed or missing.</p></div>
-<div class="note" draggable="true" tabindex="0"><h4>It stops instead of inventing</h4><p>No interviews yet? It says so and waits for you.</p></div>
-<div class="note" draggable="true" tabindex="0"><h4>Each file serves a decision</h4><p>It names who decides and by when.</p></div>
-<div class="note" draggable="true" tabindex="0"><h4>Methods you already know</h4><p>Jobs to be done, MoSCoW, Nielsen's heuristics. Author and year included.</p></div>
-</div>
-</div></section>
+<section class="lib13" id="library" aria-label="Library" data-l13></section>
 
-<section class="ch" id="use"><div class="side"><span class="lbl">02 Use it</span><p>Three steps. Works in any project that uses Claude Code.</p></div><div class="body">
+<section class="lib" id="library-old" hidden>
+<div class="route" data-route hidden></div><div data-cloud hidden></div><ol data-stages hidden></ol>
+<div class="lhead"><span class="lbl">01 Library</span><p>All 28 skills in the order of a project, from the first call to the case study.</p></div>
+<div class="idx" data-idx role="listbox" aria-label="Skills by stage"></div>
+<aside class="desk" data-desk aria-live="polite"></aside>
+</section>
+
+
+
+<section class="ch" id="use"><div class="side"><span class="lbl">Use it</span><p>For UX and product designers who use Claude Code. Three steps.</p></div><div class="body">
 <h2>Copy one skill, or the whole kit</h2>
 <ol class="steps">
 <li>Download a skill or the whole kit. Unzip it into <code>.claude/skills/</code> of your project.</li>
@@ -516,14 +662,6 @@ code{white-space:nowrap}.ch h2{max-width:760px;text-wrap:balance}.three h4{text-
 </ol>
 <p class="small" style="margin-top:14px">MIT licence. Source on GitHub: <a href="https://github.com/iramum/ux-portfolio/tree/main/ux-kit">iramum/ux-portfolio/ux-kit</a></p>
 </div></section>
-
-<section class="lib" id="library">
-<div class="lhead"><span class="lbl">03 Library</span><p>Nine stages of a project, from the first call to the case study. Pick a stage, then a skill.</p></div>
-<div class="route" data-route></div>
-<div class="idx" data-idx role="listbox" aria-label="Skills by stage"></div>
-<aside class="desk" data-desk aria-live="polite"></aside>
-</section>
-
 
 <footer><span>Irina Mumrikova, Cologne</span><span>Skills under the MIT licence. Methods belong to their authors, named on every skill.</span></footer>
 </div>
@@ -538,7 +676,7 @@ const title=n=>{const t=n.replace(/^ux-/,'').replace(/-/g,' ').replace(/\bai\b/g
 const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const basis=k=>{const m=k.by[0],a=norm(m[0]),b=norm(title(k.n));return (a.includes(b)||b.includes(a))?cite(m):m[0]+', '+cite(m)};
 const idx=document.querySelector('[data-idx]'),desk=document.querySelector('[data-desk]');
-idx.innerHTML=`<div class="vm">`+D.stages.map((s,i)=>`<div class="sg open" data-sg="${i}"><div class="stg vst"><b>${i}</b><span>${esc(s.t)}</span></div><p class="sgw">${esc(s.what)}</p><p class="sgwhen"><b>When</b> ${esc(s.when)}</p><span class="lbl sgk">${byStage[i].length} skill${byStage[i].length>1?'s':''}</span><div class="sgl">`+
+idx.innerHTML=`<div class="vm">`+D.stages.map((s,i)=>`<div class="sg open" data-sg="${i}"><div class="stg vst"><b>${i}</b><span>${esc(s.t)}</span><em class="vw">${esc(s.what)}</em></div><p class="sgw">${esc(s.what)}</p><p class="sgwhen"><b>When</b> ${esc(s.when)}</p><span class="lbl sgk">${byStage[i].length} skill${byStage[i].length>1?'s':''}</span><div class="sgl">`+
  byStage[i].map((k,j)=>`<button type="button" class="row" role="option" aria-selected="false" data-n="${k.n}"><span class="rm">${esc(title(k.n))}<span class="dot" aria-hidden="true"></span></span></button>`).join('')+`</div></div>`).join('')+`</div><div class="allk"><span class="lbl">All ${flat.length} skills</span><div>${flat.map(f=>`<button type="button" class="pk" data-pk="${f.k.n}" data-ps="${f.i}">${esc(title(f.k.n))}</button>`).join('')}</div></div>`;
 const groups=[...idx.querySelectorAll('.sg')];
 function openStage(i,only){groups.forEach((g,q)=>g.classList.toggle('cur',q===i));if(typeof route!=='undefined')route.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',+b.dataset.st===i));groups.forEach((g,q)=>{const on=q===i?true:(only?false:g.classList.contains('open'));g.classList.toggle('open',on);g.querySelector('.stg').setAttribute('aria-expanded',on)})}
@@ -552,6 +690,12 @@ function showStation(i){route.querySelectorAll('[data-st]').forEach(b=>b.classLi
 showStation(0);
 function fixPanel(){rpan.style.minHeight='';let m=0;const c=+(route.querySelector('[data-st].on')||{dataset:{st:0}}).dataset.st;D.stages.forEach((_,i)=>{showStation(i);m=Math.max(m,rpan.offsetHeight)});showStation(c);rpan.style.minHeight=m+'px'}
 fixPanel();addEventListener('resize',fixPanel);document.fonts&&document.fonts.ready.then(fixPanel);
+const cloud=document.querySelector('[data-cloud]');
+cloud.innerHTML=flat.map(f=>`<button type="button" class="pk" data-pk="${f.k.n}" data-ps="${f.i}">${esc(title(f.k.n))}</button>`).join('');
+cloud.addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;select(byName(b.dataset.pk));desk.classList.add('full');document.getElementById('library').scrollIntoView({behavior:'smooth'})});
+const stg=document.querySelector('[data-stages]');
+stg.innerHTML=D.stages.map((s,i)=>`<li><span class="sn">${i}</span><div class="sw"><h3>${esc(s.t)}</h3><p>${esc(s.what)}</p></div><div class="sk">${byStage[i].map(k=>`<button type="button" class="pk" data-pk="${k.n}" data-ps="${i}">${esc(title(k.n))}</button>`).join('')}</div></li>`).join('');
+stg.addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;select(byName(b.dataset.pk));desk.classList.add('full');document.getElementById('library').scrollIntoView({behavior:'smooth'})});
 route.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){select(byName(g.dataset.go));document.getElementById('library').scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('[data-st]');if(b){const i=+b.dataset.st;showStation(i);select(flat.findIndex(f=>f.i===i))}});
 let cur=0;
 let tab='how';
@@ -571,10 +715,30 @@ function render(p){const {k,i,j}=flat[p];const s=D.stages[i];
  <div class="tp" ${tab==='how'?'':'hidden'}><div class="kv3"><div><span class="lbl">You get</span><p><b>${esc(k.short||k.get)}</b></p></div><div><span class="lbl">You still decide</span><p>${esc(k.decide)}</p></div><div><span class="lbl">Takes off your plate</span><p>${esc(k.plate)}</p></div></div></div>
  <div class="get"><a class="dl" href="download/${k.n}.zip" download>Download this skill <small>.zip, folder for .claude/skills/</small></a><a href="https://github.com/iramum/ux-portfolio/tree/main/ux-kit/skills/${k.n}">View on GitHub <small>source files</small></a></div>
  ${nx?`<p class="then">Next on the <span class="nw">route: ${nx}</span></p>`:''}`}
-function select(p,opts={}){cur=(p+flat.length)%flat.length;document.querySelectorAll('.pk').forEach(b=>{b.classList.toggle('st',+b.dataset.ps===flat[cur].i);b.classList.toggle('on',b.dataset.pk===flat[cur].k.n)});openStage(flat[cur].i,false);rows.forEach((r,q)=>r.setAttribute('aria-selected',q===cur));render(cur);
+function select(p,opts={}){cur=(p+flat.length)%flat.length;document.querySelectorAll('.pk').forEach(b=>{b.classList.toggle('st',+b.dataset.ps===flat[cur].i);b.classList.toggle('on',b.dataset.pk===flat[cur].k.n)});openStage(flat[cur].i,false);rows.forEach((r,q)=>r.setAttribute('aria-selected',q===cur));render(cur);show13(flat[cur].i,flat[cur].k.n);
+ {const bx=idx,r=rows[cur];if(bx&&r&&bx.scrollHeight>bx.clientHeight){const ra=r.getBoundingClientRect(),ba=bx.getBoundingClientRect();if(ra.top<ba.top+36||ra.bottom>ba.bottom-8)bx.scrollTop+=ra.top-ba.top-ba.height/3}}
  if(opts.focus)rows[cur].focus({preventScroll:true});
  if(opts.reveal){const r=rows[cur].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)rows[cur].scrollIntoView({block:'center',behavior:opts.reveal==='now'?'auto':'smooth'})}}
 const byName=n=>flat.findIndex(x=>x.k.n===n);
+function show13(i,n){const box=document.querySelector('[data-l13]');if(!box)return;
+ if(!box.dataset.ready){box.dataset.ready=1;
+  box.innerHTML=`<div class="l13s"><span class="lbl">Library</span><p>${flat.length} skills in nine stages.</p><ol>${D.stages.map((s,q)=>`<li><button type="button" data-s13="${q}"><b>${q}</b><span>${esc(s.t)}</span><i>${byStage[q].length} skill${byStage[q].length>1?'s':''}</i></button></li>`).join('')}</ol></div><div class="l13c" aria-live="polite"></div>`;
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-s13]');if(b)show13(+b.dataset.s13)});
+  }
+ if(i==null)i=0;box.dataset.cur=i;fill(i,n);
+ box.querySelectorAll('[data-s13]').forEach(b=>b.classList.toggle('on',+b.dataset.s13===i));
+ function fill(q,hit){const s=D.stages[q],c=box.querySelector('.l13c');
+  c.innerHTML=`<div class="l13h"><h3><b>${q}</b>${esc(s.t)}</h3><p>${esc(s.what)}</p></div><div class="l13g">${byStage[q].map(k=>{const ex=k.show||(k.ex&&k.ex[0]);
+   return `<article class="c13${k.n===hit?' hit':''}" data-c13="${k.n}"><p class="fn">${esc(k.n)}</p><h4>${esc(title(k.n))}</h4>
+   <p class="uw"><span class="lbl">Use when</span>${esc(k.moment)}</p>
+   <p><span class="lbl">You get</span><b>${esc(k.short||k.get)}</b></p>
+   <p><span class="lbl">You decide</span>${esc(k.decide)}</p>
+   <p class="by"><span class="lbl">Built on</span>${k.by.map(m=>`${esc(m[0])} <span>${esc([m[1],m[2]].filter(Boolean).join(' '))}</span>`).join('<br>')}</p>
+   <div class="act"><a class="dl" href="download/${k.n}.zip" download>Download skill</a>${ex?`<a class="exl" href="example/${esc(ex)}">Example</a>`:''}</div></article>`}).join('')}</div>`}
+}
+show13(0);
+const hs=document.querySelector('[data-hs]');if(hs){hs.innerHTML=D.stages.map((s,q)=>`<button type="button" data-hs13="${q}"><b>${q}</b><span>${esc(s.t)}</span><i>${byStage[q].length} skill${byStage[q].length>1?'s':''}</i></button>`).join('');hs.addEventListener('click',e=>{const b=e.target.closest('[data-hs13]');if(!b)return;show13(+b.dataset.hs13);document.getElementById('library').scrollIntoView({behavior:'smooth'})})}
+
 idx.addEventListener('click',e=>{const r=e.target.closest('.row');if(r){select(byName(r.dataset.n));desk.classList.add('full')}});
 idx.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d&&e.target.classList.contains('row')){e.preventDefault();select(cur+d,{focus:true,reveal:true})}});
 desk.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;render(cur);return}const s=e.target.closest('[data-step]'),g=e.target.closest('[data-go]');
@@ -594,14 +758,16 @@ function words(t){return String(t).toLowerCase().replace(/[^a-z0-9/ ]+/g,' ').sp
 function bag(ws){const b=new Set();for(const w of ws){b.add(stem(w));(ALIAS[w]||[]).forEach(a=>b.add('#'+a))}return b}
 const models=k=>k.by.map(m=>m[0]).join(', ');
 const IDX=D.skills.map(k=>({k,f:[[bag(words(k.trig.join(' ')+' '+k.also)),3],[bag(words(k.moment)),3],[bag(words(models(k))),2],[bag(words(k.plate+' '+k.get)),1],[bag(words(k.n.replace(/-/g,' '))),2]]}));
-function find(q){const qb=bag(words(q));if(!qb.size)return[];
+const ABBR={cjm:'customer journey map',jtbd:'jobs to be done',hmw:'how might we problem frame',pov:'point of view problem frame',prd:'spec requirements',okr:'success metrics',okrs:'success metrics',kpi:'success metrics',kpis:'success metrics',nps:'success metrics',sus:'usability test',ia:'information architecture',ux:'',a11y:'accessibility',wcag:'accessibility',ai:'ai',moscow:'scope must should',raci:'stakeholder map',daci:'stakeholder map',swot:'desk research',mvp:'scope mvp'};
+const expand=q=>String(q).toLowerCase().replace(/[a-z0-9]+/g,w=>ABBR[w]!=null&&ABBR[w]!==''?w+' '+ABBR[w]:w);
+function find(q){const qb=bag(words(expand(q)));if(!qb.size)return[];
  return IDX.map(({k,f})=>{let s=0;for(const t of qb)for(const [b,w] of f)if(b.has(t))s+=t[0]==='#'?w*.6:w;return{k,s}})
-  .filter(x=>x.s>=3).sort((a,b)=>b.s-a.s).slice(0,4)}
+  .filter(x=>x.s>=3).sort((a,b)=>b.s-a.s).filter((x,_,r)=>x.s>=r[0].s*.5).slice(0,4)}
 const res=document.getElementById('res'),ta=document.getElementById('task');
 function mark(r){const h=new Set(r.map(x=>x.k.n));document.body.classList.toggle('q',r.length>0);rows.forEach(x=>x.classList.toggle('hit',h.has(x.dataset.n)))}
 function reset(){ta.value='';res.innerHTML='';mark([])}
 function run(now){const q=ta.value.trim();if(!q){reset();return}const r=find(q);mark(r);
- res.innerHTML=r.length?`<p class="rh">${r.length===1?'One skill fits':r.length+' skills fit'}, best first <button type="button" class="clear" data-clear>Clear</button></p><div class="rcards">`+r.map((x,j)=>{const f=flat[byName(x.k.n)];return `<button type="button" class="rc" data-go="${x.k.n}"><i>${j+1} &middot; ${esc(D.stages[f.i].t)}</i><b>${esc(title(x.k.n))}</b><span>${esc(x.k.short||x.k.get)}</span><em>Open</em></button>`}).join('')+`</div>`
+ res.innerHTML=r.length?`<p class="rh">${r.length===1?'One skill fits':r.length+' skills fit'}, best first <button type="button" class="clear" data-clear>Clear</button></p><div class="rcards">`+r.map((x,j)=>{const f=flat[byName(x.k.n)];return `<button type="button" class="rc" data-go="${x.k.n}"><i>${j+1}&nbsp;&nbsp;${esc(D.stages[f.i].t)}</i><b>${esc(title(x.k.n))}</b><span>${esc(x.k.short||x.k.get)}</span><em>Open</em></button>`}).join('')+`</div>`
   :`<p class="rh">Nothing in the library matches these words yet. Try saying what is happening, for example "the client sent forty comments", or run <code>ux-kit-router</code>.</p>`;
  if(r.length)select(byName(r[0].k.n))}
 document.getElementById('go').onclick=()=>run();
@@ -627,12 +793,5 @@ box.addEventListener('dragover',e=>{e.preventDefault();const t=e.target.closest(
 box.addEventListener('keydown',e=>{const n=e.target.closest('.note');if(!n)return;if(e.key==='ArrowLeft'&&n.previousElementSibling){box.insertBefore(n,n.previousElementSibling);n.focus()}if(e.key==='ArrowRight'&&n.nextElementSibling){box.insertBefore(n.nextElementSibling,n);n.focus()}});})();
 
 
-/* the title note flies up out of the pad on the Find button */
-(()=>{const n=document.querySelector('.hero .hst'),pad=document.querySelector('.fbox .pad');if(!n||!pad||!n.animate)return;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fly(){const a=pad.getBoundingClientRect(),b=n.getBoundingClientRect();
- const dx=(a.left+a.width/2)-(b.left+b.width/2),dy=(a.top+a.height/2)-(b.top+b.height/2);
- n.animate([{transform:`translate(${dx}px,${dy}px) scale(.18) rotate(-8deg)`,opacity:.9},{transform:`translate(${dx*.35}px,${dy*.45-40}px) scale(.7) rotate(4deg)`,opacity:1,offset:.55},{transform:'rotate(11.5deg)',opacity:1}],{duration:still?0:1100,easing:'cubic-bezier(.25,.8,.25,1)',fill:'backwards',delay:still?0:350})}
-addEventListener('load',()=>requestAnimationFrame(fly));pad.addEventListener('click',fly)})();
 </script>
 </body></html>
